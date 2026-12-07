@@ -112,3 +112,19 @@ Built with deep gratitude to the Sony BIONZ X open-source camera research commun
 
 - **Strictly Noncommercial**: Released free for personal photography & research under [`LICENSE`](LICENSE) (PolyForm Noncommercial 1.0.0) and [`NOTICE`](NOTICE). Commercial resale, paid installation, hardware/software bundling, or stripping attribution is strictly prohibited.
 - **Disclaimer**: Sony / α7C / ILCE-7C are trademarks of Sony Corporation. This independent community project is not affiliated with Sony. Always verify FW `2.00` before installing.
+
+---
+
+## 💬 Bug Reports, Contact & Discussion Group
+
+Feedback, bug reports, and color tuning discussions are welcome (please include your camera firmware version, deployment stage, and observed symptoms when reporting issues):
+
+- **GitHub Issues (Recommended)**: [Open an Issue](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
+- **Author WeChat**: `wxid_otx86wdj4kxe22` (please include `a7c` in your friend request note)
+- **WeChat Discussion Group (`a7c-open-plugin`)**:
+
+<p align="left">
+  <img src="docs/assets/wechat_group_qr.jpg" width="240" alt="WeChat Discussion Group a7c-open-plugin" />
+</p>
+
+> Note: WeChat group QR codes expire after 7 days. If the QR code has expired, please add `wxid_otx86wdj4kxe22` (note `a7c`) or leave a message in GitHub Issues for an updated invite.

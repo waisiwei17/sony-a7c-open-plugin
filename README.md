@@ -111,3 +111,19 @@
 
 - **严格非商业用途**：依据 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)，本项目代码、文档与预编译分发包永久免费用于个人摄影师研究与非商业交流，**严禁任何收费代装、淘宝/闲鱼/付费群倒卖、软硬件捆绑或去署名再分发**。
 - **风险提示**：Sony / α7C / ILCE-7C 为 Sony Corporation 注册商标，本项目与索尼公司无关。请务必严格核对固件版本 `Ver. 2.00` 并遵循安全指引。
+
+---
+
+## 💬 反馈问题、Bug 与讨论组
+
+欢迎在使用或升级过程中提交故障现象、机身行为或色彩建议（提交 Bug 时建议附上机身固件版本、部署阶段与相机日志或现象描述）：
+
+- **GitHub Issues（推荐）**：[提交问题或功能建议](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
+- **作者微信号**：`wxid_otx86wdj4kxe22`（添加请备注 `a7c`）
+- **微信讨论组（`a7c-open-plugin`）**：
+
+<p align="left">
+  <img src="docs/assets/wechat_group_qr.jpg" width="240" alt="微信讨论组 a7c-open-plugin" />
+</p>
+
+> 提示：微信群二维码通常 7 天更新一次；若扫码提示过期，请先添加微信号 `wxid_otx86wdj4kxe22`（备注 `a7c`）或在 GitHub Issues 留言获取最新入群方式。

@@ -116,6 +116,15 @@ jobs:
           - 当前 SD 卡底座与专属校色仍在持续维护与打磨边界问题，本阶段免费提供预编译升级包及完全明文开源的部署/卸载脚本与 LUT 打包工具，后续稳定版本再逐步开放底层源码。
           - 依据 **PolyForm Noncommercial License 1.0.0**（见 `LICENSE` 与 `NOTICE`）发布，**严禁任何商业用途、去署名再分发或倒卖**；诚挚致谢全部上游开源项目（详见 `THIRD_PARTY_NOTICES.md`）。
 
+          ## 💬 反馈问题、Bug 与讨论组
+          - **GitHub Issues（推荐）**：[提交问题或功能建议](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
+          - **作者微信号**：`wxid_otx86wdj4kxe22`（添加请备注 `a7c`）
+          - **微信讨论组（`a7c-open-plugin`）**：
+
+          <img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_qr.jpg" width="240" alt="微信讨论组 a7c-open-plugin" />
+
+          > 提示：微信群二维码通常 7 天更新一次；若扫码提示过期，请先添加微信号 `wxid_otx86wdj4kxe22`（备注 `a7c`）或在 GitHub Issues 留言。
+
           ---
 
           <a id="english-release-notes"></a>
@@ -169,6 +178,15 @@ jobs:
           ## ⚖️ License & Release Note
           - The SD-boot core and α7C color calibration internals are still under active testing and maintenance; precompiled packages and fully open-source installer/uninstaller & `.cube` tools are provided free first, with underlying source code to be gradually published in future stable releases.
           - Licensed under **PolyForm Noncommercial License 1.0.0** (`LICENSE` & `NOTICE`): strictly noncommercial, no resale or attribution removal. See `THIRD_PARTY_NOTICES.md` for full upstream credits.
+
+          ## 💬 Bug Reports, Contact & Discussion Group
+          - **GitHub Issues (Recommended)**: [Open an Issue](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
+          - **Author WeChat**: `wxid_otx86wdj4kxe22` (please note `a7c` when adding)
+          - **WeChat Discussion Group (`a7c-open-plugin`)**:
+
+          <img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_qr.jpg" width="240" alt="WeChat Discussion Group a7c-open-plugin" />
+
+          > Note: WeChat group QR codes expire after 7 days. If expired, add `wxid_otx86wdj4kxe22` (note `a7c`) or post in GitHub Issues for an updated invite.
           """)
           Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
           PY
