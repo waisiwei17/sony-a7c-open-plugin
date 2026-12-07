@@ -64,6 +64,10 @@ jobs:
           from pathlib import Path
           tag = os.environ["RELEASE_TAG"]
           notes = textwrap.dedent(f"""\
+          **简体中文** | [English](#english-release-notes) | [English README](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/README_EN.md)
+
+          ---
+
           # Sony α7C (ILCE-7C FW 2.00) SD 卡自启与专属校色版（{tag}）
 
           > **唯一锁定目标**：**Sony α7C 一代（`ILCE-7C`）+ 原厂固件 `Ver. 2.00`**（`/version.txt == 39119_05.2021111501`）
@@ -111,6 +115,60 @@ jobs:
           ## ⚖️ 非商用、发布说明与致谢
           - 当前 SD 卡底座与专属校色仍在持续维护与打磨边界问题，本阶段免费提供预编译升级包及完全明文开源的部署/卸载脚本与 LUT 打包工具，后续稳定版本再逐步开放底层源码。
           - 依据 **PolyForm Noncommercial License 1.0.0**（见 `LICENSE` 与 `NOTICE`）发布，**严禁任何商业用途、去署名再分发或倒卖**；诚挚致谢全部上游开源项目（详见 `THIRD_PARTY_NOTICES.md`）。
+
+          ---
+
+          <a id="english-release-notes"></a>
+
+          [简体中文](#top) | **English** | [English README](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/README_EN.md)
+
+          # Sony α7C (ILCE-7C FW 2.00) SD-Boot & Color Optimization ({tag})
+
+          > **Target Lock**: **Sony α7C Mark I (`ILCE-7C`) + Stock Firmware `Ver. 2.00` ONLY** (`/version.txt == 39119_05.2021111501`)
+          > **Zero Firmware Partition Writes**: Never touches `/usr`, hibernation, or firmware partitions. All deployment, SD prep, conflict-check, and uninstall scripts are 100% open-source and auditable; use SD root empty `A7C_OFF` to bypass temporarily or `--mode uninstall` to remove completely.
+
+          ---
+
+          ## ✨ What's New in {tag}
+
+          ### 1. Standalone SD-Card Auto-Boot (No Daily PC Tethering)
+          - Install the lightweight `62.6 KiB` boot shell once; booting with a plugin SD card inserted automatically loads the 7th **`Mods`** tab within **10–20 seconds**;
+          - Add/update `.mod` plugins or `/ZVC/*.bin` LUT packs anytime via SD card reader (`/mods/` and `/ZVC/`);
+          - To switch cleanly between a plugin card and a plain stock card (6 tabs), simply **pull and reinsert the battery once**.
+
+          ### 2. α7C-Dedicated Color Optimization (18 Built-In Looks Re-Tuned + Comparisons)
+          Fixes legacy ZV-E10-calibrated undersaturation and hue shifts on α7C (see `docs/COLOR_OPTIMIZATION.md`). Same-camera **Sony α7C FW `2.00`** comparisons below (left = ungraded reference, **top blue badge = legacy, bottom orange badge = {tag} α7C-calibrated**):
+
+          - **Slots 01–08 — Sony Creative Looks (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)**
+            ![01-08 Sony Creative Looks](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_01_08_sony.jpg)
+          - **Slots 09–16 — Fujifilm Simulations (`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`)**
+            ![09-16 Fujifilm Simulations](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_09_16_fuji.jpg)
+          - **Slots 17–18 — Ricoh GR Profiles (`GR_Positive / GR_Negative`)**
+            ![17-18 Ricoh GR](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_17_18_ricoh.jpg)
+
+          ### 3. Included 11-Look Extension Pack (`a7c_extra_11.bin`) & Two Sets of `FL2 / FL3`
+          Copy `sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` and load it from `Look Picker`'s **`[导入]`** tab:
+          - **Warm Indoor Lighting (`FL2_Warm`, `FL3_Warm`)** — **Why two sets of `FL2 / FL3`?** Built-in `FL2 / FL3` target daylight/neutral white balance, whereas `FL2_Warm / FL3_Warm` target warm indoor tungsten/LED light (`< 4700K`). Pick the set matching your scene WB; camera WB & `A-B / G-M` shifts remain active upstream;
+          - **Extra Sony Looks**: `VV`, `VV2`, `BW`, `SE`;
+          - **Extra Ricoh GR Looks**: `GR_HardMono` (zero-tint pure high-contrast monochrome), `GR_Monotone`, `GR_SoftMono`, `GR_Vivid`, `GR_Standard`.
+
+          *(Includes `MenuTouchFull` v3.2 full touch menus / 1,500+ popups / 12-cell `Fn` BFS touch, plus `LookPicker` Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager.)*
+
+          ---
+
+          ## 🚀 Quick Upgrade Matrix (4 User Paths)
+          1. Download **`a7c-open-plugin-{tag}-sd-boot.zip`** below and verify with `SHA256SUMS.txt` (Windows users can double-click `install_windows.bat` or let an AI Agent follow `DEPLOY_FOR_AGENT.md`).
+          2. Choose your path (`docs/UPGRADE_AND_FAQ.md`):
+             - **New users**: run `--mode prepare-sd` → keep Bluetooth ON & Airplane Mode OFF → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → run `--mode install --confirm-install` → battery pull `>= 30s`;
+             - **Existing `v0.1.x` / `v0.2.x` pure-RAM users**: no driver reinstall needed! Pull battery `>= 30s` → run `--mode prepare-sd` (preserves your `/ZVC/`) → run `--mode install --confirm-install`;
+             - **Early beta testers**: run `--mode install --confirm-install` + `--mode prepare-sd`;
+             - **⚠️ Third-party persistent mod users**: **uninstall the other mod and cold-boot to stock first** (this installer blocks unknown persistent hooks with exit code `3`).
+
+          ---
+
+          ## ⚖️ License & Release Note
+          - The SD-boot core and α7C color calibration internals are still under active testing and maintenance; precompiled packages and fully open-source installer/uninstaller & `.cube` tools are provided free first, with underlying source code to be gradually published in future stable releases.
+          - Licensed under **PolyForm Noncommercial License 1.0.0** (`LICENSE` & `NOTICE`): strictly noncommercial, no resale or attribution removal. See `THIRD_PARTY_NOTICES.md` for full upstream credits.
           """)
           Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
           PY

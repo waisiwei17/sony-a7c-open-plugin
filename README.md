@@ -1,5 +1,7 @@
 # Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.0` SD-Boot & Color Edition
 
+<p align="center"><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
+
 > **官方发布地址**：**[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)**
 > **许可证**：**PolyForm Noncommercial License 1.0.0**（**严格禁止任何商业用途；引用或二次分发须保留本仓库署名，详见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)**）
 > **支持机身与固件**：**仅限 Sony α7C 一代（`ILCE-7C`）+ 原厂固件 `Ver. 2.00`**（`/version.txt == 39119_05.2021111501`）

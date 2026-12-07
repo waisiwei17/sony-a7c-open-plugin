@@ -1,0 +1,114 @@
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.0` SD-Boot & Color Edition
+
+<p align="center"><a href="README.md">简体中文</a> | <strong>English</strong></p>
+
+> **Official Repository**: **[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)**
+> **License**: **PolyForm Noncommercial License 1.0.0** (**Strictly noncommercial; mandatory attribution required — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)**)
+> **Supported Body & Firmware**: **Sony α7C Mark I (`ILCE-7C`) + Stock Firmware `Ver. 2.00` ONLY** (`/version.txt == 39119_05.2021111501`)
+
+---
+
+## 📦 Release Format & Transparency Note
+
+`v0.3.0` introduces an **SD-Card Auto-Boot Loader** and **α7C-dedicated in-camera color optimization**. Because the underlying loader and calibration internals are still under active testing, maintenance, and real-camera edge-case hardening, this release ships **offline-simulated & hardware-verified precompiled upgrade packages free for all photographers**, while keeping **all one-click install/upgrade/uninstall scripts, the MIT USB transport layer, SD card preparation utilities, and the `.cube` LUT packager 100% open-source and auditable** (confirming zero writes to `/usr` or any stock firmware partition). The underlying core source code will be gradually cleaned up and published in future stable releases.
+
+*(Note: The pure-RAM zero-persistence `v0.2.2-beta` release remains preserved in git tags and [`release/beta-stage1-ram/`](release/beta-stage1-ram/) for users who prefer temporary RAM-only trials.)*
+
+---
+
+## ✨ Key Highlights in `v0.3.0`
+
+### 1. Standalone SD-Card Auto-Boot (No PC Needed Daily)
+- **One-time lightweight boot shell (`62.6 KiB`)**: Installs cleanly with zero writes to `/usr` or stock firmware partitions. Once installed, booting with a plugin SD card inserted automatically loads the 7th **`Mods`** tab after **10–20 seconds**;
+- **Hot-update mods & LUTs via SD card reader**: Adding or removing `.mod` plugins or `/ZVC/*.bin` look bundles only requires copying files onto your SD card (`/mods/` or `/ZVC/`);
+- **Clean stock switching via battery pull**: To switch cleanly between a plugin card and a plain stock SD card (6 tabs), simply **remove and reinsert the battery once**;
+- **Temporary bypass & one-click uninstall**: Create an empty 0-byte `A7C_OFF` file in the SD card root (or turn Bluetooth OFF) to boot stock temporarily, or run `--mode uninstall` over USB at any time to remove the boot shell completely.
+
+### 2. α7C-Dedicated Color Optimization (18 Re-Tuned Built-In Looks + Comparisons)
+Upstream default LUT packs were calibrated on ZV-E10, which caused undersaturation (~`0.66–0.69×`), muted contrast, and hue shifts on Sony α7C Mark I. `v0.3.0` re-tunes all 18 built-in looks specifically for α7C FW `2.00` (see [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md) for principles and `.cube` crafting tips).
+
+All comparison strips below were shot on the same **Sony α7C (FW `2.00`)** straight out of camera with EXIF stripped (left = ungraded reference, **top blue badge = legacy output, bottom orange badge = `v0.3.0` α7C-calibrated output**):
+
+- **Slots 01–08 — Sony Creative Looks (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)**: Fixes legacy magenta/pink cast and crushed shadow contrast, restoring natural skin tones and crisp `FL2 / FL3` cyan-green shadows.
+  ![01-08 Sony Creative Look Comparison](docs/assets/color_compare_01_08_sony.jpg)
+
+- **Slots 09–16 — Fujifilm Simulations (`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`)**: Eliminates legacy undersaturation and hue drift, restoring `ClassicNeg` warm/cool separation, `NostalgicNeg` amber warmth, `Astia` skin clarity, and rich `Velvia` primaries.
+  ![09-16 Fujifilm Simulation Comparison](docs/assets/color_compare_09_16_fuji.jpg)
+
+- **Slots 17–18 — Ricoh GR Profiles (`GR_Positive / GR_Negative`)**: Replaces flat, washed-out legacy output with punchy `GR_Positive` contrast and muted cyan-gray `GR_Negative` film tones.
+  ![17-18 Ricoh GR Comparison](docs/assets/color_compare_17_18_ricoh.jpg)
+
+### 3. Included 11-Look Extension Pack (`a7c_extra_11.bin`) & Why Two Sets of `FL2 / FL3` Exist
+Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` and switch anytime in `Look Picker` → **`[导入]` (`Import`)**:
+- **Indoor Warm-Light Presets (`FL2_Warm`, `FL3_Warm`)**:
+  > **Why are there two sets of `FL2 / FL3`?**
+  > Built-in **`FL2` / `FL3`** (slots 05–06) are tuned for **daylight and neutral white balance**. Under **warm indoor tungsten/LED lighting (`< 4700K`)**, daylight looks can appear slightly cool, so **`FL2_Warm` / `FL3_Warm`** in the extension pack are specifically adjusted for warm ambient light. Choose either set according to your shooting white balance — your camera's WB Kelvin and `A-B / G-M` shift remain active upstream and can be tweaked freely.
+- **Additional Sony Looks**: `VV`, `VV2`, `BW`, `SE`
+- **Additional Ricoh GR Looks**: `GR_HardMono` (hardware-locked pure neutral high-contrast monochrome with zero color tint), `GR_Monotone`, `GR_SoftMono`, `GR_Vivid`, `GR_Standard`
+
+*(Also includes `MenuTouchFull` v3.2 full touch menus / 1,500+ inline popups / 12-cell `Fn` BFS touch, plus `LookPicker` Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager.)*
+
+---
+
+## 🚀 Quick Start (AI-Assisted Deployment & 4 Upgrade Paths)
+
+### Option 1: Let Your AI Agent Deploy / Upgrade Safely
+Download **`a7c-open-plugin-v0.3.0-sd-boot.zip`** from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) (or sparse-checkout `release/v0.3-sd-boot/`) and ask your AI coding assistant:
+> **"Please read `DEPLOY_FOR_AGENT.md`, confirm which of the 4 user categories matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v0.3.0."**
+
+👉 AI Deployment Manual (Chinese / detailed): **[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
+👉 4-User Upgrade Matrix & FAQ: **[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
+
+### 4-User Upgrade Summary
+
+| Your Current Setup | How to Upgrade |
+| --- | --- |
+| **1. Brand-new user** (never installed any mod) | Verify **α7C Mark I FW `2.00`**, Bluetooth ON, Airplane Mode OFF, USB = Mass Storage → run `--mode prepare-sd` (or copy `sd_card_files/` to SD root) → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → run `--mode install --confirm-install` → unplug USB & battery pull `>= 30s` |
+| **2. Existing `v0.1.x` / `v0.2.x` pure-RAM user** | No Zadig driver reinstall needed! Pull battery `>= 30s` to clear RAM → run `--mode prepare-sd` (preserves your existing `/ZVC/*.bin` packs) → run `--mode install --confirm-install` |
+| **3. Early Stage 2.3 beta tester** | Run `--mode install --confirm-install` directly (updates the 6 boot files cleanly & deduplicates `/etc/ld.so.preload`) + `--mode prepare-sd` to update `LookPicker.mod` & add `a7c_extra_11.bin` |
+| **4. User with another third-party persistent mod** | ⚠️ **You MUST uninstall the third-party persistent mod first and cold-boot via battery pull to verify stock 6-tab menus!** The installer automatically blocks installation (exit code `3`) if unknown preload/boot hooks are detected. |
+
+### Option 2: Windows One-Click Menu
+Extract `a7c-open-plugin-v0.3.0-sd-boot.zip` and double-click **`install_windows.bat`** for an interactive menu (`[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, `[6] uninstall`).
+
+### Option 3: Pack Your Own `.cube` 3D LUTs
+👉 LUT Packaging & Import Guide: **[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)** (uses zero-dependency [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py))
+👉 Color Optimization Details: **[`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md)**
+
+---
+
+## 📁 Repository Layout
+
+```text
+.
+├── README.md                              # Chinese homepage (default)
+├── README_EN.md                           # English homepage (this file)
+├── DEPLOY_FOR_AGENT.md                    # AI Agent zero-mistake deploy/upgrade/uninstall guide
+├── LICENSE                                # PolyForm Noncommercial License 1.0.0
+├── NOTICE                                 # Noncommercial & mandatory attribution notice
+├── THIRD_PARTY_NOTICES.md                 # Full upstream acknowledgements & licenses
+├── docs/
+│   ├── COLOR_OPTIMIZATION.md              # Color calibration overview, comparisons & DIY tips
+│   ├── LUT_IMPORT_GUIDE.md                # .cube -> .bin packaging & SD /ZVC/ guide
+│   ├── UPGRADE_AND_FAQ.md                 # 4-user upgrade matrix, battery-pull swap & FAQ
+│   └── assets/                            # EXIF-stripped real-camera comparison images
+└── release/
+    ├── v0.3-sd-boot/                      # Recommended: v0.3.0 SD-Boot & Color bundle
+    │   ├── deploy_a7c_sd_boot.py          # Open-source installer, conflict guard & uninstaller
+    │   ├── install_windows.bat            # Windows double-click interactive menu
+    │   ├── a7c_pack_lut_bundle.py         # Open-source .cube -> ZVLOOK01 .bin packer
+    │   ├── MANIFEST.sha256                # Locked SHA-256 manifest for all 9 payloads
+    │   ├── vendor_usb/                    # MIT USB transport layer
+    │   ├── payloads/boot_shell/           # Precompiled 6-file boot shell (64,088 B)
+    │   └── sd_card_files/                 # Copy to SD root (mods/ + ZVC/a7c_extra_11.bin)
+    └── beta-stage1-ram/                   # Legacy pure-RAM trial bundle (v0.2.2-beta)
+```
+
+---
+
+## 🙏 Acknowledgements & Legal Notice
+
+Built with deep gratitude to the Sony BIONZ X open-source camera research community (`ivica00/bionz-x-research`, `harrisonzhenghanyu-web/a7c-look-picker`, `dino2048/ZV-E10-Custom-LUT`, `dino2048/zv-e10-toolkit`, `ma1co/Sony-PMCA-RE`, `nolan2628/ZVE10-Plugin`, `PCIEARIA/A6400-Extra-Menu`, `751K/sony-look-bridge`, and `abpy/FujifilmCameraProfiles` — full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+
+- **Strictly Noncommercial**: Released free for personal photography & research under [`LICENSE`](LICENSE) (PolyForm Noncommercial 1.0.0) and [`NOTICE`](NOTICE). Commercial resale, paid installation, hardware/software bundling, or stripping attribution is strictly prohibited.
+- **Disclaimer**: Sony / α7C / ILCE-7C are trademarks of Sony Corporation. This independent community project is not affiliated with Sony. Always verify FW `2.00` before installing.
