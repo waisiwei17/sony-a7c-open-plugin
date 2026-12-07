@@ -1,4 +1,4 @@
-name: Release Pure-RAM Bundle
+name: Release SD-Boot Bundle
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish (e.g. v0.2.0-beta)'
+        description: 'Release tag to publish (e.g. v0.3.0)'
         required: true
 
 permissions:
@@ -23,32 +23,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify payload checksums and synced agent guide
+      - name: Verify v0.3-sd-boot payload checksums and synced docs
         run: |
           set -euo pipefail
-          (cd release/beta-stage1-ram && sha256sum -c MANIFEST.sha256)
-          cmp -s DEPLOY_FOR_AGENT.md release/beta-stage1-ram/DEPLOY_FOR_AGENT.md
+          (cd release/v0.3-sd-boot && sha256sum -c MANIFEST.sha256)
+          cmp -s DEPLOY_FOR_AGENT.md release/v0.3-sd-boot/DEPLOY_FOR_AGENT.md
 
       - name: Build deterministic release ZIP and SHA256SUMS.txt
         run: |
           set -euo pipefail
-          ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-ram.zip"
+          ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
           mkdir -p dist
           python3 - <<'PY'
           import os, zipfile
           from pathlib import Path
 
           tag = os.environ["RELEASE_TAG"]
-          src = Path("release/beta-stage1-ram")
-          out = Path("dist") / f"a7c-open-plugin-{tag}-ram.zip"
+          src = Path("release/v0.3-sd-boot")
+          out = Path("dist") / f"a7c-open-plugin-{tag}-sd-boot.zip"
           with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
               for p in sorted(src.rglob("*")):
                   if p.is_dir():
                       continue
-                  if "__pycache__" in p.parts or "beta_logs" in p.parts:
+                  if "__pycache__" in p.parts or "sd_boot_logs" in p.parts or ".venv" in p.parts:
                       continue
                   rel = p.relative_to(src).as_posix()
-                  zf.write(p, arcname=f"beta-stage1-ram/{rel}")
+                  zf.write(p, arcname=f"v0.3-sd-boot/{rel}")
           print(f"Built {out} ({out.stat().st_size} bytes)")
           PY
           (cd dist && sha256sum "${ZIP_NAME}" > SHA256SUMS.txt)
@@ -57,47 +57,60 @@ jobs:
       - name: Publish GitHub Release
         run: |
           set -euo pipefail
-          ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-ram.zip"
+          ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
 
           python3 - <<'PY'
           import os, textwrap
           from pathlib import Path
           tag = os.environ["RELEASE_TAG"]
           notes = textwrap.dedent(f"""\
-          # Sony α7C (ILCE-7C FW 2.00) 纯 RAM 开源插件体验包（{tag}）
+          # Sony α7C (ILCE-7C FW 2.00) SD 卡自启与专属校色版（{tag}）
 
           > **唯一锁定目标**：**Sony α7C 一代（`ILCE-7C`）+ 原厂固件 `Ver. 2.00`**（`/version.txt == 39119_05.2021111501`）
-          > **纯内存安全保证**：全部 7 份机身端载荷总计 **`147,232 B`（`143.8 KiB`）**，仅写入 `/tmp_bt` 内存盘（1 MiB tmpfs，需保持相机「蓝牙功能 = 开、飞行模式 = 关」），**零固件/闪存写入**；关机拔电池静置 **30 秒以上** 100% 恢复原厂状态。
+          > **零系统分区改动**：不改 `/usr`、不改休眠分区、不刷固件；全部引导部署与卸载脚本均明文开源可审计，随时支持 SD 卡 `A7C_OFF` 临时跳过或 `--mode uninstall` 一键彻底还原。
 
           ---
 
-          ## 本版核心更新（已在实机 α7C FW 2.00 纯 RAM 验收通过 ✅）
+          ## ✨ 本版核心更新
 
-          - **`LookPicker.mod` v2.2.3+（`63,044 B`）**：
-            - **修复 GitHub Issue #1**：修复 SD 卡无 `/ZVC/` 目录时进入 `[导入]` 页因 `zsd_scan_fsys() > 0` 判断失误穿透至裸设备 `/dev/mmca*` 读取、与实时取景 `im.elf`/`PrFILE`/`mmc_drv` 冲突导致拍照回放软重启及影像数据库损坏的问题；
-            - **优化 `[微调]` 页按键直觉**：在 `[微调]` 页按 `OK` 改为直接确认并收起侧栏（杜绝连按两次 `OK` 误进 `[导入]`）；
-            - **修复 GitHub Issue #2**：重复点选当前已载入的同款 LUT 包不再消耗 `zvc_fl4.ko` 单次开机 8 次热切配额，触及上限时清晰提示 `已满8次上限,需重启`（保持当前已生效 LUT 正常拍摄）；
-            - **全中文玻璃侧栏 UI**（启用索尼原生 CJK+Latin 字体 `0x02076000`，UTF-8 安全状态截断）；
-            - **6 轴纯内存硬件实时微调（`[微调]`）**：对比度 / 高光 / 阴影 / 褪色 / 饱和度 / 强度（10%–100%），按槽位独立记忆且**绝不写入 `/setting/Backup.bin`**；
-            - **SD 卡 `/ZVC/*.bin` 开源 LUT 热导入（`[导入]`）**：运行时三重校验 **`libInfraFsys.so` 只读桥接 + FAT 8.3 短别名回退 + `O_LARGEFILE (0x20000)`**，完美绕开实时取景 `mmc_drv` 独占 `-EIO` 与 `PrFILE` 8.3 限制，支持 1–18 款自定义包秒切及一键还原内置 18 档；
-            - 内置零依赖 **`a7c_pack_lut_bundle.py`**（支持直接把本地开源 `.cube` 3D LUT 打包为 SD 卡 `ZVLOOK01` `.bin`）。
-          - **`MenuTouchFull.mod` v3.2（`5,104 B`）**：全菜单一步直达、顶部 7 大页签高亮同步、兼容 `CautionConfig.so` 1,500+ 子类的居中黑框弹窗整行直选、`180ms` 防误触防抖与 `Fn` 12 宫格精确 BFS 触控。
-          - **修复 GitHub Issue #3 & 加固版 `DEPLOY_FOR_AGENT.md`**：明确标注 `/tmp_bt` 依赖原厂蓝牙开启（缺失时部署脚本输出 `[ACTION_NEEDED]` 清晰引导）、内置客观技术事实核验、两阶段 Windows Zadig `libusb-win32`（`054C:0D29` & `054C:0336`）指引与零 Git 下载方式。
+          ### 1. SD 卡脱机自动加载（告别反复连电脑）
+          - 一次在机身安装轻量引导壳（`62.6 KiB`），此后插着插件 SD 卡开机约 **10～20 秒**自动出现第 7 页 **`Mods`**；
+          - 后续增删新 `.mod` 插件或 `/ZVC/*.bin` 滤镜，只需用读卡器拷贝进 SD 卡即可生效；
+          - 如需在“插件卡 ↔ 普通卡恢复原厂”之间切换，**拔插一次电池冷启动**即可 100% 干净切态。
+
+          ### 2. α7C 专属色彩优化：内置 18 档全面重调 + 实拍对比
+          针对原版滤镜在 α7C 真机偏灰、欠饱和及肤色/青红偏移问题进行了全新专属调校（调校思路见 `docs/COLOR_OPTIMIZATION.md`）。以下均为同一台 **Sony α7C FW `2.00`** 真机实拍直出对比（左为原片参考，**上排蓝色角标为旧版，下排橙色角标为本版优化输出**）：
+
+          - **01–08 索尼创意外观（ST / PT / NT / FL / FL2 / FL3 / IN / SH）**
+            ![01-08 索尼创意外观对比](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_01_08_sony.jpg)
+          - **09–16 富士胶片模拟（ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia）**
+            ![09-16 富士胶片模拟对比](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_09_16_fuji.jpg)
+          - **17–18 理光胶片风格（GR_Positive / GR_Negative）**
+            ![17-18 理光胶片对比](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_17_18_ricoh.jpg)
+
+          ### 3. 随包附带「11 档精选扩展滤镜包」及双套 `FL2 / FL3` 说明
+          压缩包内 `sd_card_files/ZVC/a7c_extra_11.bin` 包含 11 款精选扩展预设，放入 SD 卡 `/ZVC/` 后在 `Look Picker` **`[导入]`** 页即可切换：
+          - **室内暖光专用：`FL2_Warm`、`FL3_Warm`** — **为什么有两套 `FL2 / FL3`？** 内置 `FL2 / FL3` 针对日光及标准中性白平衡调校；在约 **`< 4700K` 室内暖黄光**下可选用扩展包内的 `FL2_Warm / FL3_Warm`。建议按实拍环境白平衡自由选用，相机自带白平衡与偏移也会在前级正常生效；
+          - **索尼风格补全**：`VV`、`VV2`、`BW`、`SE`；
+          - **理光风格补全**：`GR_HardMono`（纯黑白零偏色硬单色）、`GR_Monotone`、`GR_SoftMono`、`GR_Vivid`、`GR_Standard`。
+
+          *(同步保留 `MenuTouchFull` v3.2 全菜单/1,500+弹窗/`Fn` 12 宫格触控，以及 `LookPicker` 全中文玻璃侧栏 + 6 轴纯内存微调 + `.cube` 打包工具。)*
 
           ---
 
-          ## 快速使用方式
-
-          1. 下载下方附件 **`a7c-open-plugin-{tag}-ram.zip`** 并解压得到 `beta-stage1-ram/` 目录（可对照 `SHA256SUMS.txt` 校验）；
-          2. 可直接让你的 AI Agent 阅读目录内的 **`DEPLOY_FOR_AGENT.md`** 照 Step 0 → Step 7 自动部署（或手动运行 `deploy_a7c_beta.py --mode verify-local` / `check-only` / `deploy`）；
-          3. 需要制作自己的 SD 卡电影/胶片 LUT 包，请见目录内 **`LUT_IMPORT_GUIDE.md`**。
+          ## 🚀 四类用户快速安装 / 升级
+          1. 下载下方 **`a7c-open-plugin-{tag}-sd-boot.zip`** 并解压（可对照 `SHA256SUMS.txt` 校验；Windows 用户可直接双击 `install_windows.bat` 或让 AI Agent 阅读 `DEPLOY_FOR_AGENT.md`）：
+          2. 对照自身情况操作（详情见 `docs/UPGRADE_AND_FAQ.md`）：
+             - **全新用户**：用 `prepare-sd` 拷入 `mods/` 与 `ZVC/` → 保持蓝牙开/飞行模式关 → 走两阶段 Zadig 驱动运行一次 `install` → 拔电池冷启 30 秒；
+             - **`v0.1.x` / `v0.2.x` 纯 RAM 用户**：免重装驱动！拔电池清旧内存 → 跑 `prepare-sd`（保留原 `/ZVC/`）→ 跑一次 `install`；
+             - **早期内测用户**：直接重跑 `install` 覆盖机身 6 件套 + `prepare-sd` 更新 SD 卡文件；
+             - **⚠️ 装过其它第三方持久自启版的用户**：**务必先按原项目方法彻底卸载并拔电池冷启回原厂**再安装（脚本会自动检测未知钩子并阻止冲突）。
 
           ---
 
-          ## ⚖️ 严禁商用与防抄袭强制署名声明
-
-          - 本发布包与对应源码依据 **PolyForm Noncommercial License 1.0.0**（见包内 `LICENSE` 与 `NOTICE`）发布，**严格禁止任何形式的商业用途**（含收费代装、付费群/付费网盘售卖、商业软硬件捆绑等）。
-          - 任何引用、移植、制作教程或二次分发，必须在显眼位置注明源仓库地址 **[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)** 并完整保留 `LICENSE`、`NOTICE` 及 `THIRD_PARTY_NOTICES.md`。
+          ## ⚖️ 非商用、发布说明与致谢
+          - 当前 SD 卡底座与专属校色仍在持续维护与打磨边界问题，本阶段免费提供预编译升级包及完全明文开源的部署/卸载脚本与 LUT 打包工具，后续稳定版本再逐步开放底层源码。
+          - 依据 **PolyForm Noncommercial License 1.0.0**（见 `LICENSE` 与 `NOTICE`）发布，**严禁任何商业用途、去署名再分发或倒卖**；诚挚致谢全部上游开源项目（详见 `THIRD_PARTY_NOTICES.md`）。
           """)
           Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
           PY
@@ -108,11 +121,11 @@ jobs:
               --draft=false \
               --prerelease=false \
               --latest \
-              --title "Sony α7C FW 2.00 Pure-RAM ${RELEASE_TAG} (全中文 LUT / 6轴微调 / SD热导入)" \
+              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (脱机自启 / 专属校色对比 / 11档扩展包)" \
               --notes-file dist/RELEASE_NOTES.md
           else
             gh release create "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/SHA256SUMS.txt" \
               --latest \
-              --title "Sony α7C FW 2.00 Pure-RAM ${RELEASE_TAG} (全中文 LUT / 6轴微调 / SD热导入)" \
+              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (脱机自启 / 专属校色对比 / 11档扩展包)" \
               --notes-file dist/RELEASE_NOTES.md
           fi
