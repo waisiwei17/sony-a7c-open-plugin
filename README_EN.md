@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.2` SD-Boot & Color Edition
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.1` SD-Boot & Color Edition
 
 <p align="center"><a href="README.md">简体中文</a> | <strong>English</strong></p>
 
@@ -53,8 +53,8 @@ Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` a
 ## 🚀 Quick Start (AI-Assisted Deployment & 4 Upgrade Paths)
 
 ### Option 1: Let Your AI Agent Deploy / Upgrade Safely (Recommended)
-Download **`a7c-open-plugin-v0.3.2-sd-boot.zip`** from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) (or sparse-checkout `release/v0.3-sd-boot/`) and ask your AI coding assistant:
-> **"Please read `DEPLOY_FOR_AGENT.md`, confirm which of the 4 user categories matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v0.3.2."**
+Download **`a7c-open-plugin-v0.3.1-sd-boot.zip`** from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) (or sparse-checkout `release/v0.3-sd-boot/`) and ask your AI coding assistant:
+> **"Please read `DEPLOY_FOR_AGENT.md`, confirm which of the 4 user categories matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v0.3.1."**
 
 👉 AI Deployment Manual (Chinese / detailed): **[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
 👉 4-User Upgrade Matrix & FAQ: **[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
@@ -71,7 +71,7 @@ Download **`a7c-open-plugin-v0.3.2-sd-boot.zip`** from [**Releases**](https://gi
 ### Option 2: Manual Installation (Windows Interactive Menu / macOS / Linux)
 Prefer installing step by step yourself without an AI Agent? Follow our full manual guide:
 - **Step-by-step Manual Guide (Chinese)**: **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)** (covers two-stage Zadig `libusb-win32` setup, Windows `install_windows.bat`, macOS/Linux CLI, battery-pull card switching, and error troubleshooting).
-- Extract `a7c-open-plugin-v0.3.2-sd-boot.zip` and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall` (`v0.3.2` fixes the legacy `axmlparserpy`/`typeconstants` import bug and works on Python `3.10`–`3.15` with only the 3 `requirements.txt` packages).
+- Extract `a7c-open-plugin-v0.3.1-sd-boot.zip` and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall` (`v0.3.1` fixes the legacy `axmlparserpy`/`typeconstants` import bug and works on Python `3.10`–`3.15` with only the 3 `requirements.txt` packages).
 
 ### Option 3: Pack Your Own `.cube` 3D LUTs
 👉 LUT Packaging & Import Guide: **[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)** (uses zero-dependency [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py))
@@ -96,7 +96,7 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 │   ├── UPGRADE_AND_FAQ.md                 # 4-user upgrade matrix, battery-pull swap & FAQ
 │   └── assets/                            # EXIF-stripped real-camera comparison images
 └── release/
-    ├── v0.3-sd-boot/                      # Recommended: v0.3.2 SD-Boot & Color bundle
+    ├── v0.3-sd-boot/                      # Recommended: v0.3.1 SD-Boot & Color bundle
     │   ├── deploy_a7c_sd_boot.py          # Open-source installer, conflict guard & uninstaller
     │   ├── install_windows.bat            # Windows double-click interactive menu
     │   ├── MANUAL_INSTALL.md              # Bundled manual install guide copy

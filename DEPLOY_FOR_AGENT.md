@@ -1,4 +1,4 @@
-# AI Agent 零失误安全部署与升级手册 — Sony α7C (ILCE-7C FW 2.00) `v0.3.2`
+# AI Agent 零失误安全部署与升级手册 — Sony α7C (ILCE-7C FW 2.00) `v0.3.1`
 
 > **官方发布地址**：**[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)**
 > **当前发行内容**：SD 卡脱机自动加载底座 + `MenuTouchFull` v3.2 + **新版 α7C 专属校色 `LookPicker`（内置 18 档 + 扩展 11 档包 `a7c_extra_11.bin`）**
@@ -42,7 +42,7 @@
 
 ## Step 1：获取 `release/v0.3-sd-boot/` 发行目录
 
-推荐让用户从 GitHub Releases 下载最新 **`a7c-open-plugin-v0.3.2-sd-boot.zip`** 并解压（若用户更偏好手工操作，可指引其查阅同目录的 `MANUAL_INSTALL.md`）；或用 Git 稀疏检出仅拉取发行包目录：
+推荐让用户从 GitHub Releases 下载最新 **`a7c-open-plugin-v0.3.1-sd-boot.zip`** 并解压（若用户更偏好手工操作，可指引其查阅同目录的 `MANUAL_INSTALL.md`）；或用 Git 稀疏检出仅拉取发行包目录：
 
 ```powershell
 git clone --filter=blob:none --no-checkout --depth 1 https://github.com/waisiwei17/sony-a7c-open-plugin.git a7c-sd-boot
@@ -89,8 +89,8 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -B deploy_a7c_sd_boot.py --mode check-only --usb-backend auto
 ```
-- **若首次运行退出码为 `2`**：说明 Windows 尚未给相机绑定 `libusb-win32`。请用管理员打开 [Zadig](https://zadig.akeo.ie/) → 勾选 `Options -> List All Devices` → 为当前看到的 Sony 相机 PID（`054C:0D29` 或已切换后的 `054C:0336`）选择 **`libusb-win32`** → 点击 `Install/Replace Driver`。
-- 绑定第一个 PID 后重跑 `--mode check-only`：它会触发相机切换至 Service Mode（`054C:0336`）并可能再次退出码 `2`，此时**不要拔线**，再打开 Zadig 为 `054C:0336` 同样安装一次 **`libusb-win32`**，然后重跑 `--mode check-only` 直至看到：
+- **若首次运行退出码为 `2`**：说明 Windows 尚未给相机绑定 `libusb-win32`（新版脚本会自动输出 `[DIAG]` 精准提示当前缺少哪个 PID 的驱动）。请用户**以管理员打开 [Zadig](https://zadig.akeo.ie/)**（建议与终端并排放置）→ 勾选 `Options -> List All Devices` → 为下方 `USB ID` 栏匹配当前阶段（`054C 0D29` 中文常显示 **`USB 大容量存储设备`**，切模式后 `054C 0336` 显示 **`Sony USB Device`**；注意别选成 PS 手柄 `054C:09CC`）的设备选择 **`libusb-win32`**（⚠️ 装完左边 `Driver:` 会显示 `libusb0`，`libusb0` 即 `libusb-win32`）→ 点击 `Install/Replace Driver`。
+- 绑定 `054C:0D29` 后重跑 `--mode check-only`：终端打印 `Switching to service mode` 且相机屏幕退出大容量界面跳到**「在该观看模式下没有影像。」（或黑屏）**，代表已成功切入 Service Mode（`054C:0336`）。此时**绝对不要拔线或关机**，立刻切回 Zadig 为 `Sony USB Device (054C 0336)` 同样安装一次 **`libusb-win32`**，然后重跑 `--mode check-only` 直至看到：
   `[a7c-sd-boot] Preflight PASS: ILCE-7C FW 2.00, Bluetooth /tmp_bt ready, zero third-party conflict.`
 - **若返回退出码 `3`（`[CONFLICT_BLOCKED]`）**：说明机身内残留有其它第三方持久钩子。**必须立即停止**，指导用户先彻底卸载第三方插件并拔电池验证回原厂后才能继续。
 

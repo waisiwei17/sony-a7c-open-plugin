@@ -230,11 +230,15 @@ def configure_libusb(backend_mode: str = "libusb0") -> str:
             chosen_lib1 = libusb1_path
             selected = f"auto->libusb1 ({chosen_lib1})"
 
-    if chosen_lib0 or chosen_lib1:
+    if chosen_lib0 or chosen_lib1 or backend_mode in ("libusb0", "libusb1"):
         original_find = ctypes.util.find_library
 
         def _find_library(name: str):
             base = name.removesuffix(".dll")
+            if (backend_mode == "libusb0" or (chosen_lib0 and not chosen_lib1)) and base in ("usb-1.0", "libusb-1.0"):
+                return None
+            if (backend_mode == "libusb1" or (chosen_lib1 and not chosen_lib0)) and base in ("usb-0.1", "libusb0"):
+                return None
             if base in ("usb-0.1", "libusb0", "usb") and chosen_lib0:
                 return chosen_lib0
             if base in ("usb-1.0", "libusb-1.0", "usb") and chosen_lib1:

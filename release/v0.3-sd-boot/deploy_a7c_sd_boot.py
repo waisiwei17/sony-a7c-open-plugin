@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.2.
+"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.1.
 
 ZERO external repository dependencies: only requires Python 3.10+, ./vendor_usb/, ./payloads/,
 ./sd_card_files/, and `pip install -r requirements.txt` (pyusb, libusb-package, pycryptodomex).
@@ -33,6 +33,7 @@ import os
 import re
 import shutil
 import struct
+import subprocess
 import sys
 import time
 import warnings
@@ -383,11 +384,15 @@ def configure_libusb(backend_mode: str = "auto") -> str:
             chosen_lib1 = libusb1_path
             selected = f"auto->libusb1 ({chosen_lib1})"
 
-    if chosen_lib0 or chosen_lib1:
+    if chosen_lib0 or chosen_lib1 or backend_mode in ("libusb0", "libusb1"):
         original_find = ctypes.util.find_library
 
         def _find_library(name: str):
             base = name.removesuffix(".dll")
+            if (backend_mode == "libusb0" or (chosen_lib0 and not chosen_lib1)) and base in ("usb-1.0", "libusb-1.0"):
+                return None
+            if (backend_mode == "libusb1" or (chosen_lib1 and not chosen_lib0)) and base in ("usb-0.1", "libusb0"):
+                return None
             if base in ("usb-0.1", "libusb0", "usb") and chosen_lib0:
                 return chosen_lib0
             if base in ("usb-1.0", "libusb-1.0", "usb") and chosen_lib1:
@@ -397,6 +402,95 @@ def configure_libusb(backend_mode: str = "auto") -> str:
         ctypes.util.find_library = _find_library
 
     return selected
+
+
+def format_windows_usb_diagnostics(rows: list[dict]) -> list[str]:
+    """Build actionable Chinese+English troubleshooting lines from Windows Get-PnpDevice rows."""
+    active_rows = [r for r in rows if str(r.get("Status") or "").strip().lower() != "unknown"]
+    if not active_rows:
+        return [
+            "[DIAG] No active Sony camera USB device (054C:0D29 / 054C:0336) seen by Windows PnP.",
+            "  Check: 1) Camera powered ON; 2) USB cable supports data transfer (not charge-only);",
+            "         3) Plug directly into a PC USB port; 4) MENU -> Setup -> USB Connection = Mass Storage.",
+        ]
+
+    def _has_pid(row: dict, pid: str) -> bool:
+        return pid.upper() in str(row.get("InstanceId") or "").upper()
+
+    def _is_libusb32(row: dict) -> bool:
+        return str(row.get("Class") or "").strip().lower() == "libusb-win32 devices"
+
+    active_0336 = [r for r in active_rows if _has_pid(r, "PID_0336")]
+    if active_0336:
+        unready = [r for r in active_0336 if not _is_libusb32(r) or str(r.get("Status") or "").upper() != "OK"]
+        if unready:
+            sample = unready[0]
+            cls_name = sample.get("Class") or "(NONE)"
+            fname = sample.get("FriendlyName") or "Sony USB Device"
+            return [
+                f"[DIAG] Detected 054C:0336 (Service Mode) currently at Status={sample.get('Status')}, Class={cls_name}, Name={fname!r}.",
+                "  -> DO NOT UNPLUG OR POWER OFF THE CAMERA!",
+                "  -> Open Zadig (Run as Administrator) -> Options -> List All Devices -> select 'Sony USB Device' (USB ID: 054C 0336)",
+                "     -> choose target driver 'libusb-win32' (NOT WinUSB) -> click Install/Replace Driver (left box becomes 'libusb0' = OK)",
+                "     -> then WITHOUT unplugging, re-run [3] Read-only camera check.",
+            ]
+        return [
+            "[DIAG] 054C:0336 is already bound to libusb-win32 (Status=OK) in Windows PnP, wait 3-5 seconds WITHOUT unplugging and re-run [3].",
+        ]
+
+    active_0d29 = [r for r in active_rows if _has_pid(r, "PID_0D29")]
+    if active_0d29:
+        unready = [r for r in active_0d29 if not _is_libusb32(r) or str(r.get("Status") or "").upper() != "OK"]
+        if unready:
+            sample = unready[0]
+            cls_name = sample.get("Class") or "(NONE)"
+            fname = sample.get("FriendlyName") or "USB Mass Storage Device"
+            return [
+                f"[DIAG] Detected 054C:0D29 (Mass Storage) currently using Class={cls_name!r}, Name={fname!r} instead of 'libusb-win32 devices'.",
+                "  -> Open Zadig (Run as Administrator) -> Options -> List All Devices",
+                "  -> select 'USB 大容量存储设备' / 'ILCE-7C' whose USB ID box shows 054C 0D29 (do NOT pick PS controller 054C:09CC)",
+                "  -> choose target driver 'libusb-win32' (NOT WinUSB) -> click Replace Driver (left box shows 'libusb0' = success) -> re-run [3].",
+            ]
+        return [
+            "[DIAG] 054C:0D29 is bound to libusb-win32 (Status=OK). Re-run [3] once; if 'Switching to service mode' prints, do NOT unplug while binding 054C:0336.",
+        ]
+
+    other_pids = [r for r in active_rows if _has_pid(r, "PID_0D2A") or _has_pid(r, "PID_0D2B")]
+    if other_pids:
+        sample = other_pids[0]
+        return [
+            f"[DIAG] Camera detected with non-Mass-Storage USB ID ({sample.get('InstanceId')}).",
+            "  -> On the camera: MENU -> Setup -> USB Connection -> set to 'Mass Storage' (大容量存储器), NOT Auto/MTP/PC Remote.",
+        ]
+
+    return []
+
+
+def diagnose_windows_sony_usb() -> list[str]:
+    """Read-only Windows PnP inspection when no camera is opened via libusb."""
+    if os.name != "nt":
+        return []
+    ps_cmd = (
+        "Get-PnpDevice | Where-Object { $_.InstanceId -match 'VID_054C&(PID_0D29|PID_0336|PID_0D2A|PID_0D2B|PID_02A9)' } "
+        "| Select-Object Status, Class, FriendlyName, InstanceId | ConvertTo-Json -Compress"
+    )
+    try:
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_cmd],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        raw = (proc.stdout or "").strip()
+        if not raw:
+            rows: list[dict] = []
+        else:
+            parsed = json.loads(raw)
+            rows = parsed if isinstance(parsed, list) else ([parsed] if isinstance(parsed, dict) else [])
+        return format_windows_usb_diagnostics(rows)
+    except Exception:
+        return []
 
 
 def _import_usb_transport():
@@ -708,7 +802,7 @@ def run_session(
         zve10_senser.install("length")
     senserShellCommand(driverName="libusb", complete=_on_camera)
     if not session_entered:
-        time.sleep(2.0)
+        time.sleep(3.0)
         senserShellCommand(driverName="libusb", complete=_on_camera)
 
     if out_log is not None:
@@ -726,6 +820,8 @@ def run_session(
             "a powered-on ILCE-7C (FW 2.00) in USB Mass Storage mode.",
             file=sys.stderr,
         )
+        for diag_line in diagnose_windows_sony_usb():
+            print(diag_line, file=sys.stderr)
         return 2
 
     print(f"[PASS] {mode} complete.", flush=True)
@@ -736,7 +832,7 @@ def run_session(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.2)"
+        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.1)"
     )
     ap.add_argument(
         "--mode",

@@ -1,4 +1,4 @@
-# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.3.2`
+# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.3.1`
 
 > 💡 **提示**：如果你手头有 AI 编程助手（如 Cursor / Antigravity / Claude Code / Codex 等），我们依然更推荐直接把 [`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md) 交给 AI Agent，让它按步骤代跑命令并核对输出，最省心也不容易漏步。
 > 如果你更喜欢**自己手动操作**（无需借助任何 AI），完全按照本手册从上到下逐项执行即可。
@@ -34,7 +34,7 @@
 
 ## 一、下载并解压发行压缩包
 
-1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.3.2-sd-boot.zip`**。
+1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**。
 2. 将压缩包完整解压到一个**短路径、纯英文、无空格的文件夹**，例如：
    - Windows 示例：`C:\a7c-sd-boot\`
    - macOS / Linux 示例：`~/a7c-sd-boot/`
@@ -66,7 +66,7 @@
 
 1. 把相机准备使用的 SD 卡插进**电脑读卡器**，打开“此电脑”看清它的盘符（假设是 `F:`）。
 2. 回到 `install_windows.bat` 菜单，输入 **`2`** 并按回车。
-3. 提示 `Enter SD card drive root (e.g. F:\):` 时输入 **`F:\`**（请换成你实际的 SD 卡盘符）并按回车。
+3. 提示 `Enter SD card drive (e.g. F or F:\):` 时输入盘符（如 **`F`**、**`F:`** 或 **`F:\`**，支持各种格式）并按回车。
    - 该操作**不会删除你卡里的照片或已有 `/ZVC/*.bin` 滤镜包**，只负责把最新的 `mods/MenuTouchFull.mod`、`mods/LookPicker.mod` 以及 `ZVC/a7c_extra_11.bin` 复制到 SD 卡根目录并完成校验。
    - *(备选：如果你习惯手动拖拽，也可以直接把 `sd_card_files` 里面的 `mods` 和 `ZVC` 两个文件夹手工复制合并到 SD 卡根目录。)*
 4. 看到 **`[PASS] SD card prepared ...`** 后，在 Windows 右下角“安全删除硬件”弹出读卡器，将 SD 卡**插回相机并盖好卡仓门**。
@@ -78,25 +78,28 @@
 1. 打开相机电源，再次确认：**蓝牙功能 = 开**、**飞行模式 = 关**、**USB 连接 = 大容量存储器**，然后用数据线把相机连上电脑。
 2. 回到 `install_windows.bat` 菜单，输入 **`3`** 并按回车（只读体检 `--mode check-only`）。
    - **老用户提示**：如果你是 `v0.1.x` / `v0.2.x` / 早期内测用户，之前已经绑定过驱动，这里大概率会**一次性直接通过**并看到 `Preflight PASS`，可直接跳去第 4 步。
-   - **全新用户正常会出现退出码 `2` 提示**（需要两阶段绑定 Zadig `libusb-win32` 驱动，**请不要慌也不要拔线**，严格按以下 **A → B → C** 三小步做一次即可永久生效）：
+   - **全新用户正常会出现退出码 `2` 提示**（需要两阶段绑定 Zadig `libusb-win32` 驱动）。**强烈建议把管理员运行的 [Zadig](https://zadig.akeo.ie/) 窗口与黑色菜单窗口左右并排开着，从头到尾绝对不要拔 USB 线也不要关相机**，按以下 **A → B → C** 一次性绑定即可永久生效：
 
 #### 阶段 A：绑定第一个设备 `054C:0D29`（大容量存储模式）
-1. 下载并**以管理员身份运行**开源驱动工具 **[Zadig](https://zadig.akeo.ie/)**（官方免费小工具，无需安装）。
-2. 点击顶部菜单 **`Options`** → 勾选 **`List All Devices`**。
-3. 在中间的下拉列表中找到 **`ILCE-7C`**（或下方显示 USB ID 为 **`054C`** / **`0D29`** 的设备；如果列表里带 `(Interface 0)` 等字样请选中主设备或确保 `USB ID` 栏正是 **`054C 0D29`**）。
-4. 将右侧目标驱动（`Driver` 箭头右边）切换为 **`libusb-win32`**（注意是 `libusb-win32`，不是 `WinUSB`）。
-5. 点击 **`Replace Driver`**（或 `Install Driver`），等待提示成功。
+1. **右键 Zadig → 「以管理员身份运行」**，点击顶部菜单 **`Options`** → 勾选 **`List All Devices`**。
+2. 在最上面一条设备下拉列表里，找到下方 `USB ID` 栏显示为 **`054C` / `0D29`** 的设备：
+   - ⚠️ **中文版 Windows 重要提醒**：在安装前，这个设备通常直接显示叫 **`USB 大容量存储设备`**（安装后才会显示为 `ILCE-7C`）；如果电脑连过索尼 PS 手柄（如 `054C:09CC`），**务必核对下面两个方框 `USB ID` 是 `054C` 与 `0D29`**（只用来确认，框内文字不能手动修改）。
+3. 将右侧目标驱动（绿色箭头右边）点上下箭头切换为 **`libusb-win32`**（⚠️ 千万不要保持默认的 `WinUSB`）。
+4. 点击 **`Replace Driver`**（或 `Install Driver`），等弹出 **`The driver was installed successfully`** 点 `Close`。
+   - 💡 **重要提示**：装完后左边 `Driver:` 框显示成 **`libusb0 (v1.x.x.x)`**，**`libusb0` 就是 `libusb-win32` 的内部名称，代表已经绑定成功**！不要因为写着 `libusb0` 就再去点 `Reinstall Driver`。
 
 #### 阶段 B：切换至 Service Mode 并绑定第二个设备 `054C:0336`
-1. **保持相机开机且数据线不要拔**，回到 `install_windows.bat` 菜单再次输入 **`3`** 并按回车。
-2. 此时脚本会通过刚绑好的通道通知相机切换为 **Sony Service Mode**，屏幕会进入 USB 模式提示画面；因为切换后的新 USB ID（`054C:0336`）还没绑过驱动，这次脚本会再次提示找不到 `054C:0336`（退出码 `2`）——**此时千万不要拔线或关相机！**
-3. 切回 **Zadig**（如果列表没刷新，重新勾选或点刷新，`Options -> List All Devices`）：
-   - 现在下拉列表会出现一个 USB ID 为 **`054C` / `0336`** 的设备（通常叫 `Sony Digital Still Camera` 或 `ILCE-7C`）。
-   - 同样将右侧目标驱动选为 **`libusb-win32`**，点击 **`Replace Driver / Install Driver`** 并等待完成。
+1. **保持相机开机且数据线绝对不要拔**，去旁边的黑框菜单再次输入 **`3`** 并按回车。
+2. 此时黑框会打印 **`Switching to service mode`**，紧接着相机屏幕会**退出大容量模式、跳到「在该观看模式下没有影像。」（或短暂黑屏）**——
+   - ✅ **出现这个画面就是 100% 切入成功了！**因为新的 `054C:0336` 还没装驱动，黑框接着报 `Operation timed out`（退出码 `2`）属于完全正常的等待状态——**千万不要拔线也不要关相机！（一旦拔线重插，相机会立刻退回 `054C:0D29`）**
+3. **直接切回旁边的 Zadig 窗口**（如未刷新可重新打开管理员 Zadig 或点 `Options -> List All Devices`）：
+   - 点开顶部设备下拉列表，选择 **`Sony USB Device`**，核对下方 `USB ID` 自动变成 **`054C` / `0336`**（此时左边 `Driver:` 应显示为 `(NONE)`）。
+   - 将右侧目标驱动用上下箭头切到 **`libusb-win32`**（⚠️ 不要用 `WinUSB`），点击 **`Install Driver`**（如有安全软件拦截弹窗请点允许），等待左下角提示 `SUCCESS`、左边 `Driver:` 变成 **`libusb0`** 后点 `Close`。
 
 #### 阶段 C：确认只读体检最终通过
-- 再次回到 `install_windows.bat` 输入 **`3`** 并按回车。
-- 看到以下绿色关键行即代表相机连接、固件版本 `2.00`、蓝牙 `/tmp_bt` 内存盘与防冲突检查**全部通过**：
+- **依然不要拔线**，切回黑框菜单再输入一次 **`3`** 并按回车（若第一次因系统驱动加载慢刚好擦边超时，**不要拔线等 5 秒钟**再按一次 `3` 即可）。
+- 看到以下关键输出即代表相机连接、固件版本 `2.00`、蓝牙 `/tmp_bt` 内存盘与防冲突检查**全部通过**：
+  > `Found a camera in service mode`
   > `[a7c-sd-boot] Preflight PASS: ILCE-7C FW 2.00, Bluetooth /tmp_bt ready, zero third-party conflict.`
 - ⚠️ 如果此处提示 `[ACTION_NEEDED] /tmp_bt is NOT mounted`：说明相机蓝牙没开或开着飞行模式，拔线去相机开启蓝牙后重来。
 - ⚠️ 如果此处提示 `[CONFLICT_BLOCKED]`（退出码 `3`）：说明机内残存其它第三方持久插件，**务必先卸载第三方插件并拔电池冷启回原厂**，切勿强行安装。
@@ -174,9 +177,9 @@ python -B deploy_a7c_sd_boot.py --mode install --confirm-install --usb-backend a
 | 看到的提示 / 现象 | 原因与解决办法 |
 | --- | --- |
 | `Python 3.10+ not found` | 安装 Python 时未勾选 `Add python.exe to PATH`，重新运行官方安装包勾选 `Add to PATH` 或重启终端窗口。 |
-| 旧版 `v0.3.0` 曾报缺 `axmlparserpy` / `typeconstants` | 这是 `v0.3.0` 的冗余依赖 Bug，已在 **`v0.3.2`** 修复；重新下载 `v0.3.2` 后只需 `requirements.txt` 的 3 个包（Python 3.10–3.15 全兼容），无需装那些冗余包。 |
+| 旧版 `v0.3.0` 曾报缺 `axmlparserpy` / `typeconstants` | 这是早期 `v0.3.0` 的冗余依赖 Bug，已在 **`v0.3.1`** 修复；重新下载新版 `v0.3.1` 后只需 `requirements.txt` 的 3 个包（Python 3.10–3.15 全兼容），无需装那些冗余包。 |
 | `pip install` 下载超时 / 很慢 | 挂在海外源慢时，手工执行：`.\.venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple` |
-| 退出码 `2`：`No Sony camera found in Mass Storage (054C:0D29) or Service Mode (054C:0336)` | 检查：① 数据线是否为纯充电线；② 相机菜单 `USB连接` 是否为`大容量存储器`；③ Windows 下是否分别在 Zadig 里给 **`054C:0D29`** 和切换后的 **`054C:0336`** **两次都绑定了 `libusb-win32`**。 |
+| 退出码 `2`：`No Sony camera found` / `[DIAG] ...` | **`v0.3.1` 会在报错末尾附带 `[DIAG]` 精确诊断**：① 看清是 `054C:0D29`（`USB 大容量存储设备`）还是 `054C:0336`（`Sony USB Device`）没装好 **`libusb-win32`**；② **注意 Zadig 装完左边显示 `libusb0` 就是成功**；③ 切出 `0336` 后相机显示**「在该观看模式下没有影像。」**属正常，**切勿拔线**，直接给 `Sony USB Device (054C 0336)` 装 `libusb-win32` 后再按 `3`；④ 若出现其它 PID，检查相机 `USB 连接` 是否为 `大容量存储器`。 |
 | `[ACTION_NEEDED] /tmp_bt is NOT mounted as rw tmpfs` | 相机当前没开蓝牙或开着飞行模式。拔线到相机设置：`蓝牙功能 = 开`、`飞行模式 = 关`，等 5 秒后再插线体检。 |
 | 退出码 `3`：`[CONFLICT_BLOCKED]` | 机身里留有其它第三方持久插件的自启配置。先按原项目方法彻底卸载并拔电池确认回到原厂 6 页签后再装本版。 |
 | 装完开机按 `MENU` 只有 6 页签 | ① 刚通电 10～20 秒内引导还在安全排队加载，退回拍摄界面等几秒再按 `MENU`；② 检查卡根目录是否存在 `/mods/MenuTouchFull.mod`、是否误放了 `A7C_OFF`、或蓝牙是否保持开启；③ 初次安装后是否拔过电池冷启 30 秒。 |

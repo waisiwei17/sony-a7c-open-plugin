@@ -1,4 +1,4 @@
-# 四类用户升级路径与日常使用问答（`v0.3.2`）
+# 四类用户升级路径与日常使用问答（`v0.3.1`）
 
 > 对应工具：`release/v0.3-sd-boot/deploy_a7c_sd_boot.py` 与 `install_windows.bat`
 > 👉 如需手把手完整安装步骤（含两阶段 Zadig 驱动教程与 macOS/Linux 命令），请看 **[`MANUAL_INSTALL.md`](MANUAL_INSTALL.md)**；使用 AI 助手自动部署请看 **`DEPLOY_FOR_AGENT.md`**。

@@ -78,7 +78,7 @@ jobs:
 
           ## ✨ 本版核心更新
 
-          > **🔧 `v0.3.2` 维护更新**：修复 Windows 下 `install_windows.bat` 选 `[2]` 输入 `F:\` 时末尾反斜杠触发引号转义导致误报 `F:"` 不存在的问题（现支持 `F`、`F:`、`F:\` 等任意格式）；同时包含 `v0.3.1` 的最小依赖修复（Python `3.10`–`3.15` 仅需 `requirements.txt` 中的 3 个依赖，不再误报 `axmlparserpy`/`typeconstants`）与手把手 **[`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md)** 手动安装指南（仍推荐优先使用 `DEPLOY_FOR_AGENT.md` 让 AI Agent 代部署）。
+          > **🔧 `v0.3.1` 综合热修复与文档完善版**：① 修复 Windows 纯净环境下冗余导入 `axmlparserpy`/`typeconstants` 报错（Python `3.10`–`3.15` 仅需 `requirements.txt` 3 个最小依赖）；② 修复 Windows `install_windows.bat` 选 `[2]` 输入 `F:\` 触发引号转义报错 `F:"` 的问题；③ 防止系统 `libusb-1.0.dll` 劫持 `libusb0`，并在找不到相机时自动输出 Windows `VID_054C` 驱动精确诊断；④ 新增手把手 **[`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md)** 手动安装指南与 Zadig 实战避坑提示（仍推荐优先使用 `DEPLOY_FOR_AGENT.md` 让 AI Agent 代部署）。
 
           ### 1. SD 卡脱机自动加载（告别反复连电脑）
           - 一次在机身安装轻量引导壳（`62.6 KiB`），此后插着插件 SD 卡开机约 **10～20 秒**自动出现第 7 页 **`Mods`**；
@@ -143,7 +143,7 @@ jobs:
 
           ## ✨ What's New in {tag}
 
-          > **🔧 `v0.3.2` Hotfix & Docs**: Fixes the Windows `install_windows.bat` option `[2]` trailing-backslash quote-escaping bug (`F:\` turning into `F:"`, now cleanly supporting `F`, `F:`, `F:\`, etc.), includes the `v0.3.1` minimal-dependency USB fix (`pyusb`, `libusb-package`, `pycryptodomex` only on Python `3.10`–`3.15` with zero `axmlparserpy`/`typeconstants` errors), and bundles step-by-step manual instructions in [`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md) (AI-assisted setup via `DEPLOY_FOR_AGENT.md` remains recommended).
+          > **🔧 `v0.3.1` Consolidated Hotfix & Docs**: 1) Fixed the transitive `axmlparserpy`/`typeconstants` import crash so Python `3.10`–`3.15` needs only the 3 `requirements.txt` packages (`pyusb`, `libusb-package`, `pycryptodomex`); 2) Fixed the Windows `install_windows.bat` `[2]` trailing-backslash quote-escaping bug (`F:\` -> `F:"`); 3) Blocked stray `libusb-1.0.dll` hijacking when `libusb0` is selected and added automatic Windows `VID_054C` PnP driver diagnostics; 4) Added step-by-step manual setup & real-world Zadig tips in [`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md) (AI-assisted setup via `DEPLOY_FOR_AGENT.md` remains recommended).
 
           ### 1. Standalone SD-Card Auto-Boot (No Daily PC Tethering)
           - Install the lightweight `62.6 KiB` boot shell once; booting with a plugin SD card inserted automatically loads the 7th **`Mods`** tab within **10–20 seconds**;
