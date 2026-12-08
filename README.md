@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.0` SD-Boot & Color Edition
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.1` SD-Boot & Color Edition
 
 <p align="center"><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
 
@@ -50,10 +50,10 @@
 
 ---
 
-## 🚀 快速开始（支持 AI 一键部署 & 四类用户升级）
+## 🚀 快速开始（支持 AI 一键部署 & 手动安装 & 四类用户升级）
 
-### 方式一：让 AI Agent 照着手册帮你零失误部署 / 升级（最省心）
-下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.3.0-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
+### 方式一：让 AI Agent 照着手册帮你零失误部署 / 升级（推荐最省心）
+下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
 > **「请阅读 `DEPLOY_FOR_AGENT.md`，先确认我的相机属于四类用户中的哪一类，严格照步骤用 `deploy_a7c_sd_boot.py` 帮我安全写卡、校验并安装/升级 Sony α7C (FW 2.00) SD 卡自启版。」**
 
 👉 新版 AI 部署手册：**[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
@@ -68,8 +68,13 @@
 | **3. 本项目早期内测用户** | 直接再运行一次 `install` 自动覆盖机身引导壳，再用 `prepare-sd` 更新 SD 卡 `mods/LookPicker.mod` 与 `ZVC/a7c_extra_11.bin` |
 | **4. 装过其它第三方持久自启版的用户** | ⚠️ **务必先按原项目方法彻底卸载干净并拔电池重启确认回原厂**！新版部署器检测到未知预加载项会自动**安全拦截拒绝安装（退出码 `3`）**，防止钩子冲突 |
 
-### 方式二：Windows 图形菜单双击运行
-解压 `a7c-open-plugin-v0.3.0-sd-boot.zip` 后，直接双击运行 **`install_windows.bat`**，按数字菜单即可完成离线校验、写入 SD 卡、体检、安装、查状态与彻底卸载。
+### 方式二：自己手动安装（Windows 双击菜单 / macOS / Linux）
+不想借助 AI Agent、希望自己一步步手动安装的摄影师，请直接阅读手把手分步教程：
+
+👉 **完整手动安装指南（含两阶段 Zadig 图解步骤、macOS/Linux 命令与常见报错速查）**：**[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**
+
+- 下载并解压 `a7c-open-plugin-v0.3.1-sd-boot.zip` 后，Windows 用户直接双击 **`install_windows.bat`**，按 `[1] 离线自检 → [2] 写 SD 卡 → [3] 连线体检/绑驱动 → [4] 安装` 即可完成；macOS / Linux 命令行步骤亦已附在 [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md) 第三节。
+- *(注：`v0.3.1` 已修复旧版 `v0.3.0` 误导入 `axmlparserpy`/`typeconstants` 冗余依赖的问题，Python `3.10`–`3.15` 仅需 `requirements.txt` 中的 3 个最小依赖即可运行。)*
 
 ### 方式三：自制 SD 卡 `.cube` LUT 滤镜包
 👉 打包与实机导入指南：**[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)**（内置零依赖工具 [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py)）
@@ -89,12 +94,14 @@
 ├── docs/
 │   ├── COLOR_OPTIMIZATION.md              # 色彩优化说明、对比图与自助适配思路
 │   ├── LUT_IMPORT_GUIDE.md                # .cube 转 .bin 打包与 SD 卡导入指南
+│   ├── MANUAL_INSTALL.md                  # ⭐ 手动安装全流程指南（Windows 双击 / Zadig / macOS / Linux）
 │   ├── UPGRADE_AND_FAQ.md                 # 四类用户升级路径、日常切卡口诀与 FAQ
 │   └── assets/                            # 3 张实拍新老对比图（已剥离全部 EXIF/ICC）
 └── release/
     ├── v0.3-sd-boot/                      # ⭐ 主力推荐：SD 卡脱机自启 + 专属校色发行包
     │   ├── deploy_a7c_sd_boot.py          # 明文一键检查 / 写卡 / 安装 / 状态 / 卸载脚本
     │   ├── install_windows.bat            # Windows 双击菜单入口
+    │   ├── MANUAL_INSTALL.md              # 打包随附手动安装教程副本
     │   ├── a7c_pack_lut_bundle.py         # .cube 转 ZVLOOK01 .bin 打包工具
     │   ├── MANIFEST.sha256                # 9 份预编译产物的精确 SHA-256 锁定清单
     │   ├── vendor_usb/                    # 明文 MIT USB 通信层

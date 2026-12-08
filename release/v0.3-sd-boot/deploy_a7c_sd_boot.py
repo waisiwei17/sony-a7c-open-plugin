@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.0.
+"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.1.
 
 ZERO external repository dependencies: only requires Python 3.10+, ./vendor_usb/, ./payloads/,
 ./sd_card_files/, and `pip install -r requirements.txt` (pyusb, libusb-package, pycryptodomex).
@@ -391,7 +391,9 @@ def _import_usb_transport():
         sys.path.insert(0, str(VENDOR_USB_DIR))
     warnings.filterwarnings("ignore", category=SyntaxWarning, module=r"pmca\..*")
     try:
+        import usb.core  # noqa: F401
         from pmca.commands.usb import senserShellCommand
+        from pmca.usb.driver.generic.libusb import MscContext, VendorSpecificContext  # noqa: F401
         import zve10_senser
     except ImportError as exc:
         raise SystemExit(
@@ -719,7 +721,7 @@ def run_session(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.0)"
+        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.1)"
     )
     ap.add_argument(
         "--mode",

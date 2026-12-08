@@ -251,7 +251,9 @@ def _import_usb_transport():
         sys.path.insert(0, str(VENDOR_USB_DIR))
     warnings.filterwarnings("ignore", category=SyntaxWarning, module=r"pmca\..*")
     try:
+        import usb.core  # noqa: F401
         from pmca.commands.usb import senserShellCommand
+        from pmca.usb.driver.generic.libusb import MscContext, VendorSpecificContext  # noqa: F401
         import zve10_senser
     except ImportError as exc:
         raise SystemExit(

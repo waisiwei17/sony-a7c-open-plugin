@@ -28,6 +28,7 @@ jobs:
           set -euo pipefail
           (cd release/v0.3-sd-boot && sha256sum -c MANIFEST.sha256)
           cmp -s DEPLOY_FOR_AGENT.md release/v0.3-sd-boot/DEPLOY_FOR_AGENT.md
+          cmp -s docs/MANUAL_INSTALL.md release/v0.3-sd-boot/MANUAL_INSTALL.md
 
       - name: Build deterministic release ZIP and SHA256SUMS.txt
         run: |
@@ -76,6 +77,8 @@ jobs:
           ---
 
           ## ✨ 本版核心更新
+
+          > **🔧 `v0.3.1` 维护更新**：修复部分 Windows 环境下（Python 3.10–3.15）因底层继承 Sony-PMCA-RE 顶层冗余导入导致报错缺 `axmlparserpy` / `bytecode` / `typeconstants` 的问题（现仅需 `requirements.txt` 中的 3 个最小依赖）；同时新增手把手 **[`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md)** 手动安装指南（仍推荐优先使用 `DEPLOY_FOR_AGENT.md` 让 AI Agent 代部署）。
 
           ### 1. SD 卡脱机自动加载（告别反复连电脑）
           - 一次在机身安装轻量引导壳（`62.6 KiB`），此后插着插件 SD 卡开机约 **10～20 秒**自动出现第 7 页 **`Mods`**；
@@ -139,6 +142,8 @@ jobs:
           ---
 
           ## ✨ What's New in {tag}
+
+          > **🔧 `v0.3.1` Hotfix & Docs**: Fixed the Windows fresh-environment `axmlparserpy` / `bytecode` / `typeconstants` transitive import crash in `vendor_usb/pmca/commands/usb.py` so Python `3.10`–`3.15` works out-of-the-box with ONLY the 3 `requirements.txt` packages (`pyusb`, `libusb-package`, `pycryptodomex`), and added step-by-step manual instructions in [`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md) (AI-assisted setup via `DEPLOY_FOR_AGENT.md` remains recommended).
 
           ### 1. Standalone SD-Card Auto-Boot (No Daily PC Tethering)
           - Install the lightweight `62.6 KiB` boot shell once; booting with a plugin SD card inserted automatically loads the 7th **`Mods`** tab within **10–20 seconds**;
