@@ -1,4 +1,4 @@
-# AI Agent 零失误安全部署与升级手册 — Sony α7C (ILCE-7C FW 2.00) `v0.3.1`
+# AI Agent 零失误安全部署与升级手册 — Sony α7C (ILCE-7C FW 2.00) `v0.3.2`
 
 > **官方发布地址**：**[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)**
 > **当前发行内容**：SD 卡脱机自动加载底座 + `MenuTouchFull` v3.2 + **新版 α7C 专属校色 `LookPicker`（内置 18 档 + 扩展 11 档包 `a7c_extra_11.bin`）**
@@ -42,7 +42,7 @@
 
 ## Step 1：获取 `release/v0.3-sd-boot/` 发行目录
 
-推荐让用户从 GitHub Releases 下载最新 **`a7c-open-plugin-v0.3.1-sd-boot.zip`** 并解压（若用户更偏好手工操作，可指引其查阅同目录的 `MANUAL_INSTALL.md`）；或用 Git 稀疏检出仅拉取发行包目录：
+推荐让用户从 GitHub Releases 下载最新 **`a7c-open-plugin-v0.3.2-sd-boot.zip`** 并解压（若用户更偏好手工操作，可指引其查阅同目录的 `MANUAL_INSTALL.md`）；或用 Git 稀疏检出仅拉取发行包目录：
 
 ```powershell
 git clone --filter=blob:none --no-checkout --depth 1 https://github.com/waisiwei17/sony-a7c-open-plugin.git a7c-sd-boot

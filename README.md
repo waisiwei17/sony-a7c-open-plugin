@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.1` SD-Boot & Color Edition
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.2` SD-Boot & Color Edition
 
 <p align="center"><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
 
@@ -53,7 +53,7 @@
 ## 🚀 快速开始（支持 AI 一键部署 & 手动安装 & 四类用户升级）
 
 ### 方式一：让 AI Agent 照着手册帮你零失误部署 / 升级（推荐最省心）
-下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
+下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.3.2-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
 > **「请阅读 `DEPLOY_FOR_AGENT.md`，先确认我的相机属于四类用户中的哪一类，严格照步骤用 `deploy_a7c_sd_boot.py` 帮我安全写卡、校验并安装/升级 Sony α7C (FW 2.00) SD 卡自启版。」**
 
 👉 新版 AI 部署手册：**[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
@@ -73,8 +73,8 @@
 
 👉 **完整手动安装指南（含两阶段 Zadig 图解步骤、macOS/Linux 命令与常见报错速查）**：**[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**
 
-- 下载并解压 `a7c-open-plugin-v0.3.1-sd-boot.zip` 后，Windows 用户直接双击 **`install_windows.bat`**，按 `[1] 离线自检 → [2] 写 SD 卡 → [3] 连线体检/绑驱动 → [4] 安装` 即可完成；macOS / Linux 命令行步骤亦已附在 [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md) 第三节。
-- *(注：`v0.3.1` 已修复旧版 `v0.3.0` 误导入 `axmlparserpy`/`typeconstants` 冗余依赖的问题，Python `3.10`–`3.15` 仅需 `requirements.txt` 中的 3 个最小依赖即可运行。)*
+- 下载并解压 `a7c-open-plugin-v0.3.2-sd-boot.zip` 后，Windows 用户直接双击 **`install_windows.bat`**，按 `[1] 离线自检 → [2] 写 SD 卡 → [3] 连线体检/绑驱动 → [4] 安装` 即可完成；macOS / Linux 命令行步骤亦已附在 [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md) 第三节。
+- *(注：`v0.3.2` 已修复旧版 `v0.3.0` 误导入 `axmlparserpy`/`typeconstants` 冗余依赖的问题，Python `3.10`–`3.15` 仅需 `requirements.txt` 中的 3 个最小依赖即可运行。)*
 
 ### 方式三：自制 SD 卡 `.cube` LUT 滤镜包
 👉 打包与实机导入指南：**[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)**（内置零依赖工具 [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py)）

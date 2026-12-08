@@ -1,4 +1,4 @@
-# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.3.1`
+# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.3.2`
 
 > 💡 **提示**：如果你手头有 AI 编程助手（如 Cursor / Antigravity / Claude Code / Codex 等），我们依然更推荐直接把 [`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md) 交给 AI Agent，让它按步骤代跑命令并核对输出，最省心也不容易漏步。
 > 如果你更喜欢**自己手动操作**（无需借助任何 AI），完全按照本手册从上到下逐项执行即可。
@@ -34,7 +34,7 @@
 
 ## 一、下载并解压发行压缩包
 
-1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**。
+1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.3.2-sd-boot.zip`**。
 2. 将压缩包完整解压到一个**短路径、纯英文、无空格的文件夹**，例如：
    - Windows 示例：`C:\a7c-sd-boot\`
    - macOS / Linux 示例：`~/a7c-sd-boot/`
@@ -174,7 +174,7 @@ python -B deploy_a7c_sd_boot.py --mode install --confirm-install --usb-backend a
 | 看到的提示 / 现象 | 原因与解决办法 |
 | --- | --- |
 | `Python 3.10+ not found` | 安装 Python 时未勾选 `Add python.exe to PATH`，重新运行官方安装包勾选 `Add to PATH` 或重启终端窗口。 |
-| 旧版 `v0.3.0` 曾报缺 `axmlparserpy` / `typeconstants` | 这是 `v0.3.0` 的冗余依赖 Bug，已在 **`v0.3.1`** 修复；重新下载 `v0.3.1` 后只需 `requirements.txt` 的 3 个包（Python 3.10–3.15 全兼容），无需装那些冗余包。 |
+| 旧版 `v0.3.0` 曾报缺 `axmlparserpy` / `typeconstants` | 这是 `v0.3.0` 的冗余依赖 Bug，已在 **`v0.3.2`** 修复；重新下载 `v0.3.2` 后只需 `requirements.txt` 的 3 个包（Python 3.10–3.15 全兼容），无需装那些冗余包。 |
 | `pip install` 下载超时 / 很慢 | 挂在海外源慢时，手工执行：`.\.venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple` |
 | 退出码 `2`：`No Sony camera found in Mass Storage (054C:0D29) or Service Mode (054C:0336)` | 检查：① 数据线是否为纯充电线；② 相机菜单 `USB连接` 是否为`大容量存储器`；③ Windows 下是否分别在 Zadig 里给 **`054C:0D29`** 和切换后的 **`054C:0336`** **两次都绑定了 `libusb-win32`**。 |
 | `[ACTION_NEEDED] /tmp_bt is NOT mounted as rw tmpfs` | 相机当前没开蓝牙或开着飞行模式。拔线到相机设置：`蓝牙功能 = 开`、`飞行模式 = 关`，等 5 秒后再插线体检。 |

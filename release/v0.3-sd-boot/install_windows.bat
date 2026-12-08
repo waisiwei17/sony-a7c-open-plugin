@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ============================================================================
-echo  Sony a7C (ILCE-7C FW 2.00) SD-Boot v0.3.1 Installer ^& Manager
+echo  Sony a7C (ILCE-7C FW 2.00) SD-Boot v0.3.2 Installer ^& Manager
 echo ============================================================================
 echo.
 
@@ -48,7 +48,12 @@ if "%CHOICE%"=="1" (
     goto DONE
 )
 if "%CHOICE%"=="2" (
-    set /p SDROOT=Enter SD card drive root ^(e.g. F:\^): 
+    set "SDROOT="
+    set /p SDROOT=Enter SD card drive ^(e.g. F or F:\^): 
+    if defined SDROOT (
+        set "SDROOT=!SDROOT:"=!"
+        if "!SDROOT:~-1!"=="\" set "SDROOT=!SDROOT:~0,-1!"
+    )
     ".venv\Scripts\python.exe" -B deploy_a7c_sd_boot.py --mode prepare-sd --sd-dir "!SDROOT!"
     goto DONE
 )

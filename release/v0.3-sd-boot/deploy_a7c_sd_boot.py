@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.1.
+"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.2.
 
 ZERO external repository dependencies: only requires Python 3.10+, ./vendor_usb/, ./payloads/,
 ./sd_card_files/, and `pip install -r requirements.txt` (pyusb, libusb-package, pycryptodomex).
@@ -299,8 +299,21 @@ def check_third_party_conflicts(
         )
 
 
-def prepare_sd_card(sd_dir: Path, base_dir: Path = BASE_DIR) -> dict:
+def normalize_sd_dir(raw: str) -> Path:
+    """Normalize SD card root / path strings, guarding against Windows trailing-backslash quote escaping."""
+    cleaned = str(raw).strip().strip("\"'").strip()
+    if not cleaned:
+        raise ValueError("SD card directory path is empty.")
+    if len(cleaned) == 1 and cleaned.isascii() and cleaned.isalpha():
+        return Path(f"{cleaned.upper()}:\\")
+    if len(cleaned) == 2 and cleaned[0].isascii() and cleaned[0].isalpha() and cleaned[1] == ":":
+        return Path(f"{cleaned.upper()}\\")
+    return Path(cleaned)
+
+
+def prepare_sd_card(sd_dir: Path | str, base_dir: Path = BASE_DIR) -> dict:
     """Copy /mods/ and /ZVC/ payloads onto an SD card root while preserving existing /ZVC/ files."""
+    sd_dir = normalize_sd_dir(str(sd_dir))
     if not sd_dir.is_dir():
         raise FileNotFoundError(f"SD card root directory does not exist: {sd_dir}")
 
@@ -545,10 +558,12 @@ def run_session(
     )
 
     if mode == "prepare-sd":
-        if not sd_dir:
+        try:
+            target_sd = normalize_sd_dir(sd_dir)
+        except ValueError:
             print("[ERROR] --sd-dir is required for --mode prepare-sd (e.g. --sd-dir F:\\)", file=sys.stderr)
             return 1
-        res = prepare_sd_card(Path(sd_dir))
+        res = prepare_sd_card(target_sd)
         print(f"[PASS] SD card prepared at {res['sd_root']}:", flush=True)
         for item in res["copied"]:
             print(f"  {item['dest']} ({item['bytes']} B, sha256={item['sha256'][:16]}...)", flush=True)
@@ -721,7 +736,7 @@ def run_session(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.1)"
+        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v0.3.2)"
     )
     ap.add_argument(
         "--mode",
