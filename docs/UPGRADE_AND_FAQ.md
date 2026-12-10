@@ -1,4 +1,4 @@
-# 四类用户升级路径与日常使用问答（`v0.3.1`）
+# 用户升级路径与日常使用问答（`v0.4.0`）
 
 > 对应工具：`release/v0.3-sd-boot/deploy_a7c_sd_boot.py` 与 `install_windows.bat`
 > 👉 如需手把手完整安装步骤（含两阶段 Zadig 驱动教程与 macOS/Linux 命令），请看 **[`MANUAL_INSTALL.md`](MANUAL_INSTALL.md)**；使用 AI 助手自动部署请看 **`DEPLOY_FOR_AGENT.md`**。
@@ -11,9 +11,10 @@
 
 | 用户类型 | 升级前准备工作 | 操作步骤 | 升级后效果 |
 | --- | --- | --- | --- |
-| **1. 全新用户**（从未安装过） | 确认机型为 **α7C 一代（`ILCE-7C`）+ FW `2.00`**；开启蓝牙、关闭飞行模式、USB 设为大容量存储 | ① 用读卡器或 `--mode prepare-sd` 把 `mods/` 和 `ZVC/a7c_extra_11.bin` 写入 SD 卡<br>② 照 `DEPLOY_FOR_AGENT.md` 完成两阶段 Zadig `libusb-win32`（`054C:0D29` & `054C:0336`）<br>③ 运行一次 `--mode install --confirm-install`<br>④ 拔线并**拔电池 30 秒冷启动** | 插着插件 SD 卡开机约 10～20 秒自动出现第 7 页 `Mods`；后续加减插件或滤镜再也不用连电脑 |
-| **2. 本项目旧版纯 RAM 测试者**（`v0.1.x` / `v0.2.x`） | 无需卸载驱动！先**拔电池 30 秒**确保清干净旧版内存即可；原卡 `/ZVC/` 自用滤镜**完整保留** | ① 运行 `--mode prepare-sd --sd-dir <盘符>`（或手动把 `sd_card_files/` 拷入 SD 卡根目录，覆盖新版 `LookPicker.mod`）<br>② 连 USB 跑一次 `--mode install --confirm-install` 装入机身引导壳<br>③ 拔线拔电池冷启 | 告别每次重启重连电脑，保留已有全部 `/ZVC/` 滤镜包，并获得新版 18 档 + 11 档扩展滤镜 |
-| **3. 本项目早期内测版用户** | 无需重装驱动、无需手动卸载机身文件 | ① 运行 `--mode install --confirm-install`（自动覆盖机身引导壳，`/etc/ld.so.preload` 自动去重）<br>② 运行 `--mode prepare-sd`（或手动覆盖 SD 卡 `mods/LookPicker.mod` 与新增 `ZVC/a7c_extra_11.bin`） | 无缝升级到更稳定、防误热插拔死锁的最新版本 |
+| **0. 已安装过 `v0.3.x` SD 自启版** | ✅ 机身底座完全兼容，**无需连电脑、无需装驱动或重跑安装** | ① 在 Releases 下载 **`a7c-open-plugin-v0.4.0-new-mods-only.zip`**（仅含 2 个新插件；如需音效转换工坊 HTML 可下完整包并运行 `--mode prepare-sd`）<br>② 相机**关机**取出 SD 卡，把 `AspectCrop.mod` 与 `ShutterSound.mod` 复制进 **`SD:/mods/`**（保留原 `MenuTouchFull.mod`、`LookPicker.mod` 与 `/ZVC/`）<br>③ 如需使用机内无损裁切，在 SD 卡根目录新建空文件夹 **`CROP`**（`SD:/CROP/`）；如需自定义快门音可建 **`SOUNDS`**（`SD:/SOUNDS/`）<br>④ 插回相机并**拔电池静置 30 秒以上再装回冷启动**，开机等 10–20 秒按 `MENU` 即可在 `Mods` 页看到新插件 | 即刻获得 `AspectCrop` v1.0 构图遮罩/无损裁切与 `ShutterSound` v2.1 自定义快门音，原有 `/ZVC/` 滤镜完整保留 |
+| **1. 全新用户**（从未安装过） | 确认机型为 **α7C 一代（`ILCE-7C`）+ FW `2.00`**；开启蓝牙、关闭飞行模式、USB 设为大容量存储 | ① 用读卡器或 `--mode prepare-sd` 把 `mods/`（4 个 `.mod`）和 `ZVC/a7c_extra_11.bin` 写入 SD 卡<br>② 照 `DEPLOY_FOR_AGENT.md` 完成两阶段 Zadig `libusb-win32`（`054C:0D29` & `054C:0336`）<br>③ 运行一次 `--mode install --confirm-install`<br>④ 拔线并**拔电池 30 秒冷启动** | 插着插件 SD 卡开机约 10～20 秒自动出现第 7 页 `Mods`；后续加减插件或滤镜再也不用连电脑 |
+| **2. 本项目旧版纯 RAM 测试者**（`v0.1.x` / `v0.2.x`） | 无需卸载驱动！先**拔电池 30 秒**确保清干净旧版内存即可；原卡 `/ZVC/` 自用滤镜**完整保留** | ① 运行 `--mode prepare-sd --sd-dir <盘符>`（或手动把 `sd_card_files/` 拷入 SD 卡根目录）<br>② 连 USB 跑一次 `--mode install --confirm-install` 装入机身引导壳<br>③ 拔线拔电池冷启 | 告别每次重启重连电脑，保留已有全部 `/ZVC/` 滤镜包，一次性解锁 4 大插件与专属校色 |
+| **3. 早期阶段 2.3 内测版用户** | 无需重装驱动、无需手动卸载机身文件 | ① 运行 `--mode install --confirm-install`（覆盖最新 6 件套引导壳）<br>② 运行 `--mode prepare-sd` 同步更新 SD 卡 4 个 `.mod` 与扩展包 | 无缝升级到最新 `v0.4.0` 完整套件 |
 | **4. 装过「其它第三方持久自启版」的用户** | ⚠️ **强烈警告：必须先彻底卸载第三方自启！** | ① 按原第三方项目的说明移除其持久化自启钩子与预加载配置<br>② 拔电池 30 秒冷启确认菜单回到纯净原厂 6 页签<br>③ 再按“全新用户”步骤检查与安装 | 新版安装器检测到未知 `/etc/ld.so.preload` 或 `/setting/zvc/zvc-boot.sh` 时会自动拦截（退出码 `3`），避免两套钩子冲突 |
 
 ---
@@ -40,3 +41,15 @@
   ```powershell
   .\.venv\Scripts\python.exe -B deploy_a7c_sd_boot.py --mode uninstall --usb-backend auto
   ```
+
+### Q6：`AspectCrop` 机内裁切如何准备文件夹？输出存在哪里？为什么裁一张需要较长时间？
+- **使用无损裁切前须先建 `CROP` 文件夹**：如果只用实时构图遮罩，无需新建目录；**如需开启「`自动裁切`」或点击「`[裁最新]`」，请提前在 SD 卡根目录手动新建一个全大写的空文件夹 `CROP`（即 `SD:/CROP/`）**。
+- **为什么相册里看不到裁切结果**：启用后插件会以频域 MCU 级无损方式输出裁剪版 `.JPG` 到 **`SD:/CROP/`**，并**绝不修改 `DCIM/` 原图、`.ARW` RAW 文件和机身数据库（零损库安全设计）**。因此相机机内回放相册仍只显示原图，把 SD 卡插回电脑或手机读卡器即可在 `/CROP/` 目录看到裁切成品。
+- **为什么裁切需要几秒到十余秒（不是相机卡死）**：
+  1. **纯软件无损运算**：α7C 的嵌入式 ARM Cortex-A5 处理器没有开放给插件调用的硬件 JPEG 裁切加速器，必须在 CPU 上对 24MP 原图做完整的频域位流扫描与重打包，并分块写入 SD 卡；
+  2. **刻意分片限速防卡顿/防重启**：为了保证取景器画面流畅不掉帧、防止长时间独占主线程触发相机保护重启，插件**故意把每次处理拆成每帧最多约 8 ms 的极小 CPU 时间片**在后台逐步推进；且开启「`自动裁切`」时，拍完后还会先等待约 1–2 秒确认原图写完落盘才开始裁切。
+  3. **如何判断正在正常工作**：裁切期间**屏幕左上角会持续显示百分比进度（如 `无损裁切 35%` / `裁切中 35%`），完成后提示 `已存 CROP/DSCxxxxx.JPG`**。这属于正常后台处理，**并非相机卡死**；处理完成前请勿关机、拔电池或拔卡，建议使用 **U3 / V30 及以上高速 SD 卡**，连续抢拍时建议关闭「自动裁切」。
+
+### Q7：如何为 `ShutterSound` 制作自己的自定义快门音？
+- 双击发行包内的 **`a7c_sound_studio.html`** 用浏览器本地打开（纯离线零上传），拖入 MP3 / WAV / M4A / OGG / FLAC，选取起振片段并预览音质，导出为 Sony 24 kHz SDS ADPCM `.bin` 放入 SD 卡 **`/SOUNDS/`** 目录即可；
+- 进入相机 **`Mods` → `快门音效`** 后，用方向键 `◀▶` 或拨盘即可静默切到你的自定义音效，按 **`OK`** 即时试听。

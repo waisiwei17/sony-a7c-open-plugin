@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.3.1.
+"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v0.4.0.
 
 ZERO external repository dependencies: only requires Python 3.10+, ./vendor_usb/, ./payloads/,
 ./sd_card_files/, and `pip install -r requirements.txt` (pyusb, libusb-package, pycryptodomex).
@@ -10,7 +10,7 @@ Safety invariants (fail-closed):
   2. Double /version.txt == 39119_05.2021111501 firmware lock before any USB shell action.
   3. Third-party persistent mod conflict guard (exit code 3): aborts before modifying anything if
      unknown lines exist in /etc/ld.so.preload or if /setting/zvc/zvc-boot.sh is present.
-  4. Exact SHA-256 + byte-length verification on all 9 local payloads (6 boot + 3 SD files).
+  4. Exact SHA-256 + byte-length verification on all 11 local payloads (6 boot + 5 SD files).
   5. Single persistent, single-threaded USB Service Mode session with FileControl readback verify.
   6. 100% reversible: SD card root empty file `A7C_OFF` bypasses plugins temporarily, or
      `--mode uninstall` cleanly removes /etc/ld.so.preload entry and /setting/a7c_boot/.
@@ -160,7 +160,7 @@ BOOT_SHELL_ARTIFACTS: tuple[BootArtifactSpec, ...] = (
     ),
 )
 
-# Locked SD card payloads (3 files, 91,888 B total)
+# Locked SD card payloads (5 files, 129,956 B total; 4 .mod = 106,216 B <= 600 KiB limit)
 SD_CARD_ARTIFACTS: tuple[SdFileSpec, ...] = (
     SdFileSpec(
         rel_src="sd_card_files/mods/MenuTouchFull.mod",
@@ -173,6 +173,18 @@ SD_CARD_ARTIFACTS: tuple[SdFileSpec, ...] = (
         sd_rel_dest="mods/LookPicker.mod",
         expected_bytes=63044,
         expected_sha256="632d42c519ba745e2730820804dafed18484539eed554f9cce405d410b3256ff",
+    ),
+    SdFileSpec(
+        rel_src="sd_card_files/mods/AspectCrop.mod",
+        sd_rel_dest="mods/AspectCrop.mod",
+        expected_bytes=24336,
+        expected_sha256="a03b643dd2c9d3bfaf3ad611d2a969665fa7523f4fe9a0d15aa6097b9cb1c8e7",
+    ),
+    SdFileSpec(
+        rel_src="sd_card_files/mods/ShutterSound.mod",
+        sd_rel_dest="mods/ShutterSound.mod",
+        expected_bytes=13732,
+        expected_sha256="80c356b1768e7ac004567eda609c6c894ac6f89983bdcedfd7159101bd02be6d",
     ),
     SdFileSpec(
         rel_src="sd_card_files/ZVC/a7c_extra_11.bin",

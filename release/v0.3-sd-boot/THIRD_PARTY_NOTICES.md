@@ -16,6 +16,7 @@
 | [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | `a82f5baa` | **MIT** | 感谢开源索尼相机 USB 逆向基石项目 `Sony-PMCA-RE`。`vendor_usb/pmca/` 仅封装其纯 Python MIT USB 传输层并完整保留原许可。 |
 | [`nolan2628/ZVE10-Plugin`](https://github.com/nolan2628/ZVE10-Plugin) | `b5ebe44b` | **GPL-3.0** | 感谢其在 Cortex-A5 `softfp` / `GLIBC` ABI 校验规范方面的工程经验参考。 |
 | [`PCIEARIA/A6400-Extra-Menu`](https://github.com/PCIEARIA/A6400-Extra-Menu) | `542bac01` | **PolyForm Noncommercial 1.0.0** | 感谢其在 BIONZ X 原生菜单与纯 RAM 注入领域的早期探索与经验总结。`Required Notice: Copyright 2026 A6400 Extra-Menu contributors.` |
+| [`jbera123/sony-a7c-jerry`](https://github.com/jbera123/sony-a7c-jerry) | `3f8b2d5a` | **PolyForm Noncommercial 1.0.0** | 感谢其基于本项目适配 α7C 的早期探索与纯 RAM 快门音效行替换思路参考。 |
 | [`751K/sony-look-bridge`](https://github.com/751K/sony-look-bridge) | 社区参考 | **MIT**（代码与工具方法；附带第三方相机配置数据不涵盖 MIT） | 感谢其在索尼创意外观参数对比与管线对齐方法方面的开源研究参考。 |
 | [`abpy/FujifilmCameraProfiles`](https://github.com/abpy/FujifilmCameraProfiles) | 社区参考 | **CC BY-NC-SA 4.0** | 感谢社区整理的富士胶片模拟风格参考资料（遵循非商业、署名与同协议共享原则）。 |
 

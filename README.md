@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v0.3.1` SD-Boot & Color Edition
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.4.0` SD-Boot & Stage 3 Plugins
 
 <p align="center"><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
 
@@ -10,13 +10,25 @@
 
 ## 📦 关于本版本发布形式
 
-`v0.3.0` 引入了全新的 **SD 卡脱机自动加载底座（Stage 2.3）** 与 **α7C 专属机内色彩优化**。由于这两部分底层工程代码目前仍在持续测试、打磨与排查真机边界问题中，本阶段先行面向所有摄影师免费发布**经离线仿真与多轮真机实测验收的预编译升级包**，并保持**全部一键安装/升级/卸载脚本、USB 通信层（MIT）、SD 卡工具及 `.cube` 滤镜打包工具完全明文开源**（可逐行审计，确认绝不触碰 `/usr` 或任何原厂固件分区）。相关底层源码将在后续稳定版本中逐步整理开放。
+`v0.4.0` 在稳固 **SD 卡脱机自动加载底座（Stage 2.3）** 与 **α7C 专属机内色彩优化**的基础上，正式带来阶段 3 两大新插件 **`AspectCrop.mod` v1.0**（构图遮罩 + 机内无损 JPEG 裁切）与 **`ShutterSound.mod` v2.1**（自定义快门音 + 离线音效工坊）。本阶段继续免费提供**经离线仿真与多轮真机实测验收的预编译升级包**，并保持**全部一键安装/升级/卸载脚本、USB 通信层（MIT）、SD 卡工具、`.cube` 滤镜打包工具与离线音效工坊 HTML 完全明文开源**（可逐行审计，确认绝不触碰 `/usr` 或任何原厂固件分区）。**已装过 `v0.3.x` 的老用户无需再连电脑或重装底座**，直接更新 SD 卡 `/mods/` 并拔电池冷启动一次即可启用全部新功能！
 
 *(注：早期纯 RAM 零写入版本 `v0.2.2-beta` 仍完整保留于历史 Tag 与 [`release/beta-stage1-ram/`](release/beta-stage1-ram/) 中，喜欢“拔电池即零痕迹”的用户可继续选用。)*
 
 ---
 
-## ✨ `v0.3.0` 三大核心升级
+## ✨ `v0.4.0` 四模块全功能亮点
+
+### 0. 新增插件：`AspectCrop.mod` v1.0（构图遮罩 + 机内无损 JPEG 裁切） & `ShutterSound.mod` v2.1
+- **`AspectCrop` v1.0（构图遮罩与机内无损裁切）**：
+  - **9 档自定义构图比例**：内置 `17:6`、`65:24`（哈苏 XPan，默认）、`2.39:1`、`2.35:1`、`21:9`、`7:6`、`5:4`、`4:5`、`9:16`（已剔除机身自带 `3:2/4:3/16:9/1:1`），支持 `45% / 70% / 全黑 / 仅线框` 4 种遮幅样式、`无 / 构图框 / 三分线` 3 种辅助线与 `去底栏 / 全屏` 2 种显示区域；
+  - **取景联动与零残留**：开启遮罩时纯内存自动隐藏索尼原生九宫格（关闭自动还原，绝不修改 `Backup.bin`）；进入菜单、`Fn` 或回放时自动隐藏，退出自动恢复；完整自适应电子取景器（EVF）与背面屏幕（LCD）；
+  - **触控 + 物理按键协同**：侧栏打开时支持方向键上下、后拨轮切换比例，中键（OK）确认收起，MENU 键关闭；面板收起后按键 100% 交还相机原厂功能；
+  - **SD 卡目录要求与机内真·无损裁切（可选）**：仅用构图遮罩无需额外建目录；**如需开启「`自动裁切`」或点击「`[裁最新]`」，请提前在 SD 卡根目录手动新建全大写空文件夹 `CROP`（`SD:/CROP/`）**。插件会以频域 MCU 级无损方式直出裁剪后 JPG 至 `SD:/CROP/` 并更新 EXIF 宽高与清除未裁缩略图；**绝不修改 `DCIM/` 原图、`.ARW` RAW 文件与机身照片数据库（安全零损库设计）**（裁剪图请用读卡器查看，不会出现在相机回放相册里）；
+  - **为什么裁切需要几秒到十余秒（并非相机卡死）**：α7C 的嵌入式 ARM Cortex-A5 处理器没有开放给插件调用的硬件 JPEG 裁切加速器，插件必须在 CPU 上对 24MP 原图做**纯软件频域位流无损重组**并写回 SD 卡；为保证取景不掉帧、不触发异常重启，插件**故意以每帧约 8 ms CPU 时间片在后台低负载分片运行**，且开启「自动裁切」时拍完后会先等待约 1–2 秒确认原图落盘。因此单张通常需要 **数秒至十余秒**，**屏幕左上角会持续显示百分比进度（`无损裁切 XX%` / `裁切中 XX%` → `已存 CROP/DSCxxxxx.JPG`），属于正常后台处理，请勿误以为卡死或中途关机/拔卡**；建议使用 U3/V30+ 高速卡，连拍时关闭自动裁切。
+- **`ShutterSound` v2.1（自定义电子快门音 + 离线音效工坊）**：
+  - **3 档截然不同的内置音色 + SD 卡热加载**：内置「原厂默认 / 机械咔嚓 / 轻快点按」3 种明显区分音色，并自动扫描 SD 卡 **`\SOUNDS\*.bin`** 显示真实文件名；
+  - **灰黑白极简悬浮卡交互**：精简为 `模块开关`、`快门音效`、`音效音量`（25/50/75/100% Sony SDS ADPCM 无损移位线性缩放，调音量不变调）、`防抖间隔`（25–300 ms）4 行；`◀▶`/拨盘静默切换，按 `OK` 或点触音效/音量行即时试听，按 `MENU` 或点卡片外退出；
+  - **随包离线转换工具（`a7c_sound_studio.html`）**：浏览器本地打开即可零上传将 MP3/WAV/M4A/OGG/FLAC 转换为相机原生 **Sony 24 kHz SDS ADPCM `.bin`**，支持波形选区、1 kHz 测试音与实机音质预听。
 
 ### 1. 告别每次连电脑：SD 卡脱机自动加载
 - **一次配置，插卡即用**：在机身安装轻量化引导壳（`62.6 KiB`，零 `/usr` 与系统分区写入），此后插着带 `/mods/` 的 SD 卡开机，静待约 **10～20 秒**即可自动出现第 7 页 **`Mods`**；
@@ -46,34 +58,34 @@
 - **索尼风格补全**：`VV`、`VV2`、`BW`、`SE`
 - **理光风格补全**：`GR_HardMono`（纯黑白零偏色高反差硬单色）、`GR_Monotone`、`GR_SoftMono`、`GR_Vivid`、`GR_Standard`
 
-*(同步保留 `MenuTouchFull` v3.2 全菜单 + 1,500+ 弹窗 + `Fn` 12 宫格触控，以及 `LookPicker` 全中文玻璃侧栏、6 轴纯内存硬件实时微调与 `.cube` 自助打包工具。)*
+*(同步保留 `MenuTouchFull` v3.2 全菜单 + 1,500+ 弹窗 + `Fn` 12 宫格触控，以及 `LookPicker` v2.2.3 全中文玻璃侧栏、6 轴纯内存硬件实时微调与 `.cube` 自助打包工具；4 模块同卡共仅 `103.7 KiB`，互不冲突。)*
 
 ---
 
 ## 🚀 快速开始（支持 AI 一键部署 & 手动安装 & 四类用户升级）
 
 ### 方式一：让 AI Agent 照着手册帮你零失误部署 / 升级（推荐最省心）
-下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
-> **「请阅读 `DEPLOY_FOR_AGENT.md`，先确认我的相机属于四类用户中的哪一类，严格照步骤用 `deploy_a7c_sd_boot.py` 帮我安全写卡、校验并安装/升级 Sony α7C (FW 2.00) SD 卡自启版。」**
+下载 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 中的 **`a7c-open-plugin-v0.4.0-sd-boot.zip`**（或直接拉取本仓库 `release/v0.3-sd-boot/`），对你的 AI 助手发送：
+> **「请阅读 `DEPLOY_FOR_AGENT.md`，先确认我的相机属于哪一类用户，严格照步骤用 `deploy_a7c_sd_boot.py` 帮我安全写卡、校验并安装/升级 Sony α7C (FW 2.00) v0.4.0。」**
 
 👉 新版 AI 部署手册：**[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
-👉 四类用户升级路径 & 常见问答：**[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
+👉 用户升级路径 & 常见问答：**[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
 
-### 四类用户升级速查表
+### 用户升级速查表
 
 | 你的当前状态 | 操作要点 |
 | --- | --- |
+| **0. 已安装过本项目 `v0.3.x` SD 自启版** | ✅ **无需连电脑 / 无需重装底座！** 在 Releases 下载精简升级包 **`a7c-open-plugin-v0.4.0-new-mods-only.zip`**（或完整包用 `prepare-sd`）：<br>① 关机取出 SD 卡，把包内的 `AspectCrop.mod` 与 `ShutterSound.mod` 复制进 **`SD:/mods/`**；<br>② 如需用机内无损裁切请在卡根目录新建空文件夹 **`CROP`**（`SD:/CROP/`），如需自定义快门音可建 **`SOUNDS`**（`SD:/SOUNDS/`）；<br>③ 插回相机并**拔电池静置 30 秒以上冷启动**，开机等 10–20 秒后在 `Mods` 页签即可使用 |
 | **1. 全新用户（从未装过）** | 准备 α7C 一代 FW `2.00` + 蓝牙开/飞行模式关 → 用 `prepare-sd` 或读卡器复制 `sd_card_files/`（`mods/` + `ZVC/`）到 SD 卡 → 走两阶段 Zadig 驱动运行一次 `install` → 拔电池 30 秒冷启 |
 | **2. 本项目旧版纯 RAM 用户（`v0.1.x` / `v0.2.x`）** | 无需卸驱动！拔电池清旧内存 → 用 `prepare-sd` 写入 `mods/` 与扩展包（原 `/ZVC/` 滤镜自动保留）→ 连线跑一次 `install` 升级为脱机自启 |
-| **3. 本项目早期内测用户** | 直接再运行一次 `install` 自动覆盖机身引导壳，再用 `prepare-sd` 更新 SD 卡 `mods/LookPicker.mod` 与 `ZVC/a7c_extra_11.bin` |
-| **4. 装过其它第三方持久自启版的用户** | ⚠️ **务必先按原项目方法彻底卸载干净并拔电池重启确认回原厂**！新版部署器检测到未知预加载项会自动**安全拦截拒绝安装（退出码 `3`）**，防止钩子冲突 |
+| **3. 装过其它第三方持久自启版的用户** | ⚠️ **务必先按原项目方法彻底卸载干净并拔电池重启确认回原厂**！新版部署器检测到未知预加载项会自动**安全拦截拒绝安装（退出码 `3`）**，防止钩子冲突 |
 
 ### 方式二：自己手动安装（Windows 双击菜单 / macOS / Linux）
 不想借助 AI Agent、希望自己一步步手动安装的摄影师，请直接阅读手把手分步教程：
 
 👉 **完整手动安装指南（含两阶段 Zadig 图解步骤、macOS/Linux 命令与常见报错速查）**：**[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**
 
-- 下载并解压 `a7c-open-plugin-v0.3.1-sd-boot.zip` 后，Windows 用户直接双击 **`install_windows.bat`**，按 `[1] 离线自检 → [2] 写 SD 卡 → [3] 连线体检/绑驱动 → [4] 安装` 即可完成；macOS / Linux 命令行步骤亦已附在 [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md) 第三节。
+- 下载并解压 `a7c-open-plugin-v0.4.0-sd-boot.zip` 后，Windows 用户直接双击 **`install_windows.bat`**，按 `[1] 离线自检 → [2] 写 SD 卡 → [3] 连线体检/绑驱动 → [4] 安装` 即可完成；macOS / Linux 命令行步骤亦已附在 [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md) 第三节。
 - *(注：`v0.3.1` 已修复旧版 `v0.3.0` 误导入 `axmlparserpy`/`typeconstants` 冗余依赖的问题，Python `3.10`–`3.15` 仅需 `requirements.txt` 中的 3 个最小依赖即可运行。)*
 
 ### 方式三：自制 SD 卡 `.cube` LUT 滤镜包
@@ -98,15 +110,16 @@
 │   ├── UPGRADE_AND_FAQ.md                 # 四类用户升级路径、日常切卡口诀与 FAQ
 │   └── assets/                            # 3 张实拍新老对比图（已剥离全部 EXIF/ICC）
 └── release/
-    ├── v0.3-sd-boot/                      # ⭐ 主力推荐：SD 卡脱机自启 + 专属校色发行包
+    ├── v0.3-sd-boot/                      # ⭐ 主力推荐：SD 卡脱机自启 + 全套 4 插件发行包
     │   ├── deploy_a7c_sd_boot.py          # 明文一键检查 / 写卡 / 安装 / 状态 / 卸载脚本
     │   ├── install_windows.bat            # Windows 双击菜单入口
     │   ├── MANUAL_INSTALL.md              # 打包随附手动安装教程副本
     │   ├── a7c_pack_lut_bundle.py         # .cube 转 ZVLOOK01 .bin 打包工具
-    │   ├── MANIFEST.sha256                # 9 份预编译产物的精确 SHA-256 锁定清单
+    │   ├── a7c_sound_studio.html          # ⭐ 离线快门音效转换工坊（MP3/WAV -> Sony SDS ADPCM .bin）
+    │   ├── MANIFEST.sha256                # 11 份预编译产物的精确 SHA-256 锁定清单
     │   ├── vendor_usb/                    # 明文 MIT USB 通信层
     │   ├── payloads/boot_shell/           # 机身引导壳 6 件套（64,088 B）
-    │   └── sd_card_files/                 # SD 卡直拷文件夹（mods/ + ZVC/a7c_extra_11.bin）
+    │   └── sd_card_files/                 # SD 卡直拷文件夹（4 个 .mod + ZVC/a7c_extra_11.bin）
     └── beta-stage1-ram/                   # 备选：纯 RAM 零写入尝鲜包（v0.2.2-beta）
 ```
 

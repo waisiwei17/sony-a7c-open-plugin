@@ -1,4 +1,4 @@
-# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.3.1`
+# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v0.4.0`
 
 > 💡 **提示**：如果你手头有 AI 编程助手（如 Cursor / Antigravity / Claude Code / Codex 等），我们依然更推荐直接把 [`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md) 交给 AI Agent，让它按步骤代跑命令并核对输出，最省心也不容易漏步。
 > 如果你更喜欢**自己手动操作**（无需借助任何 AI），完全按照本手册从上到下逐项执行即可。
@@ -16,7 +16,8 @@
 2. **先确认自己属于「四类用户」中的哪一类**
    - **① 全新用户**（从未装过任何相机插件）：照本手册从头走一遍即可。
    - **② 本项目旧版纯 RAM 用户（`v0.1.x` / `v0.2.x`）**：你电脑的 Zadig 驱动**已经装好了，无需重装**！只需先拔下相机电池等 **30 秒**清空旧内存，再按本手册做「步骤二（写卡）+ 步骤三（免重装驱动直接体检）+ 步骤四（安装）」。卡内原有 `/ZVC/*.bin` 自用滤镜会自动保留。
-   - **③ 本项目早期内测版用户**：无需重装驱动、无需卸载机身，直接再跑一次「步骤二（更新 SD 卡文件）+ 步骤四（覆盖升级机身引导壳）」即可。
+   - **③ 本项目 `v0.3.x`（已装好 SD 引导壳）用户**：**完全无需连电脑、无需重新绑驱动、也无需重装底座！** 只需用读卡器把新版 `sd_card_files/mods/` 中的 4 个 `.mod` 覆写进 SD 卡 `\mods\`（或跑一次「步骤二」），插回相机**拔电池冷启动一次**即可用上 `AspectCrop` 与 `ShutterSound`。
+   - *(早期内测版用户再顺便跑一次「步骤四」覆盖更新机身引导壳即可。)*
    - **④ ⚠️ 曾装过「其它第三方持久开机自启版」的用户**：**必须先按原第三方项目的卸载方法彻底清除其自启钩子，并拔电池 30 秒冷启验证相机菜单回到纯净原厂 6 页签**，然后再开始本手册！本安装器检测到未知钩子残留会自动报错阻止（退出码 `3`），绝不强行叠加导致冲突。
 3. **准备硬件与相机设置**
    - 一条能正常传输数据的 **USB-C / Micro-USB 数据线**（不要用纯充电线）；
@@ -34,7 +35,7 @@
 
 ## 一、下载并解压发行压缩包
 
-1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.3.1-sd-boot.zip`**。
+1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v0.4.0-sd-boot.zip`**。
 2. 将压缩包完整解压到一个**短路径、纯英文、无空格的文件夹**，例如：
    - Windows 示例：`C:\a7c-sd-boot\`
    - macOS / Linux 示例：`~/a7c-sd-boot/`
@@ -42,8 +43,9 @@
    - `install_windows.bat`（Windows 图形菜单一键入口）
    - `deploy_a7c_sd_boot.py`（主安装/写卡/卸载脚本）
    - `requirements.txt`（仅需 3 个最小依赖：`pyusb`、`libusb-package`、`pycryptodomex`）
+   - `a7c_sound_studio.html`（离线浏览器快门音效转换工坊）
    - `payloads/boot_shell/`（共 6 个机身引导文件）
-   - `sd_card_files/`（内含 `mods/` 2 个 `.mod` 插件与 `ZVC/a7c_extra_11.bin` 扩展滤镜包）
+   - `sd_card_files/`（内含 `mods/` **4 个 `.mod` 插件**：`MenuTouchFull`、`LookPicker`、`AspectCrop`、`ShutterSound`，以及 `ZVC/a7c_extra_11.bin` 扩展滤镜包）
 
 ---
 
@@ -56,7 +58,7 @@
 1. 进入解压目录 `C:\a7c-sd-boot\`，双击运行 **`install_windows.bat`**。
 2. 首次运行时，脚本会自动在当前目录创建 `.venv` 虚拟环境，并联网安装 `requirements.txt` 里的 3 个最小 USB 依赖（如果主源较慢会自动切换清华镜像重试）。
 3. 安装完成后会出现交互数字菜单，输入 **`1`** 并按回车（离线 SHA-256 与依赖自检）：
-   - 看到 **`[a7c-sd-boot] Local manifest PASS: 6 boot files (64088 B) + 3 SD files (91888 B)`** 与 **`[PASS] Offline payload SHA-256 + Python USB transport check succeeded`** 即表示本地文件与依赖 100% 完整，按任意键返回菜单。
+   - 看到 **`[a7c-sd-boot] Local manifest PASS: 6 boot files (64088 B) + 5 SD files (129956 B)`** 与 **`[PASS] Offline payload SHA-256 + Python USB transport check succeeded`** 即表示本地文件与依赖 100% 完整，按任意键返回菜单。
 
 ---
 
@@ -67,7 +69,8 @@
 1. 把相机准备使用的 SD 卡插进**电脑读卡器**，打开“此电脑”看清它的盘符（假设是 `F:`）。
 2. 回到 `install_windows.bat` 菜单，输入 **`2`** 并按回车。
 3. 提示 `Enter SD card drive (e.g. F or F:\):` 时输入盘符（如 **`F`**、**`F:`** 或 **`F:\`**，支持各种格式）并按回车。
-   - 该操作**不会删除你卡里的照片或已有 `/ZVC/*.bin` 滤镜包**，只负责把最新的 `mods/MenuTouchFull.mod`、`mods/LookPicker.mod` 以及 `ZVC/a7c_extra_11.bin` 复制到 SD 卡根目录并完成校验。
+   - 该操作**不会删除你卡里的照片、已有 `/ZVC/*.bin` 滤镜包或 `/SOUNDS/*.bin` 音效**，只负责把最新的 4 个 `.mod`（`MenuTouchFull.mod`、`LookPicker.mod`、`AspectCrop.mod`、`ShutterSound.mod`）以及 `ZVC/a7c_extra_11.bin` 复制到 SD 卡根目录并完成校验。
+   - *(如你是 `v0.3.x` 老用户升级，本步完成后插回相机**拔电池冷启动 30 秒以上**即可直接跳去第 5 步验收，无需连 USB 跑第 3/4 步。)*
    - *(备选：如果你习惯手动拖拽，也可以直接把 `sd_card_files` 里面的 `mods` 和 `ZVC` 两个文件夹手工复制合并到 SD 卡根目录。)*
 4. 看到 **`[PASS] SD card prepared ...`** 后，在 Windows 右下角“安全删除硬件”弹出读卡器，将 SD 卡**插回相机并盖好卡仓门**。
 
@@ -121,7 +124,9 @@
 2. **打开电池仓门，拔出电池静置 30 秒以上**（非常重要！用于清除暖启动休眠缓存）。
 3. 确认刚写好的 SD 卡已插好、电池装回并开机。
 4. 开机后**静等约 10～20 秒**（此时直接拍照完全不受影响），然后按下相机 **`MENU`**：
-   - 顶部标签栏最右侧出现第 7 页 **`Mods`**，里面可见 `Menu Touch Full` 与 `Look Picker`；
+   - 顶部标签栏最右侧出现第 7 页 **`Mods`**，里面可见 `Menu Touch Full`、`Look Picker`、`Aspect Crop` 与 `快门音效`；
+   - 进入 `Aspect Crop` 可体验 9 档自定义遮罩（默认 `65:24`）及可选无损裁切输出至 `SD:/CROP/`（建议搭配 U3/V30+ SD 卡）；
+   - 进入 `快门音效` 可用 `◀▶` 切换内置 3 音色或 `SD:/SOUNDS/*.bin`（按 `OK` 试听，可通过随包 `a7c_sound_studio.html` 自制）；
    - 点击或按转盘进入 `Look Picker`，可在主列表切换 18 档专属重调滤镜，切换至右侧 **`[导入]`** 页可加载扩展包 `a7c_extra_11`（含 `FL2_Warm / FL3_Warm`、`GR_HardMono` 等 11 档）。
    - *小提示：如果刚开机两三秒就心急按了 `MENU`，屏幕上可能暂时还只看到 6 页签；无需关机，退回拍摄取景画面多等几秒再按一次 `MENU`，第 7 页就会刷新出来。*
 

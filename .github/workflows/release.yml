@@ -34,6 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
+          MODS_ONLY_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-new-mods-only.zip"
           mkdir -p dist
           python3 - <<'PY'
           import os, zipfile
@@ -51,14 +52,21 @@ jobs:
                   rel = p.relative_to(src).as_posix()
                   zf.write(p, arcname=f"v0.3-sd-boot/{rel}")
           print(f"Built {out} ({out.stat().st_size} bytes)")
+
+          mods_only_out = Path("dist") / f"a7c-open-plugin-{tag}-new-mods-only.zip"
+          with zipfile.ZipFile(mods_only_out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for mod_name in ("AspectCrop.mod", "ShutterSound.mod"):
+                  zf.write(src / "sd_card_files" / "mods" / mod_name, arcname=f"mods/{mod_name}")
+          print(f"Built {mods_only_out} ({mods_only_out.stat().st_size} bytes)")
           PY
-          (cd dist && sha256sum "${ZIP_NAME}" > SHA256SUMS.txt)
+          (cd dist && sha256sum "${ZIP_NAME}" "${MODS_ONLY_ZIP_NAME}" > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Publish GitHub Release
         run: |
           set -euo pipefail
           ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
+          MODS_ONLY_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-new-mods-only.zip"
 
           python3 - <<'PY'
           import os, textwrap
@@ -69,24 +77,30 @@ jobs:
 
           ---
 
-          # Sony α7C (ILCE-7C FW 2.00) SD 卡自启与专属校色版（{tag}）
+          # Sony α7C (ILCE-7C FW 2.00) SD 卡自启与功能扩展版（{tag}）
 
           > **唯一锁定目标**：**Sony α7C 一代（`ILCE-7C`）+ 原厂固件 `Ver. 2.00`**（`/version.txt == 39119_05.2021111501`）
           > **零系统分区改动**：不改 `/usr`、不改休眠分区、不刷固件；全部引导部署与卸载脚本均明文开源可审计，随时支持 SD 卡 `A7C_OFF` 临时跳过或 `--mode uninstall` 一键彻底还原。
+          > **已安装 `v0.3.x` 的老用户无需连电脑 / 无需重装底座**：直接下载下方精简包 **`a7c-open-plugin-{tag}-new-mods-only.zip`**（仅含 2 个新插件），拷入 SD 卡 `SD:/mods/` 并按需新建 `SD:/CROP/` 后拔电池冷启动一次即可！
 
           ---
 
-          ## ✨ 本版核心更新
+          ## ✨ {tag} 本版核心更新
 
-          > **🔧 `v0.3.1` 综合热修复与文档完善版**：① 修复 Windows 纯净环境下冗余导入 `axmlparserpy`/`typeconstants` 报错（Python `3.10`–`3.15` 仅需 `requirements.txt` 3 个最小依赖）；② 修复 Windows `install_windows.bat` 选 `[2]` 输入 `F:\` 触发引号转义报错 `F:"` 的问题；③ 防止系统 `libusb-1.0.dll` 劫持 `libusb0`，并在找不到相机时自动输出 Windows `VID_054C` 驱动精确诊断；④ 新增手把手 **[`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md)** 手动安装指南与 Zadig 实战避坑提示（仍推荐优先使用 `DEPLOY_FOR_AGENT.md` 让 AI Agent 代部署）。
+          ### 1. 新增 `AspectCrop.mod` v1.0（构图遮罩 + 机内无损 JPEG 裁切）
+          - **9 档自定义构图比例**：内置 `17:6`、`65:24`（哈苏 XPan，默认）、`2.39:1`、`2.35:1`、`21:9`、`7:6`、`5:4`、`4:5`、`9:16`（已剔除机身自带 `3:2/4:3/16:9/1:1`），支持 `45% / 70% / 全黑 / 仅线框` 4 种遮幅样式、`无 / 构图框 / 三分线` 3 种辅助线与 `去底栏 / 全屏` 2 种显示区域；
+          - **取景联动与零残留**：开启遮罩时纯内存自动隐藏索尼原生九宫格（关闭自动还原，绝不修改 `Backup.bin`）；进入菜单、`Fn` 或回放时自动隐藏，退出自动恢复；完整自适应 EVF 与 LCD；
+          - **触控 + 物理按键协同**：侧栏打开时方向键上下、后拨轮切比例，OK 确认收起，MENU 关闭；面板收起后按键 100% 交还相机原厂功能；
+          - **SD 卡目录要求与无损裁切输出位置**：仅使用取景构图遮罩**无需**额外建目录；**如需开启机内无损 JPEG 裁切（`自动裁切` 或 `[裁最新]`），请先在 SD 卡根目录手动新建一个全大写的空文件夹 `CROP`（即 `SD:/CROP/`）**。插件会以频域 MCU 级无损方式将裁切后 JPG 写入 **`SD:/CROP/`**，并更新 EXIF 宽高与清除未裁缩略图；**绝不修改 `DCIM/` 原图、`.ARW` 或相机照片库**（裁切成品请用电脑/手机读卡器查看，不会出现在相机回放相册里）；
+          - **为什么机内裁切需要几秒到十余秒（并非相机卡死）**：α7C 的嵌入式 ARM Cortex-A5 处理器没有开放给插件调用的硬件 JPEG 裁切加速器，因此必须由 CPU 对 24MP 原图做**纯软件频域位流无损重组**并写回 SD 卡；为确保取景界面流畅不掉帧、避免触发异常重启，插件**故意采用后台低负载分片限速（每帧最多约 8 ms CPU 时间片）**，且开启「`自动裁切`」时拍完后会先等待约 1–2 秒确认原图完全落盘再启动裁切。因此单张照片通常耗时 **数秒至十余秒**：**屏幕左上角会持续显示百分比进度（`无损裁切 XX%` / `裁切中 XX%`），完成后提示 `已存 CROP/DSCxxxxx.JPG`，属于正常后台处理，请勿误以为卡死！** 处理期间请勿关机/拔电池/拔卡；建议使用 U3/V30 及以上高速 SD 卡，连拍时建议关闭「自动裁切」改用「`[裁最新]`」。
 
-          ### 1. SD 卡脱机自动加载（告别反复连电脑）
-          - 一次在机身安装轻量引导壳（`62.6 KiB`），此后插着插件 SD 卡开机约 **10～20 秒**自动出现第 7 页 **`Mods`**；
-          - 后续增删新 `.mod` 插件或 `/ZVC/*.bin` 滤镜，只需用读卡器拷贝进 SD 卡即可生效；
-          - 如需在“插件卡 ↔ 普通卡恢复原厂”之间切换，**拔插一次电池冷启动**即可 100% 干净切态。
+          ### 2. 新增 `ShutterSound.mod` v2.1 + 离线快门音效转换工坊
+          - **自定义电子快门音**：内置「原厂默认 / 机械咔嚓 / 轻快点按」3 种明显区分音色，并自动扫描 SD 卡 `SD:/SOUNDS/*.bin` 显示真实文件名；
+          - **灰黑白极简悬浮卡交互**：精简为 `模块开关`、`快门音效`、`音效音量`（25/50/75/100% Sony SDS ADPCM 无损移位线性缩放，调音量不变调）、`防抖间隔`（25–300 ms）4 行；`◀▶`/拨盘静默切换，按 `OK` 或点触音效/音量行即时试听，按 `MENU` 或点卡片外退出；
+          - **随包离线转换工坊（`a7c_sound_studio.html`）**：零上传浏览器本地将 MP3/WAV/M4A/OGG/FLAC 转换为相机原生 **Sony 24 kHz SDS ADPCM `.bin`**（包含在下方完整包 `a7c-open-plugin-{tag}-sd-boot.zip` 内）。
 
-          ### 2. α7C 专属色彩优化：内置 18 档全面重调 + 实拍对比
-          针对原版滤镜在 α7C 真机偏灰、欠饱和及肤色/青红偏移问题进行了全新专属调校（调校思路见 `docs/COLOR_OPTIMIZATION.md`）。以下均为同一台 **Sony α7C FW `2.00`** 真机实拍直出对比（左为原片参考，**上排蓝色角标为旧版，下排橙色角标为本版优化输出**）：
+          ### 3. 四模块共存 + α7C 专属校色对比（含 11 档扩展滤镜包）
+          - 预装 4 枚互不冲突 `.mod`（共 `103.7 KiB`，远低于 `600 KiB` 上限）：`MenuTouchFull` v3.2、`LookPicker` v2.2.3（内置 18 档专属校色 + 扩展包 `a7c_extra_11.bin` + 6 轴微调）、`AspectCrop` v1.0、`ShutterSound` v2.1。
 
           - **01–08 索尼创意外观（ST / PT / NT / FL / FL2 / FL3 / IN / SH）**
             ![01-08 索尼创意外观对比](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_01_08_sony.jpg)
@@ -95,23 +109,24 @@ jobs:
           - **17–18 理光胶片风格（GR_Positive / GR_Negative）**
             ![17-18 理光胶片对比](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_17_18_ricoh.jpg)
 
-          ### 3. 随包附带「11 档精选扩展滤镜包」及双套 `FL2 / FL3` 说明
-          压缩包内 `sd_card_files/ZVC/a7c_extra_11.bin` 包含 11 款精选扩展预设，放入 SD 卡 `/ZVC/` 后在 `Look Picker` **`[导入]`** 页即可切换：
-          - **室内暖光专用：`FL2_Warm`、`FL3_Warm`** — **为什么有两套 `FL2 / FL3`？** 内置 `FL2 / FL3` 针对日光及标准中性白平衡调校；在约 **`< 4700K` 室内暖黄光**下可选用扩展包内的 `FL2_Warm / FL3_Warm`。建议按实拍环境白平衡自由选用，相机自带白平衡与偏移也会在前级正常生效；
-          - **索尼风格补全**：`VV`、`VV2`、`BW`、`SE`；
-          - **理光风格补全**：`GR_HardMono`（纯黑白零偏色硬单色）、`GR_Monotone`、`GR_SoftMono`、`GR_Vivid`、`GR_Standard`。
-
-          *(同步保留 `MenuTouchFull` v3.2 全菜单/1,500+弹窗/`Fn` 12 宫格触控，以及 `LookPicker` 全中文玻璃侧栏 + 6 轴纯内存微调 + `.cube` 打包工具。)*
-
           ---
 
-          ## 🚀 四类用户快速安装 / 升级
-          1. 下载下方 **`a7c-open-plugin-{tag}-sd-boot.zip`** 并解压（可对照 `SHA256SUMS.txt` 校验；Windows 用户可直接双击 `install_windows.bat` 或让 AI Agent 阅读 `DEPLOY_FOR_AGENT.md`）：
-          2. 对照自身情况操作（详情见 `docs/UPGRADE_AND_FAQ.md`）：
-             - **全新用户**：用 `prepare-sd` 拷入 `mods/` 与 `ZVC/` → 保持蓝牙开/飞行模式关 → 走两阶段 Zadig 驱动运行一次 `install` → 拔电池冷启 30 秒；
-             - **`v0.1.x` / `v0.2.x` 纯 RAM 用户**：免重装驱动！拔电池清旧内存 → 跑 `prepare-sd`（保留原 `/ZVC/`）→ 跑一次 `install`；
-             - **早期内测用户**：直接重跑 `install` 覆盖机身 6 件套 + `prepare-sd` 更新 SD 卡文件；
-             - **⚠️ 装过其它第三方持久自启版的用户**：**务必先按原项目方法彻底卸载并拔电池冷启回原厂**再安装（脚本会自动检测未知钩子并阻止冲突）。
+          ## 🚀 快速安装 / 升级
+
+          ### ✅ 已安装过 `v0.3.x` 的老用户（最简单，免连 USB 电脑）
+          1. **下载精简升级包**：在页面下方附件下载 **`a7c-open-plugin-{tag}-new-mods-only.zip`**（仅包含 `AspectCrop.mod` 与 `ShutterSound.mod` 两个新插件；如果需要离线快门音转换网页 `a7c_sound_studio.html`，可下载完整包 `a7c-open-plugin-{tag}-sd-boot.zip`）。
+          2. **拷贝两个新插件到 SD 卡**：相机**关机**后取出 SD 卡插进读卡器（切勿开机热拔插），解压压缩包，把 `mods/AspectCrop.mod` 和 `mods/ShutterSound.mod` 复制到 SD 卡已有目录 **`SD:/mods/`** 中，与原有的 `MenuTouchFull.mod`、`LookPicker.mod` 放在一起（原有 `/ZVC/` 滤镜无需改动）。
+          3. **按需提前新建 SD 卡功能文件夹**：
+             - 如需使用 **`AspectCrop` 机内无损 JPEG 裁切**，请在 SD 卡根目录新建空文件夹 **`CROP`**（全大写：`SD:/CROP/`）；
+             - 如需给 **`ShutterSound` 放入自定义快门音 `.bin`**，请在 SD 卡根目录新建空文件夹 **`SOUNDS`**（全大写：`SD:/SOUNDS/`）。
+          4. **插卡 + 拔电池冷启动一次生效**：安全弹出 SD 卡插回相机 → **拔出电池静置 30 秒以上再装回** → 开机后等待约 **10–20 秒**，按 `MENU` 切到第 7 页 `Mods`，即可看到新增的 `Aspect Crop` 与 `Shutter Sound`！
+
+          ### 🆕 全新用户 / 其它旧版用户
+          1. 下载下方完整包 **`a7c-open-plugin-{tag}-sd-boot.zip`** 并解压（可对照 `SHA256SUMS.txt` 校验；Windows 用户可直接双击 `install_windows.bat` 或让 AI Agent 阅读 `DEPLOY_FOR_AGENT.md`），详细步骤见 `docs/UPGRADE_AND_FAQ.md`：
+          2. 对照自身情况操作：
+             - **全新用户**：`prepare-sd` 写卡（含 `mods/` 与 `ZVC/`，如需机内裁切请再在卡根目录建 `CROP` 文件夹）→ 蓝牙开 / 飞行模式关 → 两阶段 Zadig 驱动 → 运行一次 `install` → 拔电池冷启 30 秒；
+             - **`v0.1.x` / `v0.2.x` 纯 RAM 用户**：免重装驱动！拔电池清旧内存 → `prepare-sd`（自动保留原 `/ZVC/`）→ `install` → 拔电池冷启 30 秒；
+             - **⚠️ 装过其它第三方持久自启版的用户**：**务必先按原项目方法彻底卸载并拔电池冷启回原厂**再安装（脚本会自动拦截未知钩子，防止冲突）。
 
           ---
 
@@ -134,24 +149,30 @@ jobs:
 
           [简体中文](#top) | **English** | [English README](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/README_EN.md)
 
-          # Sony α7C (ILCE-7C FW 2.00) SD-Boot & Color Optimization ({tag})
+          # Sony α7C (ILCE-7C FW 2.00) SD-Boot & Feature Expansion ({tag})
 
           > **Target Lock**: **Sony α7C Mark I (`ILCE-7C`) + Stock Firmware `Ver. 2.00` ONLY** (`/version.txt == 39119_05.2021111501`)
           > **Zero Firmware Partition Writes**: Never touches `/usr`, hibernation, or firmware partitions. All deployment, SD prep, conflict-check, and uninstall scripts are 100% open-source and auditable; use SD root empty `A7C_OFF` to bypass temporarily or `--mode uninstall` to remove completely.
+          > **Existing `v0.3.x` Users — Zero USB Needed**: Download **`a7c-open-plugin-{tag}-new-mods-only.zip`** below (only the 2 new `.mod` files), copy them into `SD:/mods/` (plus create `SD:/CROP/` if using in-camera cropping), and battery-pull cold boot once!
 
           ---
 
           ## ✨ What's New in {tag}
 
-          > **🔧 `v0.3.1` Consolidated Hotfix & Docs**: 1) Fixed the transitive `axmlparserpy`/`typeconstants` import crash so Python `3.10`–`3.15` needs only the 3 `requirements.txt` packages (`pyusb`, `libusb-package`, `pycryptodomex`); 2) Fixed the Windows `install_windows.bat` `[2]` trailing-backslash quote-escaping bug (`F:\` -> `F:"`); 3) Blocked stray `libusb-1.0.dll` hijacking when `libusb0` is selected and added automatic Windows `VID_054C` PnP driver diagnostics; 4) Added step-by-step manual setup & real-world Zadig tips in [`docs/MANUAL_INSTALL.md`](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/docs/MANUAL_INSTALL.md) (AI-assisted setup via `DEPLOY_FOR_AGENT.md` remains recommended).
+          ### 1. New `AspectCrop.mod` v1.0 (Framing Masks + Lossless JPEG Cropping)
+          - **9 Custom Framing Ratios**: `17:6`, `65:24` (Hasselblad XPan, default), `2.39:1`, `2.35:1`, `21:9`, `7:6`, `5:4`, `4:5`, `9:16` (omitting Sony's built-in `3:2/4:3/16:9/1:1`), with 4 dimming styles, 3 guide modes (`None / Frame / Rule of Thirds`), and 2 view areas (`Above Footer / Fullscreen`);
+          - **Smart Live-View & EVF/LCD Integration**: Suppresses Sony's native grid line in pure RAM while active (restores cleanly on off, zero `Backup.bin` writes), auto-hides in Menu / Fn / Playback, and adapts cleanly between EVF and rear LCD;
+          - **Touch + D-Pad/Wheel Control**: UP/DOWN or rear wheel switches ratios, CENTER/OK confirms & closes rail, MENU closes while open; 100% transparent to Sony controls when closed;
+          - **SD Folder Requirement & Lossless Output**: Using framing masks only requires no extra folder. **To use in-camera lossless JPEG cropping (`Auto Crop` or `[Crop Latest]`), create an empty uppercase folder named `CROP` in the SD card root (`SD:/CROP/`) beforehand.** Cropped JPEGs (lossless frequency-domain MCU crop, updated EXIF dimensions, untouched `DCIM/`, `.ARW`, and `AVF_INFO`) are saved to `SD:/CROP/` (view via card reader; not shown in camera Playback by design);
+          - **Why In-Camera Cropping Takes Several to ~15 Seconds (Not Frozen!)**: The α7C's embedded ARM Cortex-A5 CPU has no plugin-accessible hardware JPEG cropper, so the plugin performs pure-software lossless MCU bitstream re-packing of 24MP originals. To keep Live-View smooth and prevent watchdog resets, it **deliberately throttles itself into ~8 ms background slices per UI frame** (and `Auto Crop` waits ~1–2s after capture so Sony finishes flushing the original JPG). Watch the **top-left progress badge (`无损裁切 XX%` / `裁切中 XX%` → `已存 CROP/DSCxxxxx.JPG`)** — this is normal background work, **not a freeze**. Do not power off or pull battery/card while cropping; use a U3/V30+ SD card and disable `Auto Crop` during continuous burst shooting.
 
-          ### 1. Standalone SD-Card Auto-Boot (No Daily PC Tethering)
-          - Install the lightweight `62.6 KiB` boot shell once; booting with a plugin SD card inserted automatically loads the 7th **`Mods`** tab within **10–20 seconds**;
-          - Add/update `.mod` plugins or `/ZVC/*.bin` LUT packs anytime via SD card reader (`/mods/` and `/ZVC/`);
-          - To switch cleanly between a plugin card and a plain stock card (6 tabs), simply **pull and reinsert the battery once**.
+          ### 2. New `ShutterSound.mod` v2.1 + Offline Browser Sound Studio
+          - **Custom Electronic Shutter Sounds**: Includes 3 distinctly voiced built-in profiles (Stock / Mechanical Ka-Sha / Crisp Tap) plus custom `.bin` files placed in **`SD:/SOUNDS/`** with real filenames shown in UI;
+          - **Minimalist Monochrome Card**: Compact gray/black/white 4-row card (`Enable`, `Sound`, `Volume`, `Debounce`); `◀▶`/wheel switches silently, `OK` (or tap Sound/Volume) auditions immediately, with pitch-preserving linear Sony 24 kHz SDS ADPCM 25/50/75/100% scaling;
+          - **Bundled `a7c_sound_studio.html`**: Zero-upload browser converter turning MP3/WAV/M4A/OGG/FLAC into **Sony 24 kHz SDS ADPCM `.bin`** (included inside `a7c-open-plugin-{tag}-sd-boot.zip`).
 
-          ### 2. α7C-Dedicated Color Optimization (18 Built-In Looks Re-Tuned + Comparisons)
-          Fixes legacy ZV-E10-calibrated undersaturation and hue shifts on α7C (see `docs/COLOR_OPTIMIZATION.md`). Same-camera **Sony α7C FW `2.00`** comparisons below (left = ungraded reference, **top blue badge = legacy, bottom orange badge = {tag} α7C-calibrated**):
+          ### 3. Complete 4-Mod Suite + α7C-Dedicated Color Optimization
+          - Bundles 4 conflict-free mods (`103.7 KiB` total in `/mods/`): `MenuTouchFull` v3.2, `LookPicker` v2.2.3 (18 calibrated looks + `a7c_extra_11.bin` 11-look pack + 6-axis tuning), `AspectCrop` v1.0, and `ShutterSound` v2.1.
 
           - **Slots 01–08 — Sony Creative Looks (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)**
             ![01-08 Sony Creative Looks](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_01_08_sony.jpg)
@@ -160,23 +181,24 @@ jobs:
           - **Slots 17–18 — Ricoh GR Profiles (`GR_Positive / GR_Negative`)**
             ![17-18 Ricoh GR](https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/color_compare_17_18_ricoh.jpg)
 
-          ### 3. Included 11-Look Extension Pack (`a7c_extra_11.bin`) & Two Sets of `FL2 / FL3`
-          Copy `sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` and load it from `Look Picker`'s **`[导入]`** tab:
-          - **Warm Indoor Lighting (`FL2_Warm`, `FL3_Warm`)** — **Why two sets of `FL2 / FL3`?** Built-in `FL2 / FL3` target daylight/neutral white balance, whereas `FL2_Warm / FL3_Warm` target warm indoor tungsten/LED light (`< 4700K`). Pick the set matching your scene WB; camera WB & `A-B / G-M` shifts remain active upstream;
-          - **Extra Sony Looks**: `VV`, `VV2`, `BW`, `SE`;
-          - **Extra Ricoh GR Looks**: `GR_HardMono` (zero-tint pure high-contrast monochrome), `GR_Monotone`, `GR_SoftMono`, `GR_Vivid`, `GR_Standard`.
-
-          *(Includes `MenuTouchFull` v3.2 full touch menus / 1,500+ popups / 12-cell `Fn` BFS touch, plus `LookPicker` Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager.)*
-
           ---
 
-          ## 🚀 Quick Upgrade Matrix (4 User Paths)
-          1. Download **`a7c-open-plugin-{tag}-sd-boot.zip`** below and verify with `SHA256SUMS.txt` (Windows users can double-click `install_windows.bat` or let an AI Agent follow `DEPLOY_FOR_AGENT.md`).
+          ## 🚀 Quick Upgrade Guide
+
+          ### ✅ Existing `v0.3.x` SD-Boot Users (Simplest — No USB / PC Driver Needed)
+          1. **Download the 2-mod upgrade ZIP**: grab **`a7c-open-plugin-{tag}-new-mods-only.zip`** attached below (contains only `AspectCrop.mod` and `ShutterSound.mod`; download the full `a7c-open-plugin-{tag}-sd-boot.zip` if you also want the offline `a7c_sound_studio.html` audio converter).
+          2. **Copy the 2 new `.mod` files to SD**: power **OFF** the camera, remove the SD card into a card reader (never hot-swap while powered on), and copy `mods/AspectCrop.mod` and `mods/ShutterSound.mod` into **`SD:/mods/`** alongside your existing `MenuTouchFull.mod` and `LookPicker.mod` (keep your `/ZVC/` looks untouched).
+          3. **Create optional SD root folders if needed**:
+             - Create empty **`SD:/CROP/`** (uppercase) if you want to use `AspectCrop` in-camera lossless JPEG cropping;
+             - Create empty **`SD:/SOUNDS/`** (uppercase) if you want to add custom `ShutterSound` `.bin` files.
+          4. **Battery-pull cold boot once**: insert the SD card → remove the battery for **`>= 30s`** and reinsert → power ON, wait **10–20s**, and press `MENU` to open tab 7 (`Mods`) where `Aspect Crop` and `Shutter Sound` will now appear!
+
+          ### 🆕 Brand-New & Other Legacy Users
+          1. Download the full bundle **`a7c-open-plugin-{tag}-sd-boot.zip`** below and verify with `SHA256SUMS.txt` (`install_windows.bat` or `DEPLOY_FOR_AGENT.md`).
           2. Choose your path (`docs/UPGRADE_AND_FAQ.md`):
-             - **New users**: run `--mode prepare-sd` → keep Bluetooth ON & Airplane Mode OFF → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → run `--mode install --confirm-install` → battery pull `>= 30s`;
-             - **Existing `v0.1.x` / `v0.2.x` pure-RAM users**: no driver reinstall needed! Pull battery `>= 30s` → run `--mode prepare-sd` (preserves your `/ZVC/`) → run `--mode install --confirm-install`;
-             - **Early beta testers**: run `--mode install --confirm-install` + `--mode prepare-sd`;
-             - **⚠️ Third-party persistent mod users**: **uninstall the other mod and cold-boot to stock first** (this installer blocks unknown persistent hooks with exit code `3`).
+             - **New users**: run `--mode prepare-sd` (create `SD:/CROP/` as well if using lossless crop) → Bluetooth ON & Airplane Mode OFF → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → `--mode install --confirm-install` → battery pull `>= 30s`;
+             - **Existing `v0.1.x` / `v0.2.x` pure-RAM users**: pull battery `>= 30s` → `--mode prepare-sd` → `--mode install --confirm-install`;
+             - **⚠️ Third-party persistent mod users**: **uninstall the other mod and cold-boot to stock first** (exit code `3`).
 
           ---
 
@@ -197,16 +219,16 @@ jobs:
           PY
 
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            gh release upload "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/SHA256SUMS.txt" --clobber
+            gh release upload "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/SHA256SUMS.txt" --clobber
             gh release edit "${RELEASE_TAG}" \
               --draft=false \
               --prerelease=false \
               --latest \
-              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (脱机自启 / 专属校色对比 / 11档扩展包)" \
+              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (构图遮罩与无损裁切 / 自定义快门音 / 专属校色)" \
               --notes-file dist/RELEASE_NOTES.md
           else
-            gh release create "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/SHA256SUMS.txt" \
+            gh release create "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/SHA256SUMS.txt" \
               --latest \
-              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (脱机自启 / 专属校色对比 / 11档扩展包)" \
+              --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (构图遮罩与无损裁切 / 自定义快门音 / 专属校色)" \
               --notes-file dist/RELEASE_NOTES.md
           fi
