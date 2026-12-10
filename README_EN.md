@@ -60,6 +60,8 @@ Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` a
 
 *(Also includes `MenuTouchFull` v3.2 full touch menus / 1,500+ inline popups / 12-cell `Fn` BFS touch, plus `LookPicker` v2.2.3 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 4 mods total only `103.7 KiB` in `/mods/` with zero hook conflicts.)*
 
+**Community experiment (not in the v0.4.0 bundle):** [Soft Skin Menu for α7C FW 2.00](experimental/soft_skin_menu_fw200/README.md) exposes Sony's existing setting. The owner observed a difference in captured JPEGs between Off and High; no effect was observed in live view or the movie preview.
+
 ---
 
 ## 🚀 Quick Start (AI-Assisted Deployment & Upgrade Matrix)
