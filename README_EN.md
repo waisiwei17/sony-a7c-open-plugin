@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v0.4.0` SD-Boot & Stage 3 Plugins
+# Sony α7C (ILCE-7C) Open Plugin Project — `v0.5.0` SD-Boot & Stage 3 Plugins
 
 <p align="center"><a href="README.md">简体中文</a> | <strong>English</strong></p>
 
@@ -10,15 +10,33 @@
 
 ## 📦 Release Format & Transparency Note
 
-`v0.4.0` builds on the stable **SD-Card Auto-Boot Loader (Stage 2.3)** and **α7C-dedicated in-camera color optimization** by adding two new Stage 3 plugins: **`AspectCrop.mod` v1.0** (Live-View framing masks + lossless MCU JPEG cropping) and **`ShutterSound.mod` v2.1** (custom electronic shutter sounds + offline browser converter). This release continues to ship **offline-simulated & hardware-verified precompiled upgrade packages free for all photographers**, while keeping **all install/upgrade/uninstall scripts, the MIT USB transport layer, SD card preparation utilities, the `.cube` LUT packager, and the offline `a7c_sound_studio.html` tool 100% open-source and auditable** (zero writes to `/usr` or any stock firmware partition). **Existing `v0.3.x` users do NOT need USB or boot-shell reinstallation** — simply update SD `/mods/` and pull the battery once!
+`v0.5.0` builds on the stable **SD-Card Auto-Boot Loader (Stage 2.3)** and **α7C-dedicated in-camera color optimization** by uniting three Stage 3 plugins: **`ScreenCal.mod` v2.1** (real-time hardware LCD color calibration), **`AspectCrop.mod` v1.0** (Live-View framing masks + lossless MCU JPEG cropping), and **`ShutterSound.mod` v2.1** (custom electronic shutter sounds + offline browser converter). This release continues to ship **offline-simulated & hardware-verified precompiled upgrade packages free for all photographers**, while keeping **all install/upgrade/uninstall scripts, the MIT USB transport layer, SD card preparation utilities, the `.cube` LUT packager, and the offline `a7c_sound_studio.html` tool 100% open-source and auditable** (zero writes to `/usr` or any stock firmware partition). **Existing `v0.3.x` / `v0.4.0` users do NOT need USB or boot-shell reinstallation** — simply update SD `/mods/` and pull the battery once!
 
 *(Note: The pure-RAM zero-persistence `v0.2.2-beta` release remains preserved in git tags and [`release/beta-stage1-ram/`](release/beta-stage1-ram/) for users who prefer temporary RAM-only trials.)*
 
 ---
 
-## ✨ Key Highlights in `v0.4.0`
+## ✨ Key Highlights in `v0.5.0`
 
-### 0. New Plugins: `AspectCrop.mod` v1.0 (Framing Masks + Lossless JPEG Crop) & `ShutterSound.mod` v2.1
+### 📋 Complete `.mod` Filename & Feature Reference
+
+> Quick lookup for every `.mod` file in `SD:/mods/` (and optional community mods) when upgrading from earlier releases (`v0.2.x` / `v0.3.x` / `v0.4.0`):
+
+| Plugin Filename | Version / Size | Core Feature Summary | Packaging / Introduced |
+| --- | --- | --- | --- |
+| `MenuTouchFull.mod` | `v3.2` (`5.0 KiB`) | Full touch support for stock menus, 1,500+ inline popups, and the 12-cell `Fn` grid | Bundled (`v0.1+`) |
+| `LookPicker.mod` | `v2.2.3` (`61.6 KiB`) | Real-time Creative Looks & film simulations (18 α7C-calibrated looks + 6-axis tuning + SD `/ZVC/` hot-import, paired with `a7c_extra_11.bin`) | Bundled (`v0.1+`, re-tuned in `v0.3.0`) |
+| `AspectCrop.mod` | `v1.0` (`23.8 KiB`) | Live-View framing masks (9 custom ratios incl. `65:24` XPan) + lossless MCU JPEG cropping to `SD:/CROP/` | Bundled (`v0.4.0`) |
+| `ShutterSound.mod` | `v2.1` (`13.4 KiB`) | Custom electronic shutter sounds (3 built-in + pitch-preserving volume + SD `/SOUNDS/*.bin`, paired with `a7c_sound_studio.html`) | Bundled (`v0.4.0`) |
+| `ScreenCal.mod` | `v2.1` (`13.7 KiB`) | **Hardware LCD Color Calibration** (1+4 presets + 4-axis tuning + translucent rail in Live View & Playback + auto LCD/EVF separation; zero effect on captured JPG/RAW) | Bundled (**NEW in `v0.5.0`**) |
+| `SoftSkinMenu.mod` | Community PR #5 (`288 B`) | Unlocks hidden stock Soft Skin Effect menu at Camera Settings 1 (14/14) for still JPEGs (set back to Off before removing) | **Optional standalone** (`optional-soft-skin.zip`, not bundled by default) |
+
+### 0. Stage 3 Plugins: `ScreenCal.mod` v2.1, `AspectCrop.mod` v1.0 & `ShutterSound.mod` v2.1
+- **`ScreenCal` v2.1 (Hardware Real-Time Display Calibration)**:
+  - **Fixes α7C Yellow/Green Rear LCD Cast in Pure RAM**: Adjusts the camera's display hardware pipeline (3×3 matrix + 11-bit 1-D LUT) purely in RAM — **never touches `/setting/Backup.bin` and never alters captured JPG/RAW image colors**; a battery pull restores 100% stock display;
+  - **1+4 Out-of-the-Box Presets + 4-Axis Fine Tuning**: Includes `00 原厂默认` (Stock), `01 标准自然` (applied on first open to neutralize green/yellow cast), `02 苹果通透` (neutral white + crisp contrast), `03 人像微暖` (warm skin tones), and `04 户外强光` (daylight shadow lift), plus `Warmth`, `Tint`, `Saturation`, and `Contrast` tuning, one-tap `[Original A/B]` compare, and `[Reset]`;
+  - **Minimalist Translucent Rail (Live View & Playback)**: Leaves ~62% of the frame clear on the left; works in both **Live View** and **Photo Playback** (`UP`/`DOWN` or rear dial switches presets live, `LEFT`/`RIGHT` adjusts tuning, `OK` confirms & closes while keeping calibration active, and 1-click reopens from `Mods` with status readout);
+  - **Auto LCD / EVF Separation**: Calibrates the rear LCD only by default and restores stock EVF rendering automatically when your eye approaches the viewfinder (also supports toggling `同步EVF`).
 - **`AspectCrop` v1.0 (Custom Framing Masks & Lossless MCU Cropping)**:
   - **9 Custom Framing Ratios**: `17:6`, `65:24` (Hasselblad XPan, default), `2.39:1`, `2.35:1`, `21:9`, `7:6`, `5:4`, `4:5`, `9:16` (omitting Sony's built-in `3:2/4:3/16:9/1:1`), with 4 dimming styles, 3 guide modes (`None / Frame / Rule of Thirds`), and 2 view areas (`Above Footer / Fullscreen`);
   - **Smart Live-View & EVF/LCD Integration**: Suppresses Sony's native grid line in pure RAM while active (restores cleanly on off, zero `Backup.bin` writes), auto-hides in Menu / Fn / Playback, and adapts cleanly between EVF and rear LCD;
@@ -58,15 +76,15 @@ Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` a
 - **Additional Sony Looks**: `VV`, `VV2`, `BW`, `SE`
 - **Additional Ricoh GR Looks**: `GR_HardMono` (hardware-locked pure neutral high-contrast monochrome with zero color tint), `GR_Monotone`, `GR_SoftMono`, `GR_Vivid`, `GR_Standard`
 
-*(Also includes `MenuTouchFull` v3.2 full touch menus / 1,500+ inline popups / 12-cell `Fn` BFS touch, plus `LookPicker` v2.2.3 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 4 mods total only `103.7 KiB` in `/mods/` with zero hook conflicts.)*
+*(Also includes `MenuTouchFull` v3.2 full touch menus / 1,500+ inline popups / 12-cell `Fn` BFS touch, plus `LookPicker` v2.2.3 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 5 mods total only `117.5 KiB` in `/mods/` with zero hook conflicts.)*
 
 ---
 
 ## 🚀 Quick Start (AI-Assisted Deployment & Upgrade Matrix)
 
 ### Option 1: Let Your AI Agent Deploy / Upgrade Safely (Recommended)
-Download **`a7c-open-plugin-v0.4.0-sd-boot.zip`** from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) (or sparse-checkout `release/v0.3-sd-boot/`) and ask your AI coding assistant:
-> **"Please read `DEPLOY_FOR_AGENT.md`, confirm which user category matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v0.4.0."**
+Download **`a7c-open-plugin-v0.5.0-sd-boot.zip`** from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) (or sparse-checkout `release/v0.3-sd-boot/`) and ask your AI coding assistant:
+> **"Please read `DEPLOY_FOR_AGENT.md`, confirm which user category matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v0.5.0."**
 
 👉 AI Deployment Manual (Chinese / detailed): **[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
 👉 Upgrade Matrix & FAQ: **[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
@@ -75,7 +93,7 @@ Download **`a7c-open-plugin-v0.4.0-sd-boot.zip`** from [**Releases**](https://gi
 
 | Your Current Setup | How to Upgrade |
 | --- | --- |
-| **0. Existing `v0.3.x` SD-boot user** | ✅ **NO USB / NO boot-shell reinstall needed!** Download **`a7c-open-plugin-v0.4.0-new-mods-only.zip`** from Releases (or run `--mode prepare-sd`):<br>① Power OFF camera and copy `AspectCrop.mod` + `ShutterSound.mod` into **`SD:/mods/`**;<br>② Create empty **`SD:/CROP/`** in SD root if using lossless crop (and **`SD:/SOUNDS/`** if adding custom shutter `.bin` files);<br>③ Insert SD card, **pull battery `>= 30s`**, boot and wait 10–20s to open `Mods` |
+| **0. Existing `v0.3.x` / `v0.4.0` SD-boot user** | ✅ **NO USB / NO boot-shell reinstall needed!** Download **`a7c-open-plugin-v0.5.0-new-mods-only.zip`** from Releases (or run `--mode prepare-sd`):<br>① Power OFF camera and copy the Stage-3 `.mod` files (`ScreenCal.mod` / `AspectCrop.mod` / `ShutterSound.mod`) into **`SD:/mods/`**;<br>② Create empty **`SD:/CROP/`** in SD root if using lossless crop (and **`SD:/SOUNDS/`** if adding custom shutter `.bin` files);<br>③ Insert SD card, **pull battery `>= 30s`**, boot and wait 10–20s to open `Mods` |
 | **1. Brand-new user** (never installed any mod) | Verify **α7C Mark I FW `2.00`**, Bluetooth ON, Airplane Mode OFF, USB = Mass Storage → run `--mode prepare-sd` (or copy `sd_card_files/` to SD root) → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → run `--mode install --confirm-install` → unplug USB & battery pull `>= 30s` |
 | **2. Existing `v0.1.x` / `v0.2.x` pure-RAM user** | No Zadig driver reinstall needed! Pull battery `>= 30s` to clear RAM → run `--mode prepare-sd` (preserves your existing `/ZVC/*.bin` packs) → run `--mode install --confirm-install` |
 | **3. User with another third-party persistent mod** | ⚠️ **You MUST uninstall the third-party persistent mod first and cold-boot via battery pull to verify stock 6-tab menus!** The installer automatically blocks installation (exit code `3`) if unknown preload/boot hooks are detected. |
@@ -83,7 +101,7 @@ Download **`a7c-open-plugin-v0.4.0-sd-boot.zip`** from [**Releases**](https://gi
 ### Option 2: Manual Installation (Windows Interactive Menu / macOS / Linux)
 Prefer installing step by step yourself without an AI Agent? Follow our full manual guide:
 - **Step-by-step Manual Guide (Chinese)**: **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)** (covers two-stage Zadig `libusb-win32` setup, Windows `install_windows.bat`, macOS/Linux CLI, battery-pull card switching, and error troubleshooting).
-- Extract `a7c-open-plugin-v0.4.0-sd-boot.zip` and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall`.
+- Extract `a7c-open-plugin-v0.5.0-sd-boot.zip` and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall`.
 
 ### Option 3: Pack Your Own `.cube` 3D LUTs
 👉 LUT Packaging & Import Guide: **[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)** (uses zero-dependency [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py))
@@ -94,7 +112,7 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 ## 🧩 Optional Community Experimental Mods (Not Bundled by Default)
 
 - **`SoftSkinMenu.mod` (α7C FW `2.00` Soft Skin Menu Unlock — contributed by `@reproducepark`, PR #5)**:
-  - **Standalone optional download (not included in default bundles)**: This mod is **not** bundled in `sd-boot.zip` or `new-mods-only.zip`. If you want to try it, download the standalone optional archive **`a7c-open-plugin-v0.4.0-optional-soft-skin.zip`** at the bottom of the [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) page (copy `mods/SoftSkinMenu.mod` to `SD:/mods/` and cold-boot via battery pull), or inspect the full source, offline check, and documentation in [`experimental/soft_skin_menu_fw200/`](experimental/soft_skin_menu_fw200/README.md).
+  - **Standalone optional download (not included in default bundles)**: This mod is **not** bundled in `sd-boot.zip` or `new-mods-only.zip`. If you want to try it, download the standalone optional archive **`a7c-open-plugin-v0.5.0-optional-soft-skin.zip`** at the bottom of the [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) page (copy `mods/SoftSkinMenu.mod` to `SD:/mods/` and cold-boot via battery pull), or inspect the full source, offline check, and documentation in [`experimental/soft_skin_menu_fw200/`](experimental/soft_skin_menu_fw200/README.md).
   - **Mechanism & scope**: Exposes Sony's existing hidden **Soft Skin Effect** item at Camera Settings 1 → Shooting Assist (14/14) in RAM; **affects captured still JPEGs only (no effect observed in live view or movie preview)**.
   - **⚠️ Two important notes**: (1) After enabling `Soft Skin Menu` in `Mods`, **press `MENU` to exit and press `MENU` again to reopen** so page 14/14 initializes row 4 cleanly; (2) Soft Skin settings are stored by Sony in camera settings (disabling/deleting the mod only hides the menu row and does **not** reset Soft Skin to Off), so **always set Soft Skin Effect back to `Off` in the menu before removing this mod**.
 
@@ -119,16 +137,16 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 ├── experimental/
 │   └── soft_skin_menu_fw200/              # Optional community mod: Soft Skin Menu source, docs & .mod (not bundled)
 └── release/
-    ├── v0.3-sd-boot/                      # Recommended: v0.4.0 SD-Boot + 4 Stage-3 Plugins bundle
+    ├── v0.3-sd-boot/                      # Recommended: v0.5.0 SD-Boot + 5 Stage-3 Plugins bundle
     │   ├── deploy_a7c_sd_boot.py          # Open-source installer, conflict guard & uninstaller
     │   ├── install_windows.bat            # Windows double-click interactive menu
     │   ├── MANUAL_INSTALL.md              # Bundled manual install guide copy
     │   ├── a7c_pack_lut_bundle.py         # Open-source .cube -> ZVLOOK01 .bin packer
     │   ├── a7c_sound_studio.html          # Offline MP3/WAV -> Sony 24 kHz SDS ADPCM .bin converter
-    │   ├── MANIFEST.sha256                # Locked SHA-256 manifest for all 11 payloads
+    │   ├── MANIFEST.sha256                # Locked SHA-256 manifest for all 12 payloads
     │   ├── vendor_usb/                    # MIT USB transport layer
     │   ├── payloads/boot_shell/           # Precompiled 6-file boot shell (64,088 B)
-    │   └── sd_card_files/                 # Copy to SD root (4 .mod plugins + ZVC/a7c_extra_11.bin)
+    │   └── sd_card_files/                 # Copy to SD root (5 .mod plugins + ZVC/a7c_extra_11.bin)
     └── beta-stage1-ram/                   # Legacy pure-RAM trial bundle (v0.2.2-beta)
 ```
 
