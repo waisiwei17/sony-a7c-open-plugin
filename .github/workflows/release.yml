@@ -27,6 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           (cd release/v0.3-sd-boot && sha256sum -c MANIFEST.sha256)
+          echo "cb01b0365fe550f776161b5c57c140f173916a4b2cb8d975db6436a92ca48931  experimental/soft_skin_menu_fw200/SoftSkinMenu.mod" | sha256sum -c -
           cmp -s DEPLOY_FOR_AGENT.md release/v0.3-sd-boot/DEPLOY_FOR_AGENT.md
           cmp -s docs/MANUAL_INSTALL.md release/v0.3-sd-boot/MANUAL_INSTALL.md
 
@@ -35,6 +36,7 @@ jobs:
           set -euo pipefail
           ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
           MODS_ONLY_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-new-mods-only.zip"
+          OPTIONAL_SOFT_SKIN_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-optional-soft-skin.zip"
           mkdir -p dist
           python3 - <<'PY'
           import os, zipfile
@@ -58,8 +60,15 @@ jobs:
               for mod_name in ("AspectCrop.mod", "ShutterSound.mod"):
                   zf.write(src / "sd_card_files" / "mods" / mod_name, arcname=f"mods/{mod_name}")
           print(f"Built {mods_only_out} ({mods_only_out.stat().st_size} bytes)")
+
+          soft_skin_dir = Path("experimental/soft_skin_menu_fw200")
+          soft_skin_out = Path("dist") / f"a7c-open-plugin-{tag}-optional-soft-skin.zip"
+          with zipfile.ZipFile(soft_skin_out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              zf.write(soft_skin_dir / "SoftSkinMenu.mod", arcname="mods/SoftSkinMenu.mod")
+              zf.write(soft_skin_dir / "README.md", arcname="README_SoftSkinMenu.md")
+          print(f"Built {soft_skin_out} ({soft_skin_out.stat().st_size} bytes)")
           PY
-          (cd dist && sha256sum "${ZIP_NAME}" "${MODS_ONLY_ZIP_NAME}" > SHA256SUMS.txt)
+          (cd dist && sha256sum "${ZIP_NAME}" "${MODS_ONLY_ZIP_NAME}" "${OPTIONAL_SOFT_SKIN_ZIP_NAME}" > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Publish GitHub Release
@@ -67,6 +76,7 @@ jobs:
           set -euo pipefail
           ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-sd-boot.zip"
           MODS_ONLY_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-new-mods-only.zip"
+          OPTIONAL_SOFT_SKIN_ZIP_NAME="a7c-open-plugin-${RELEASE_TAG}-optional-soft-skin.zip"
 
           python3 - <<'PY'
           import os, textwrap
@@ -127,6 +137,13 @@ jobs:
              - **全新用户**：`prepare-sd` 写卡（含 `mods/` 与 `ZVC/`，如需机内裁切请再在卡根目录建 `CROP` 文件夹）→ 蓝牙开 / 飞行模式关 → 两阶段 Zadig 驱动 → 运行一次 `install` → 拔电池冷启 30 秒；
              - **`v0.1.x` / `v0.2.x` 纯 RAM 用户**：免重装驱动！拔电池清旧内存 → `prepare-sd`（自动保留原 `/ZVC/`）→ `install` → 拔电池冷启 30 秒；
              - **⚠️ 装过其它第三方持久自启版的用户**：**务必先按原项目方法彻底卸载并拔电池冷启回原厂**再安装（脚本会自动拦截未知钩子，防止冲突）。
+
+          ---
+
+          ### 🧩 可选社区实验插件（不默认安装，按需单独下载）
+          - **`SoftSkinMenu.mod`（α7C FW `2.00` 柔肤菜单解锁，社区 PR #5 `@reproducepark` 贡献）**：
+            - **按需选装**：该插件**未打包**在上方默认 `sd-boot.zip` 与 `new-mods-only.zip` 中；如需试用，请从下方附件最底部单独下载 **`a7c-open-plugin-{tag}-optional-soft-skin.zip`**，解压后将 `mods/SoftSkinMenu.mod` 拷入 `SD:/mods/` 并**拔电池冷启动**（详见 [SoftSkinMenu 说明与源码](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/experimental/soft_skin_menu_fw200/README.md)）；
+            - **效果与注意点**：纯内存解锁相机设置 1 第 `14/14` 页的原厂「柔肤效果」入口，**仅对静态拍照 JPEG 生效（实时取景与录像预览无变化）**；① 在 `Mods` 开启后请**先按 `MENU` 退回取景再重开一次 `MENU`** 才会正常显示；② **禁用或移除本插件前务必先在菜单里将柔肤设回「关」**（原厂会把柔肤等级写入机身设置，隐藏菜单不会自动关闭柔肤）。
 
           ---
 
@@ -202,6 +219,13 @@ jobs:
 
           ---
 
+          ### 🧩 Optional Community Experimental Mod (Not Bundled by Default)
+          - **`SoftSkinMenu.mod` (α7C FW `2.00` Soft Skin Menu Unlock — contributed by `@reproducepark`, PR #5)**:
+            - **Standalone optional download**: **Not** included in `sd-boot.zip` or `new-mods-only.zip`. If you want to try it, download **`a7c-open-plugin-{tag}-optional-soft-skin.zip`** from the Assets section below, copy `mods/SoftSkinMenu.mod` into `SD:/mods/`, and **battery-pull cold boot** (see [source & notes](https://github.com/waisiwei17/sony-a7c-open-plugin/blob/main/experimental/soft_skin_menu_fw200/README.md));
+            - **Behavior & precautions**: Exposes Sony's hidden **Soft Skin Effect** item at Camera Settings 1 (14/14) in RAM; **affects captured still JPEGs only (no effect observed in live view or movie preview)**. (1) After enabling in `Mods`, **press `MENU` to exit and press `MENU` again to reopen** so row 4 initializes properly; (2) **always set Soft Skin Effect back to `Off` in the menu before disabling/removing this mod**, as removing the mod only hides the menu item and does not reset Sony's saved setting.
+
+          ---
+
           ## ⚖️ License & Release Note
           - The SD-boot core and α7C color calibration internals are still under active testing and maintenance; precompiled packages and fully open-source installer/uninstaller & `.cube` tools are provided free first, with underlying source code to be gradually published in future stable releases.
           - Licensed under **PolyForm Noncommercial License 1.0.0** (`LICENSE` & `NOTICE`): strictly noncommercial, no resale or attribution removal. See `THIRD_PARTY_NOTICES.md` for full upstream credits.
@@ -219,7 +243,7 @@ jobs:
           PY
 
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            gh release upload "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/SHA256SUMS.txt" --clobber
+            gh release upload "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/${OPTIONAL_SOFT_SKIN_ZIP_NAME}" "dist/SHA256SUMS.txt" --clobber
             gh release edit "${RELEASE_TAG}" \
               --draft=false \
               --prerelease=false \
@@ -227,7 +251,7 @@ jobs:
               --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (构图遮罩与无损裁切 / 自定义快门音 / 专属校色)" \
               --notes-file dist/RELEASE_NOTES.md
           else
-            gh release create "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/SHA256SUMS.txt" \
+            gh release create "${RELEASE_TAG}" "dist/${ZIP_NAME}" "dist/${MODS_ONLY_ZIP_NAME}" "dist/${OPTIONAL_SOFT_SKIN_ZIP_NAME}" "dist/SHA256SUMS.txt" \
               --latest \
               --title "Sony α7C FW 2.00 SD-Boot ${RELEASE_TAG} (构图遮罩与无损裁切 / 自定义快门音 / 专属校色)" \
               --notes-file dist/RELEASE_NOTES.md

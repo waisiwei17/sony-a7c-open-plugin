@@ -60,8 +60,6 @@
 
 *(同步保留 `MenuTouchFull` v3.2 全菜单 + 1,500+ 弹窗 + `Fn` 12 宫格触控，以及 `LookPicker` v2.2.3 全中文玻璃侧栏、6 轴纯内存硬件实时微调与 `.cube` 自助打包工具；4 模块同卡共仅 `103.7 KiB`，互不冲突。)*
 
-**社区实验模块（不包含在 v0.4.0 安装包中）：** [α7C 固件 2.00 的 Soft Skin Menu](experimental/soft_skin_menu_fw200/README.md) 显示索尼原有的柔肤设置。机主确认“关”与“强”拍摄的 JPEG 有差异；实时取景和视频预览未观察到效果。
-
 ---
 
 ## 🚀 快速开始（支持 AI 一键部署 & 手动安装 & 四类用户升级）
@@ -96,6 +94,15 @@
 
 ---
 
+## 🧩 可选社区实验插件（不默认安装，按需自选）
+
+- **`SoftSkinMenu.mod`（α7C FW `2.00` 柔肤菜单解锁，社区 PR #5 `@reproducepark` 贡献）**：
+  - **按需单独下载（不默认打包）**：该模块**未包含**在默认 `sd-boot.zip` / `new-mods-only.zip` 安装包中。如需体验，可在 [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 页面最下方下载独立可选压缩包 **`a7c-open-plugin-v0.4.0-optional-soft-skin.zip`**（解压后将 `mods/SoftSkinMenu.mod` 拷入 `SD:/mods/` 并拔电池冷启），或前往 [`experimental/soft_skin_menu_fw200/`](experimental/soft_skin_menu_fw200/README.md) 查看源码、离线检查脚本与详细说明；
+  - **机制与实拍边界**：纯内存修改索尼隐藏的菜单项计数（相机设置 1 第 `14/14` 页），显示原厂「柔肤效果」入口；**仅影响静态照片 JPEG（实时取景与录像预览均未观察到效果）**；
+  - **⚠️ 两条必看使用注意**：① 首次在 `Mods` 页开启 `Soft Skin Menu` 后，请**按 `MENU` 退回取景再重开一次 `MENU`**，第 `14/14` 页第 4 项才会正常显示；② 柔肤等级由索尼写入机身持久设置（关闭或删除插件只会隐藏菜单、**不会**自动关闭柔肤），**移除或禁用本插件前务必先在原厂菜单里把柔肤效果设回「关」**。
+
+---
+
 ## 📁 仓库目录概览
 
 ```text
@@ -111,6 +118,8 @@
 │   ├── MANUAL_INSTALL.md                  # ⭐ 手动安装全流程指南（Windows 双击 / Zadig / macOS / Linux）
 │   ├── UPGRADE_AND_FAQ.md                 # 四类用户升级路径、日常切卡口诀与 FAQ
 │   └── assets/                            # 3 张实拍新老对比图（已剥离全部 EXIF/ICC）
+├── experimental/
+│   └── soft_skin_menu_fw200/              # 🧩 可选社区实验插件：柔肤菜单源码、说明与 .mod（不默认安装）
 └── release/
     ├── v0.3-sd-boot/                      # ⭐ 主力推荐：SD 卡脱机自启 + 全套 4 插件发行包
     │   ├── deploy_a7c_sd_boot.py          # 明文一键检查 / 写卡 / 安装 / 状态 / 卸载脚本

@@ -60,8 +60,6 @@ Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` into SD `/ZVC/` a
 
 *(Also includes `MenuTouchFull` v3.2 full touch menus / 1,500+ inline popups / 12-cell `Fn` BFS touch, plus `LookPicker` v2.2.3 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 4 mods total only `103.7 KiB` in `/mods/` with zero hook conflicts.)*
 
-**Community experiment (not in the v0.4.0 bundle):** [Soft Skin Menu for α7C FW 2.00](experimental/soft_skin_menu_fw200/README.md) exposes Sony's existing setting. The owner observed a difference in captured JPEGs between Off and High; no effect was observed in live view or the movie preview.
-
 ---
 
 ## 🚀 Quick Start (AI-Assisted Deployment & Upgrade Matrix)
@@ -93,6 +91,15 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 
 ---
 
+## 🧩 Optional Community Experimental Mods (Not Bundled by Default)
+
+- **`SoftSkinMenu.mod` (α7C FW `2.00` Soft Skin Menu Unlock — contributed by `@reproducepark`, PR #5)**:
+  - **Standalone optional download (not included in default bundles)**: This mod is **not** bundled in `sd-boot.zip` or `new-mods-only.zip`. If you want to try it, download the standalone optional archive **`a7c-open-plugin-v0.4.0-optional-soft-skin.zip`** at the bottom of the [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) page (copy `mods/SoftSkinMenu.mod` to `SD:/mods/` and cold-boot via battery pull), or inspect the full source, offline check, and documentation in [`experimental/soft_skin_menu_fw200/`](experimental/soft_skin_menu_fw200/README.md).
+  - **Mechanism & scope**: Exposes Sony's existing hidden **Soft Skin Effect** item at Camera Settings 1 → Shooting Assist (14/14) in RAM; **affects captured still JPEGs only (no effect observed in live view or movie preview)**.
+  - **⚠️ Two important notes**: (1) After enabling `Soft Skin Menu` in `Mods`, **press `MENU` to exit and press `MENU` again to reopen** so page 14/14 initializes row 4 cleanly; (2) Soft Skin settings are stored by Sony in camera settings (disabling/deleting the mod only hides the menu row and does **not** reset Soft Skin to Off), so **always set Soft Skin Effect back to `Off` in the menu before removing this mod**.
+
+---
+
 ## 📁 Repository Layout
 
 ```text
@@ -109,6 +116,8 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 │   ├── MANUAL_INSTALL.md                  # Step-by-step manual installation guide (Windows / macOS / Linux)
 │   ├── UPGRADE_AND_FAQ.md                 # 4-user upgrade matrix, battery-pull swap & FAQ
 │   └── assets/                            # EXIF-stripped real-camera comparison images
+├── experimental/
+│   └── soft_skin_menu_fw200/              # Optional community mod: Soft Skin Menu source, docs & .mod (not bundled)
 └── release/
     ├── v0.3-sd-boot/                      # Recommended: v0.4.0 SD-Boot + 4 Stage-3 Plugins bundle
     │   ├── deploy_a7c_sd_boot.py          # Open-source installer, conflict guard & uninstaller

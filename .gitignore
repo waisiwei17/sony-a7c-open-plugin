@@ -19,6 +19,7 @@ __pycache__/
 /tests/
 /tools/
 *.c
+!experimental/**/*.c
 *.h
 *.S
 *.ld
