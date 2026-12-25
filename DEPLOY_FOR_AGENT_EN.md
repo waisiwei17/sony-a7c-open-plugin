@@ -1,15 +1,15 @@
-# AI Agent Zero-Mistake Deploy & Upgrade Guide — Sony α7C (ILCE-7C FW 2.00) `v1.0.1`
+# AI Agent Zero-Mistake Deploy & Upgrade Guide — Sony α7C (ILCE-7C FW 2.00) `v1.1.0`
 
 > **Official Repository**: **[https://github.com/waisiwei17/sony-a7c-open-plugin](https://github.com/waisiwei17/sony-a7c-open-plugin)**
-> **Release Contents (`v1.0.1` — English UI & Sound Studio Update)**: Hardened 6-file SD-Boot Shell (`73,392 B`, incl. `jerry / @jbera123`'s upgraded MIT `zvc_fl4.ko` fixing Issue #2's 8-swap `-28` limit & Auto HDR zero-stack gamma) + **6 core stable `.mod` plugins** (**Full polished English edition** in `a7c-open-plugin-v1.0.1-sd-boot-en.zip` incl. PR #13 by `@reproducepark`, **Chinese edition** in `a7c-open-plugin-v1.0.1-sd-boot.zip`): `MenuTouchFull` v3.5.4, `LookPicker` v2.3.1 (updated 18-look calibration + `SD:/ZVC/LOOK_LOG.TSV` + `a7c_extra_11.bin`), `AspectCrop` v1.1, `ShutterSound` v2.2 (+ **`a7c_sound_studio_en.html`** / `a7c_sound_studio.html`), `ScreenCal` v2.3.0, and `RearLcd60fps` v2.2 (`Rear LCD 60fps`).
-> *(Optional advanced/experimental mods `OpenGate32.mod` and `SoftSkinMenu.mod` are packaged separately in `a7c-open-plugin-v1.0.1-optional-mods.zip`.)*
+> **Release Contents (`v1.1.0` — `FocusBracket` + Flip-Out Auto-Left + Touch & Dual-Dial Upgrade)**: Hardened 6-file SD-Boot Shell (`73,392 B`, incl. `jerry / @jbera123`'s upgraded MIT `zvc_fl4.ko`) + **7 core stable `.mod` plugins** (bilingual ZH & EN editions): `MenuTouchFull` v3.5.4, `LookPicker` v2.4.0 (continuous touch, flip-out left, dual dials, `a7c_extra_11.bin`), `AspectCrop` v1.2, `ShutterSound` v2.3 (+ `a7c_sound_studio_en.html` / `a7c_sound_studio.html`), `ScreenCal` v2.3.1 (flip-out left, dual dials), `RearLcd60fps` v2.2, and **`FocusBracket` v2.5** (MIT, credits `@yj455211` & `zxc8023xiao-cell/a7c-look-focus-dualexp`).
+> *(Optional advanced/experimental mods `OpenGate32.mod` and `SoftSkinMenu.mod` are packaged separately in `a7c-open-plugin-v1.1.0-optional-mods.zip`.)*
 > **Auditable Safety**: `deploy_a7c_sd_boot.py` and `vendor_usb/` are 100% open-source plaintext with double `/version.txt` firmware lock, third-party persistent hook conflict guard, and `MANIFEST.sha256` verification. **Never touches `/usr`, `/system`, or any stock firmware partition**, and can be completely removed anytime via `--mode uninstall`.
 
 > [!IMPORTANT]
-> **Upgrading from `v1.0` or `v0.3.x–v0.5.x` to `v1.0.1`?**
-> - **Already on `v1.0` (English)**: **No USB session needed!** Just run `--mode prepare-sd` with `a7c-open-plugin-v1.0.1-all-mods-en.zip` (or copy the 6 `.mod`s to `SD:/mods/`) and pull the battery for `>= 30s`. (Chinese `v1.0` users need no update.)
+> **Upgrading from `v1.0` / `v1.0.1` or `v0.3.x–v0.5.x` to `v1.1.0`?**
+> - **Already on `v1.0` or `v1.0.1` (ZH or EN)**: **No USB session needed!** Just download `a7c-open-plugin-v1.1.0-update-only-en.zip` (or `-update-only-zh.zip`, 5 new/updated `.mod`s; or full `all-mods-*.zip`), overwrite `SD:/mods/`, and pull the battery for `>= 30s`.
 > - **Upgrading from `v0.3.x` / `v0.4.0` / `v0.5.x`**: Because the 6-file boot shell (`zvc_fl4.ko`, `a7c_bootd.elf`, `mlv2_guard`, `core.bin`) changed in `v1.0`, **do NOT take an SD-only shortcut!** Run:
->   1. `--mode prepare-sd` (updates the 6 core `.mod` files while preserving existing `/ZVC/` packs and `/SOUNDS/`),
+>   1. `--mode prepare-sd` (updates the 7 core `.mod` files while preserving existing `/ZVC/` packs and `/SOUNDS/`),
 >   2. `--mode install --confirm-install` (overwrites `/setting/a7c_boot/` in place — **no uninstall and no Zadig driver reinstall required**),
 >   3. **Unplug USB and pull the battery for `>= 30s`**.
 
@@ -42,23 +42,23 @@ Ask the user once:
 1. Is the body a **Sony α7C Mark I (`ILCE-7C`)** showing **`Ver. 2.00`** under **MENU → Setup → Version**?
 2. Are **Bluetooth Function = ON**, **Airplane Mode = OFF**, and **USB Connection = Mass Storage**?
 3. **Which UI language pack do you want?**
-   - **English core mods** (`a7c-open-plugin-v1.0.1-sd-boot-en.zip`, default for overseas/English users — or add `--lang en` if running from a git sparse-checkout).
-   - **Chinese core mods** (`a7c-open-plugin-v1.0.1-sd-boot.zip`).
+   - **English core mods** (`a7c-open-plugin-v1.1.0-sd-boot-en.zip`, default for overseas/English users — or add `--lang en` if running from a git sparse-checkout).
+   - **Chinese core mods** (`a7c-open-plugin-v1.1.0-sd-boot.zip`).
 4. **Which user category applies?**
    - **Type A (Brand-new user)**: Never installed any camera mod.
    - **Type B (Legacy pure-RAM user, `v0.1.x` / `v0.2.x`)**: Pull the battery for `>= 30s` first; existing Zadig drivers and `/ZVC/` packs can be reused.
-   - **Type C (Existing `v0.3.x–v0.5.x` or `v1.0` SD-boot user upgrading to `v1.0.1`)**: Already on `v1.0` EN? Only run Step 3 (`--mode prepare-sd`) + `>= 30s` battery pull (no USB needed; `v1.0` ZH needs no update). On `v0.3.x–v0.5.x`? **NO uninstall and NO Zadig driver reinstall required** — run BOTH Step 3 (`--mode prepare-sd`) AND Step 5 (`--mode install --confirm-install`) in place, then pull the battery for `>= 30s`.
+   - **Type C (Existing `v0.3.x–v0.5.x` or `v1.0`/`v1.0.1` SD-boot user upgrading to `v1.1.0`)**: Already on `v1.0`/`v1.0.1` (ZH or EN)? Only run Step 3 (`--mode prepare-sd` / copy 7 `.mod`s from `all-mods-*.zip`) + `>= 30s` battery pull (no USB needed). On `v0.3.x–v0.5.x`? **NO uninstall and NO Zadig driver reinstall required** — run BOTH Step 3 (`--mode prepare-sd`) AND Step 5 (`--mode install --confirm-install`) in place, then pull the battery for `>= 30s`.
    - **Type D (Another third-party persistent mod)**: **MUST uninstall the third-party mod first and cold-boot to stock 6-tab menus** before starting.
 
 ---
 
-## Step 1: Download & Extract the `v1.0.1` Bundle
+## Step 1: Download & Extract the `v1.1.0` Bundle
 
 Have the user download the release ZIP from [GitHub Releases](https://github.com/waisiwei17/sony-a7c-open-plugin/releases):
-- **English Edition (Recommended for English UI)**: `a7c-open-plugin-v1.0.1-sd-boot-en.zip`
-- **Chinese Edition**: `a7c-open-plugin-v1.0.1-sd-boot.zip`
+- **English Edition (Recommended for English UI)**: `a7c-open-plugin-v1.1.0-sd-boot-en.zip`
+- **Chinese Edition**: `a7c-open-plugin-v1.1.0-sd-boot.zip`
 
-Extract to a short ASCII path (e.g., `C:\a7c-sd-boot\`). Confirm it contains: `deploy_a7c_sd_boot.py`, `install_windows.bat`, `a7c_pack_lut_bundle.py`, `a7c_sound_studio_en.html` (or `a7c_sound_studio.html` in the Chinese bundle), `MANIFEST.sha256`, `requirements.txt`, `vendor_usb/`, `payloads/boot_shell/` (6 files, `73,392 B`), and `sd_card_files/` (`mods/` with 6 core `.mod` files + `ZVC/a7c_extra_11.bin`).
+Extract to a short ASCII path (e.g., `C:\a7c-sd-boot\`). Confirm it contains: `deploy_a7c_sd_boot.py`, `install_windows.bat`, `a7c_pack_lut_bundle.py`, `a7c_sound_studio_en.html` (or `a7c_sound_studio.html` in the Chinese bundle), `MANIFEST.sha256`, `requirements.txt`, `vendor_usb/`, `payloads/boot_shell/` (6 files, `73,392 B`), and `sd_card_files/` (`mods/` with 7 core `.mod` files + `ZVC/a7c_extra_11.bin`).
 
 *(If using git sparse-checkout of `release/v0.3-sd-boot`, note that English `.mod` files live in `sd_card_files_en/mods/` — pass `--lang en` to `verify-local` and `prepare-sd`!)*
 
@@ -71,13 +71,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -B deploy_a7c_sd_boot.py --mode verify-local
 ```
-*(Add `--lang en` if running from git sparse-checkout; inside extracted `sd-boot-en.zip`, `auto` detects the English pack automatically and verifies all 7 SD files strictly against locked EN hashes.)*
+*(Add `--lang en` if running from git sparse-checkout; inside extracted `sd-boot-en.zip`, `auto` detects the English pack automatically and verifies all 8 SD files strictly against locked EN hashes.)*
 
 Continue ONLY after seeing `[PASS] Offline payload SHA-256 + Python USB transport check succeeded`.
 
 ---
 
-## Step 3: Write the 6 Core `.mod` Plugins & `a7c_extra_11.bin` to the SD Card
+## Step 3: Write the 7 Core `.mod` Plugins & `a7c_extra_11.bin` to the SD Card
 
 Ask the user to insert the SD card into a **PC card reader** (once Zadig is bound, USB no longer mounts the camera as a drive letter) and confirm the drive letter (e.g., `F:\`):
 
@@ -85,8 +85,8 @@ Ask the user to insert the SD card into a **PC card reader** (once Zadig is boun
 .\.venv\Scripts\python.exe -B deploy_a7c_sd_boot.py --mode prepare-sd --sd-dir F:\
 ```
 - Preserves existing photos, `/ZVC/*.bin` look packs, and `/SOUNDS/*.bin` audio files.
-- Writes and readback-verifies the 6 core `.mod` files (`MenuTouchFull.mod`, `LookPicker.mod`, `AspectCrop.mod`, `ShutterSound.mod`, `ScreenCal.mod`, `RearLcd60fps.mod`) plus `ZVC/a7c_extra_11.bin`.
-- **Optional mods**: If the user also wants **`OpenGate32.mod`** or **`SoftSkinMenu.mod`**, download **`a7c-open-plugin-v1.0.1-optional-mods.zip`** separately and read `README_OpenGate32.md` / `README_SoftSkinMenu.md` before copying to `SD:/mods/`.
+- Writes and readback-verifies the 7 core `.mod` files (`MenuTouchFull.mod`, `LookPicker.mod`, `AspectCrop.mod`, `ShutterSound.mod`, `ScreenCal.mod`, `RearLcd60fps.mod`, `FocusBracket.mod`) plus `ZVC/a7c_extra_11.bin`.
+- **Optional mods**: If the user also wants **`OpenGate32.mod`** or **`SoftSkinMenu.mod`**, download **`a7c-open-plugin-v1.1.0-optional-mods.zip`** separately and read `README_OpenGate32.md` / `README_SoftSkinMenu.md` before copying to `SD:/mods/`.
 - Have the user reinsert the SD card into the camera before Step 4.
 
 ---
@@ -127,11 +127,12 @@ Wait for `[PASS] install complete.` before asking the user to unplug USB.
 2. Confirm the prepared SD card is inserted and Bluetooth stays ON, then reinsert the battery and power ON.
 3. **Wait 10–20 seconds**, press `MENU`, and check the 7th **`Mods`** tab:
    - **`Menu Touch Full`** v3.5.4 (full menu/Fn/left-belt/dialog touch)
-   - **`Look Picker`** v2.3.1 (updated 18-look calibration + 6-axis tuning + `[Packs]` `a7c_extra_11` + `SD:/ZVC/LOOK_LOG.TSV`)
-   - **`Aspect Crop`** v1.1 (9 custom framing masks + lossless MCU crop to `SD:/CROP/` — create empty `SD:/CROP/` folder first if using JPEG cropping)
-   - **`Shutter Sound`** v2.2 (3 built-in voices + `OK` audition + `SD:/SOUNDS/*.bin`)
-   - **`Screen Cal`** v2.3.0 (`01 sRGB Std`, `[Tune]` / `[RGB]` 8-axis drag, auto stock in EVF)
+   - **`Look Picker`** v2.4.0 (continuous touch drag, flip-out auto-left, Top/Rear dual dials w/ zero Aperture leak, `SD:/ZVC/LOOK_LOG.TSV`)
+   - **`Aspect Crop`** v1.2 (9 custom framing masks, list drag, repeat, drag-cancel, LCD auto-left, lossless crop to `SD:/CROP/`)
+   - **`Shutter Sound`** v2.3 (3 voices + silent row drag + drag-cancel + flip-out auto-left + `SD:/SOUNDS/*.bin`)
+   - **`Screen Cal`** v2.3.1 (`01 sRGB Std`, `[Tune]`/`[RGB]` 8-axis drag, flip-out auto-left, Top/Rear dual dials w/ zero Aperture leak)
    - **`Rear LCD 60fps`** v2.2 (instant 59.94 fps NTSC / 50.00 fps PAL standby live-view toggle)
+   - **`Focus Bracket`** v2.5 (closed-loop `A->B`/`Here->Far` + open-loop `Step`, Floating Dock + Touch AF pass-through + flip-out auto-left)
 4. **Switching between plugin card and plain stock card**: Pull and reinsert the battery once for a 100% clean switch.
 
 ---

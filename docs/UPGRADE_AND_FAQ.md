@@ -1,24 +1,23 @@
-# 用户升级路径与日常使用问答（`v1.0.1`）
+# 用户升级路径与日常使用问答（`v1.1.0`）
 
 > 对应工具：`release/v0.3-sd-boot/deploy_a7c_sd_boot.py` 与 `install_windows.bat`
 > 👉 如需手把手完整安装步骤（含两阶段 Zadig 驱动教程与 macOS/Linux 命令），请看 **[`MANUAL_INSTALL.md`](MANUAL_INSTALL.md)**；使用 AI 助手自动部署请看 **`DEPLOY_FOR_AGENT.md`**（English: **`DEPLOY_FOR_AGENT_EN.md`**）。
 
 ---
 
-## 🚀 升级到 `v1.0.1` 一键指南
+## 🚀 升级到 `v1.1.0` 一键指南
 
 > [!IMPORTANT]
-> **`v1.0.1` 正式整合了 PR #13（`@reproducepark` 贡献的英文 UI 润色与离线英文快门音效工坊 `a7c_sound_studio_en.html`），机身 6 件套底座与中文版 `.mod` 字节完全未变！**
-> - **已是 `v1.0` 中文版用户**：**无需任何更新**。
-> - **已是 `v1.0` 英文版用户**：**无需连 USB**！仅下载 `a7c-open-plugin-v1.0.1-all-mods-en.zip` 解压覆盖 `SD:/mods/` 并**拔电池 30 秒冷启动**即可。
+> **`v1.1.0` 新增第 7 个核心插件 `FocusBracket.mod` v2.5（`对焦包围` / `Focus Bracket`），全浮层补齐「翻转屏展开自动左置」与连续触控升级，并为 `LookPicker` 与 `ScreenCal` 新增顶/背双波轮调节（不误改光圈）！机身 6 件套底座字节完全未变！**
+> - **已是 `v1.0` / `v1.0.1` 的用户（中/英文均适用）**：**无需连 USB！** 直接下载本次 5 插件增量快速更新包 `a7c-open-plugin-v1.1.0-update-only-zh.zip`（英文 `update-only-en.zip`，或全量 7 插件 `all-mods-*.zip`），解压覆盖 `SD:/mods/` 并**拔电池 30 秒冷启动**即可。
 > - **仍是 `v0.3.x`～`v0.5.1` 老用户**：请按下方步骤原地覆写重装一次（免卸载、免重装 Zadig、保留 `/ZVC/` 与 `/SOUNDS/`）。
 
-1. **下载解压完整包**：中文用户选 **`a7c-open-plugin-v1.0.1-sd-boot.zip`**；英文界面用户选 **`a7c-open-plugin-v1.0.1-sd-boot-en.zip`**。
-2. **更新 SD 卡（读卡器）**：运行 `install_windows.bat` 选 **`[2]`**（或执行 `deploy_a7c_sd_boot.py --mode prepare-sd --sd-dir <盘符>`），写入 6 个核心最新 `.mod` 与 `a7c_extra_11.bin`。
+1. **下载解压完整包**：中文用户选 **`a7c-open-plugin-v1.1.0-sd-boot.zip`**；英文界面用户选 **`a7c-open-plugin-v1.1.0-sd-boot-en.zip`**。
+2. **更新 SD 卡（读卡器）**：运行 `install_windows.bat` 选 **`[2]`**（或执行 `deploy_a7c_sd_boot.py --mode prepare-sd --sd-dir <盘符>`），写入 7 个核心最新 `.mod` 与 `a7c_extra_11.bin`。
 3. **原地覆写机身底座（连 USB）**：把 SD 卡插回相机，连接 USB，运行 `install_windows.bat` 选 **`[4]`**（或 `--mode install --confirm-install`）覆写新版 6 件套底座（`73,392 B`）。
 4. **拔电池冷启动**：拔掉 USB 关机 → **拔出电池静置 30 秒以上再装回开机** → 等 10–20 秒即可进入第 7 页 `Mods`！
 
-*(若你需要 `OpenGate32.mod` 或 `SoftSkinMenu.mod`，请另行下载 **`a7c-open-plugin-v1.0.1-optional-mods.zip`** 并先读完各自说明后再拷入 `SD:/mods/`。)*
+*(若你需要 `OpenGate32.mod` 或 `SoftSkinMenu.mod`，请另行下载 **`a7c-open-plugin-v1.1.0-optional-mods.zip`** 并先读完各自说明后再拷入 `SD:/mods/`。)*
 
 ---
 
@@ -28,23 +27,24 @@
 
 | 用户类型 | 升级前准备工作 | 操作步骤 | 升级后效果 |
 | --- | --- | --- | --- |
-| **0. 已安装过 `v1.0` SD 自启版** | 中文版无需更新；英文版下载 `a7c-open-plugin-v1.0.1-all-mods-en.zip`（如需英文 `OpenGate32` 一并下载 `optional-mods.zip`） | ① 免连 USB！解压覆盖 `SD:/mods/` 对应 `.mod` 文件<br>② 插卡后**拔电池静置 30 秒冷启动** | 获得 PR #13 润色英文文案（`Crop Last`、`Auto Crop JPEG`、展开胶片名等）与英文音效工坊 |
-| **0b. 已安装过 `v0.3.x` / `v0.4.0` / `v0.5.x` SD 自启版** | 无需卸载旧版、无需重装 Zadig 驱动！准备 `a7c-open-plugin-v1.0.1-sd-boot.zip`（或英文版 `sd-boot-en.zip`，保留原有 `/ZVC/` 与 `/SOUNDS/`） | ① 用读卡器运行 `--mode prepare-sd`（或 `install_windows.bat` 选 `[2]`）更新 6 个最新核心 `.mod`<br>② 如需无损裁切在根目录建 `CROP`、自定义快门音建 `SOUNDS`<br>③ 插线运行一次 `[3] check-only` + `[4] install` 原地覆盖新版 6 件套底座（`73,392 B`，含根治 Issue #2 的新 `zvc_fl4.ko`）<br>④ 拔线并**拔电池静置 30 秒以上冷启动** | 彻底根治 Issue #2 切包满 8 次报 `-28`、Off 自动清残留 Grid、Auto HDR/DRO 零栈加固，新增 `背屏 60fps`、全英文 `.mod` 可选及 4 插件全面加固，原有 `/ZVC/` 完整保留 |
+| **0. 已安装过 `v1.0` / `v1.0.1` SD 自启版** | 下载 `a7c-open-plugin-v1.1.0-update-only-zh.zip` 或 `update-only-en.zip`（5 个本次更新 `.mod`；或全量 `all-mods-*.zip`） | ① **免连 USB！** 解压覆盖 `SD:/mods/` 对应 `.mod` 文件<br>② 插卡后**拔电池静置 30 秒冷启动** | 获得 `FocusBracket.mod` v2.5 对焦包围、全部 5 个浮层翻转屏自动左置、连续触控升级与 `LookPicker`/`ScreenCal` 顶背双波轮控制 |
+| **0b. 已安装过 `v0.3.x` / `v0.4.0` / `v0.5.x` SD 自启版** | 无需卸载旧版、无需重装 Zadig 驱动！准备 `a7c-open-plugin-v1.1.0-sd-boot.zip`（或英文版 `sd-boot-en.zip`，保留原有 `/ZVC/` 与 `/SOUNDS/`） | ① 用读卡器运行 `--mode prepare-sd`（或 `install_windows.bat` 选 `[2]`）更新 7 个最新核心 `.mod`<br>② 如需无损裁切在根目录建 `CROP`、自定义快门音建 `SOUNDS`<br>③ 插线运行一次 `[3] check-only` + `[4] install` 原地覆盖新版 6 件套底座（`73,392 B`，含根治 Issue #2 的新 `zvc_fl4.ko`）<br>④ 拔线并**拔电池静置 30 秒以上冷启动** | 彻底根治 Issue #2 切包满 8 次报 `-28`、Off 自动清残留 Grid、Auto HDR/DRO 零栈加固，新增 `对焦包围`、`背屏 60fps`、翻转屏左置、连续触控与双波轮，原有 `/ZVC/` 完整保留 |
 | **1. 全新用户**（从未安装过） | 确认机型为 **α7C 一代（`ILCE-7C`）+ FW `2.00`**；开启蓝牙、关闭飞行模式、USB 设为大容量存储 | ① 用读卡器或 `--mode prepare-sd` 把 `mods/`（6 个核心 `.mod`）和 `ZVC/a7c_extra_11.bin` 写入 SD 卡<br>② 照 `DEPLOY_FOR_AGENT.md` 完成两阶段 Zadig `libusb-win32`（`054C:0D29` & `054C:0336`）<br>③ 运行一次 `--mode install --confirm-install`<br>④ 拔线并**拔电池 30 秒冷启动** | 插着插件 SD 卡开机约 10～20 秒自动出现第 7 页 `Mods`；后续加减插件或滤镜再也不用连电脑 |
 | **2. 本项目旧版纯 RAM 测试者**（`v0.1.x` / `v0.2.x`） | 无需卸载驱动！先**拔电池 30 秒**确保清干净旧版内存即可；原卡 `/ZVC/` 自用滤镜**完整保留** | ① 运行 `--mode prepare-sd --sd-dir <盘符>`（或手动把 `sd_card_files/` 拷入 SD 卡根目录）<br>② 连 USB 跑一次 `--mode install --confirm-install` 装入机身引导壳<br>③ 拔线拔电池冷启 | 告别每次重启重连电脑，保留已有全部 `/ZVC/` 滤镜包，一次性解锁 6 大核心插件与专属校色 |
 | **3. 早期阶段 2.3 内测版用户** | 无需重装驱动、无需手动卸载机身文件 | ① 运行 `--mode install --confirm-install`（覆盖最新 6 件套引导壳）<br>② 运行 `--mode prepare-sd` 同步更新 SD 卡 6 个核心 `.mod` 与扩展包 | 无缝升级到最新 `v1.0` 完整套件 |
 | **4. 装过「其它第三方持久自启版」的用户** | ⚠️ **强烈警告：必须先彻底卸载第三方自启！** | ① 按原第三方项目的说明移除其持久化自启钩子与预加载配置<br>② 拔电池 30 秒冷启确认菜单回到纯净原厂 6 页签<br>③ 再按“全新用户”步骤检查与安装 | 新版安装器检测到未知 `/etc/ld.so.preload` 或 `/setting/zvc/zvc-boot.sh` 时会自动拦截（退出码 `3`），避免两套钩子冲突 |
 
-### 附：全量 `.mod` 插件文件名与功能对照表（6 默认核心 + 2 可选）
+### 附：全量 `.mod` 插件文件名与功能对照表（7 默认核心 + 2 可选）
 
 | 插件文件名 | 版本 / 菜单名（中 / 英） | 核心功能简介 | 分发方式 |
 | --- | --- | --- | --- |
 | `MenuTouchFull.mod` | `v3.5.4` · `Menu Touch Full` (`11.3 KiB`) | **原生全菜单触控**（主菜单实时模型同步 + 1,500+ 拖动弹窗 + `Fn` 12 宫格全区 + 拍摄左侧列表 + 确认弹窗） | 默认核心 |
-| `LookPicker.mod` | **`v2.3.1`** · `Look Picker` (`61.5 KiB`) | **机内实时创意外观与胶片模拟**（新 18 档标定、`SD:/ZVC/LOOK_LOG.TSV` 切换日志、去 `/dev/mmca*` 残留、无限次 `/ZVC/` 热导入） | 默认核心（**`v1.0` 升级**） |
-| `AspectCrop.mod` | **`v1.1`** · `Aspect Crop` (`26.4 KiB`) | **构图遮罩与机内无损 JPEG 裁切**（去跨帧持句柄防卡关机、跨文件夹自动裁切、9 档画幅直出 `SD:/CROP/`） | 默认核心（**`v1.0` 加固**） |
-| `ShutterSound.mod` | **`v2.2`** · `快门音效` / `Shutter Sound` (`13.9 KiB`) | **自定义电子快门音**（修 `GEN_Label` 越界/42 槽虚表、去全局信号量钩子防死锁 + `SD:/SOUNDS/*.bin`） | 默认核心（**`v1.0` 加固**） |
-| `ScreenCal.mod` | **`v2.3.0`** · `屏幕校色` / `Screen Cal` (`16.9 KiB`) | **硬件屏幕校色**（关闭态零 VPH MMIO、时钟门控与全 `0` 复位守卫 + sRGB D65/`[RGB]` 8 轴拖拽） | 默认核心（**`v1.0` 加固**） |
-| `RearLcd60fps.mod` | **`v2.2`** · `背屏 60fps` / `Rear LCD 60fps` (`944 B`) | **背屏 60fps**（待机背屏真 59.94/50 fps，高/标画质与电池/USB 全场景即时生效，零 `Backup.bin` 写入） | 默认核心（**`v1.0` 新增**） |
+| `LookPicker.mod` | **`v2.4.0`** · `Look Picker` (`63.9 KiB`) | **机内实时创意外观与胶片模拟**（18 档标定、`LOOK_LOG.TSV`、无限次 `/ZVC/` 热导入、**连续触控/翻转屏左置/顶背双波轮**） | 默认核心（**`v1.1.0` 升级**） |
+| `AspectCrop.mod` | **`v1.2`** · `Aspect Crop` (`27.5 KiB`) | **构图遮罩与机内无损 JPEG 裁切**（9 档画幅直出 `SD:/CROP/`、**列表拖动/连发/防误触/LCD 左置**） | 默认核心（**`v1.1.0` 升级**） |
+| `ShutterSound.mod` | **`v2.3`** · `快门音效` / `Shutter Sound` (`14.6 KiB`) | **自定义电子快门音**（3 音色 + `SD:/SOUNDS/*.bin`、**静默横向拖动/防误触/翻转屏左置**） | 默认核心（**`v1.1.0` 升级**） |
+| `ScreenCal.mod` | **`v2.3.1`** · `屏幕校色` / `Screen Cal` (`17.5 KiB`) | **硬件屏幕校色**（sRGB D65/`[RGB]` 8 轴拖拽、**翻转屏左置/顶背双波轮/关闭补刷**） | 默认核心（**`v1.1.0` 升级**） |
+| `RearLcd60fps.mod` | `v2.2` · `背屏 60fps` / `Rear LCD 60fps` (`944 B`) | **背屏 60fps**（待机背屏真 59.94/50 fps，即时生效，零 `Backup.bin` 写入） | 默认核心（`v1.0`） |
+| **`FocusBracket.mod`** | **`v2.5`** · `对焦包围` / `Focus Bracket` (`34.9 KiB`) | **机内闭环/开环对焦包围**（`A→B`/`当前→远`/`步进`、左下角大触控坞 + Touch AF 透传 + **翻转屏三组同步左置**） | 默认核心（**`v1.1.0` 新增**） |
 | `OpenGate32.mod` | **MIT** · `OpenGate 3:2` (`6.9 KiB`) | **OpenGate 3:2**（`@jbera123` 贡献；4K 24p NTSC 4000 行读出 + 3:2 预览 + SAR 27:32 + `tkhd` 3840×2560，含 `README_OpenGate32.md`） | 可选合集（`optional-mods.zip`） |
 | `SoftSkinMenu.mod` | PR #5 · `Soft Skin Menu` (`288 B`) | 解锁相机设置 1 第 `14/14` 页「柔肤效果」菜单（仅影响拍照 JPEG，移除前须先设回「关」） | 可选合集（`optional-mods.zip`） |
 
@@ -102,3 +102,12 @@
 
 ### Q11：`LookPicker` 的 `SD:/ZVC/LOOK_LOG.TSV` 是什么？会频繁写卡吗？
 - 这是为外部按照片 EXIF 时间窗整理滤镜设计的轻量纯文本日志（11 列 TSV）：**仅当 SD 卡根目录已存在 `/ZVC/` 文件夹时才启用**（插件绝不自动创建 `/ZVC/`）；打开面板、浏览和 6 轴微调期间 **0 写卡**，只有收起面板且最终有效滤镜/包名/微调状态真的变化时才追加 1 行，满 `64 KiB` 自动轮转，任何异常均 fail-silent 不影响拍照。
+
+### Q12：`FocusBracket`（`对焦包围`）支持哪些镜头？怎么拍最稳？
+- **兼容性**：兼容索尼原厂及绝大多数带电子马达的副厂 E 口自动对焦镜头；不支持无马达纯手动镜头；个别不上报 `FocusDist` 对焦距离的副厂头或自动转接环请切到 **`[步进]`** 模式使用。
+- **`当前→远` 四档跨度**：`浅 25%`（`1.33×` 起点距离）、`中 50%`（`2×`）、`深 75%`（`4×`）、`直达 ∞`（推至无穷远，推荐户外风光）。
+- **推荐参数**：景深合成建议用 **`F5.6 ~ F8`**，室内优先 `A→B 设点` 或 `深 75%` 配 `7~9 张`（大光圈 `F1.8` 建议 `20+ 张`）；运行中点屏或按 `MENU` 随时安全取消并释放 AF/MF。致谢 `@yj455211` 与 `zxc8023xiao-cell/a7c-look-focus-dualexp`。
+
+### Q13：翻转屏自动左置与双波轮怎么触发？会不会误改光圈？
+- **翻转屏展开自动左置**：将背屏向左侧翻出展开（朝后观看）时，5 个悬浮插件（`LookPicker`、`AspectCrop`、`ShutterSound`、`ScreenCal`、`FocusBracket`）都会自动靠左排列方便左手拇指操作；**屏幕贴背、180° 自拍和 EVF 取景器**继续保持在右侧。
+- **双波轮调节（`LookPicker` v2.4.0 & `ScreenCal` v2.3.1）**：展开侧栏期间，**顶部拨轮**与**背部转轮**直接用来调节微调数值 / 强度或切换滤镜与预设，插件会吞掉这两个拨轮事件——**绝不会误改光圈/ISO**；关闭侧栏后立刻 100% 恢复相机原厂波轮功能。

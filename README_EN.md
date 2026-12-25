@@ -1,4 +1,4 @@
-# Sony α7C (ILCE-7C) Open Plugin Project — `v1.0.1` SD-Boot & Full Bilingual Suite
+# Sony α7C (ILCE-7C) Open Plugin Project — `v1.1.0` SD-Boot & Full Bilingual Suite
 
 <p align="center"><a href="README.md">简体中文</a> | <strong>English</strong></p>
 
@@ -11,20 +11,40 @@
 
 ---
 
+## 🔥 What's New in `v1.1.0` & One-Click Quick Update
+
+> [!IMPORTANT]
+> **Already on `v1.0` or `v1.0.1` (EN or ZH)? No USB cable or boot-shell reinstall needed!**
+> Click a direct link below to download **ONLY the 5 new/updated `.mod` plugins** (extracts straight to `mods/`), overwrite `SD:/mods/`, and **pull the battery for `>= 30s`**:
+>
+> - 🌍 **English Quick Update Pack (Direct Download)**: [Download `a7c-open-plugin-v1.1.0-update-only-en.zip`](https://github.com/waisiwei17/sony-a7c-open-plugin/releases/download/v1.1.0/a7c-open-plugin-v1.1.0-update-only-en.zip)
+> - 🇨🇳 **中文快速更新包（一键直下）**: [下载 `a7c-open-plugin-v1.1.0-update-only-zh.zip`](https://github.com/waisiwei17/sony-a7c-open-plugin/releases/download/v1.1.0/a7c-open-plugin-v1.1.0-update-only-zh.zip)
+
+| Updated Plugin | Version Bump | Key Improvements at a Glance |
+| --- | --- | --- |
+| **`FocusBracket.mod`** (`Focus Bracket`) | **🆕 NEW `v2.5`** | Closed-loop `FocusDist` (`A->B` / `Here->Far`) + Open-loop `Step`, Floating Bottom Dock + Touch AF pass-through + **synchronized flip-out auto-left** |
+| **`LookPicker.mod`** | `v2.3.1` → **`v2.4.0`** | Zero polling drop, 3-mode vertical list drag, slider drag + repeat, true `drag-cancel`, **flip-out auto-left**, **Top/Rear dual dials (zero Aperture leak)** |
+| **`ScreenCal.mod`** | `v2.3.0` → **`v2.3.1`** | **Flip-out auto-left** (EVF stays right), close-time HW flush, **Top/Rear dual dials for presets & tuning (zero Aperture leak)** |
+| **`AspectCrop.mod`** | `v1.1` → **`v1.2`** | Vertical list drag (9 ratios), Prev/Next long-press repeat, true `drag-cancel`, **LCD flip-out auto-left** |
+| **`ShutterSound.mod`** | `v2.2` → **`v2.3`** | Zero polling drop, silent horizontal row drag, true `drag-cancel`, **flip-out auto-left** |
+
+---
+
 ## 📖 About This Project
 
 This is an open-source, SD-card auto-loading plugin suite built exclusively for **Sony α7C Mark I (`ILCE-7C`, stock FW `Ver. 2.00`)**. Without modifying `/usr` or flashing any firmware partition, it unlocks modern in-camera features under the 7th **`Mods`** tab and via direct screen touch:
 
-- 🎨 **Creative Looks & Film Simulations (`LookPicker.mod` v2.3.1)**: Choose from 18 JPEG looks, tune six settings and import `.bin` packs from `SD:/ZVC/`. Convert `.cube` files with the included packager first. Look changes are logged in `SD:/ZVC/LOOK_LOG.TSV`.
+- 🎨 **Creative Looks & Film Simulations (`LookPicker.mod` v2.4.0)**: 18 JPEG looks, 6-axis tuning, `SD:/ZVC/` `.bin` hot-swap, `SD:/ZVC/LOOK_LOG.TSV` switch log, **plus continuous touch drag, flip-out auto-left & dual-dial control**;
 - 👆 **Full Native Menu Touch (`MenuTouchFull.mod` v3.5.4)**: Tap or swipe through the main menus, the 12-item `Fn` grid, the lists on the left of the shooting screen and confirmation dialogs.
-- 🖥️ **Hardware LCD Color Calibration (`ScreenCal.mod` v2.3.0)**: Pure-hardware VPH display-pipeline correction for the α7C's warm/greenish rear LCD with sRGB D65 presets & 8-axis tuning (**never alters captured JPG / RAW files**);
-- 📐 **Framing Masks & Lossless Cropping (`AspectCrop.mod` v1.1)**: 9 custom ratios (incl. `65:24` XPan) plus in-camera frequency-domain lossless JPEG crops saved to `SD:/CROP/`;
-- 🔊 **Custom Electronic Shutter Sounds (`ShutterSound.mod` v2.2)**: 3 built-in voices + pitch-preserving volume + SD `/SOUNDS/*.bin` hot-swap (paired with an offline browser converter HTML);
-- ⚡ **60 fps Rear LCD Live-View (`RearLcd60fps.mod` v2.2, 🆕 NEW)**: Unlocks true **59.94 fps (NTSC) / 50.00 fps (PAL)** standby rear LCD refresh rate with instant ON/OFF toggle and zero `Backup.bin` writes;
-- 🌍 **First Full English `.mod` Edition (1:1 Parity)**: All 6 core stable plugins and optional `OpenGate32.mod` now ship in pure ASCII English builds (`sd-boot-en.zip` / `all-mods-en.zip` / `DEPLOY_FOR_AGENT_EN.md`);
-- 🎬 **Optional Advanced Mod: 4K 24p 3:2 Open Gate (`OpenGate32.mod`, contributed by `@jbera123`)**: Packaged separately in **`a7c-open-plugin-v1.0.1-optional-mods.zip`** with mandatory usage guide `README_OpenGate32.md`.
+- 🖥️ **Hardware LCD Color Calibration (`ScreenCal.mod` v2.3.1)**: Pure-hardware VPH display-pipeline correction with sRGB D65 presets & 8-axis tuning + **flip-out auto-left, dual-dial control & close flush** (**never alters captured JPG / RAW files**);
+- 📐 **Framing Masks & Lossless Cropping (`AspectCrop.mod` v1.2)**: 9 custom ratios (incl. `65:24` XPan) + in-camera lossless JPEG crops to `SD:/CROP/` + **list drag, repeat, drag-cancel & LCD auto-left**;
+- 🔊 **Custom Electronic Shutter Sounds (`ShutterSound.mod` v2.3)**: 3 built-in voices + pitch-preserving volume + SD `/SOUNDS/*.bin` + **silent row drag, drag-cancel & flip-out auto-left** (with offline Sound Studio HTML);
+- ⚡ **60 fps Rear LCD Live-View (`RearLcd60fps.mod` v2.2)**: Unlocks true **59.94 fps (NTSC) / 50.00 fps (PAL)** standby rear LCD refresh rate with instant ON/OFF toggle and zero `Backup.bin` writes;
+- 📷 **In-Camera Focus Bracketing (`FocusBracket.mod` v2.5, 🆕 NEW)**: Closed-loop `FocusDist` diopter + open-loop `Step` dual mode, floating bottom touch dock + native Touch AF pass-through + **synchronized flip-out auto-left**;
+- 🌍 **Full English `.mod` Edition (1:1 Parity)**: All 7 core stable plugins and optional `OpenGate32.mod` ship in pure ASCII English builds (`sd-boot-en.zip` / `all-mods-en.zip` / `DEPLOY_FOR_AGENT_EN.md`);
+- 🎬 **Optional Advanced Mod: 4K 24p 3:2 Open Gate (`OpenGate32.mod`, contributed by `@jbera123`)**: Packaged separately in **`a7c-open-plugin-v1.1.0-optional-mods.zip`** with mandatory usage guide `README_OpenGate32.md`.
 
-> **🏆 Special Thanks**: Huge gratitude to **`jerry` ([@jbera123](https://github.com/jbera123))** for the upgraded MIT `zvc_fl4.ko` (Issue #2 fix & zero-stack HDR gamma) and `OpenGate32.mod`, **[@niubima948-ctrl](https://github.com/niubima948-ctrl)** for the companion Android app **[CardPick](https://github.com/niubima948-ctrl/CardPick)**, **[@reproducepark](https://github.com/reproducepark)** for `SoftSkinMenu.mod` (PR #5) and the English UI polish & offline English Sound Studio (PR #13, now built into official `v1.0.1`), **[@yyffqq261020-yu](https://github.com/yyffqq261020-yu)** for independently maintaining the **[FW `2.03` community port](https://github.com/yyffqq261020-yu/sony-a7c-fw203-adapter)**, and all community testers and contributors!
+> **🏆 Special Thanks**: Huge gratitude to **`@yj455211`** (α7C FW 2.00 OSAL focus/shutter protocol verification) and **`zxc8023xiao-cell/a7c-look-focus-dualexp`** (`FocusDist` closed-loop focus bracketing approach), **`jerry` ([@jbera123](https://github.com/jbera123))** for the upgraded MIT `zvc_fl4.ko` (Issue #2 fix & zero-stack HDR gamma) and `OpenGate32.mod`, **[@niubima948-ctrl](https://github.com/niubima948-ctrl)** for the companion Android app **[CardPick](https://github.com/niubima948-ctrl/CardPick)**, **[@reproducepark](https://github.com/reproducepark)** for `SoftSkinMenu.mod` (PR #5) and the English UI polish & offline English Sound Studio (PR #13), **[@yyffqq261020-yu](https://github.com/yyffqq261020-yu)** for independently maintaining the **[FW `2.03` community port](https://github.com/yyffqq261020-yu/sony-a7c-fw203-adapter)**, and all community testers and contributors!
 
 > **Safety Boundary**: Zero firmware-partition writes; drop an empty `A7C_OFF` file in the SD root to bypass temporarily, or run `--mode uninstall` over USB to remove completely.
 
@@ -38,23 +58,36 @@ This is an open-source, SD-card auto-loading plugin suite built exclusively for 
 
 ---
 
-## ✨ Key Highlights in `v1.0.1` (Official English UI & Sound Studio Update)
+## ✨ Key Highlights in `v1.1.0` (`FocusBracket` + Flip-Out Auto-Left + Touch & Dual-Dial Upgrade)
 
 > [!IMPORTANT]
-> **🔥 Quick `v1.0.1` Upgrade Highlights**: **`v1.0.1` promotes PR #13 (`@reproducepark`'s polished English labels & offline English `a7c_sound_studio_en.html`) straight into the official source builds!** The 6-file boot shell (`71.7 KiB`) and all 6 Chinese `.mod`s are unchanged — **Chinese `v1.0` users need no update; English `v1.0` users only need `all-mods-en.zip` (SD-only refresh + 30s battery pull, no USB)!** Existing `v0.3.x–v0.5.1` users should grab `sd-boot-en.zip` / `sd-boot.zip` for a full in-place reinstall.
+> **🔥 Quick `v1.1.0` Upgrade Highlights**: Adds the 7th core plugin **`FocusBracket.mod` v2.5 (`Focus Bracket`)**, adds **flip-out LCD auto-dock-left** to all 5 overlay mods, upgrades continuous touch & drag across `LookPicker` / `AspectCrop` / `ShutterSound` / `ScreenCal`, and enables **Top Dial + Rear Wheel dual-dial control (zero Aperture leak)** in `LookPicker` & `ScreenCal`! **The 6-file boot shell (`71.7 KiB`) is unchanged — both Chinese and English `v1.0` / `v1.0.1` users only need `all-mods-zh.zip` or `all-mods-en.zip` (SD-only refresh + 30s battery pull, no USB)!** Existing `v0.3.x–v0.5.1` users should grab `sd-boot-en.zip` / `sd-boot.zip` for a full in-place reinstall.
 
-### 📋 Complete `.mod` Filename & Feature Reference (6 Core + 2 Optional Pack Mods + 1 Standalone Experiment)
+### 🆕 `v1.1.0` Feature Highlights
+- **New `FocusBracket.mod` v2.5 (`Focus Bracket` / `对焦包围`, Clean-Room MIT)**:
+  - **Dual-Mode In-Camera Focus Bracketing (no phone or PC required)**:
+    - **Closed-Loop Mode (`A->B Points` / `Here->Far`)**: Reads live lens `FocusDist` and steps evenly in diopter (`1/distance`) space. Automatically learns each lens's step response and deadzone, prevents in-flight pulse stacking and dropped pulses, and confirms the lens is completely stationary before releasing the shutter (~`2–3 s` per frame after initial learning).
+    - **Open-Loop Step Mode (`Step`)**: Includes `Macro / Still / Land.` presets, `Near>Far`, `Far>Near`, and `0->- ->+` 3-shot orders, plus step-test nudges. Works as a fallback for third-party lenses or AF adapters that do not report `FocusDist`.
+  - **Ergonomic Bottom Floating Touch Dock + Native Touch AF Pass-Through**: The upper-left live-view area passes touches 100% through to Sony's native Touch AF; large thumb buttons along the bottom provide **`[Set Pt A]` `[Set Pt B]` `[End inf]`** (in AF mode, tapping Set A/B briefly peeks MF for ~`0.35 s` to capture the real focus distance, then returns to AF automatically), 4 one-tap `Here->Far` span buttons (`25%` = `1.33×`, `50%` = `2×`, `75%` = `4×`, `To inf`), and large step-nudge buttons; tap screen or press `MENU` anytime to cancel safely and release AF/MF.
+  - **Lens Compatibility & Shooting Tips**: Compatible with Sony native and most motorized third-party E-mount AF lenses; manual-only lenses are not supported; lenses/adapters without `FocusDist` can use `[Step]`. Use **`F5.6–F8`** for clean focus stacking (`A->B` or `75%` with `7–9` frames indoors; `20+` frames at `F1.8`), then stack in Photoshop, Lightroom, or Helicon Focus.
+  - **Acknowledgments**: Special thanks to `@yj455211` for verifying the α7C FW 2.00 OSAL focus/shutter control protocol on real hardware, and to the community MIT project `zxc8023xiao-cell/a7c-look-focus-dualexp` for the `FocusDist` closed-loop focus bracketing approach and real-camera stability insights.
+- **Flip-Out LCD Auto-Dock-Left Across All 5 Overlay Mods**: When the rear LCD is **flipped out and facing backward**, `LookPicker`, `AspectCrop`, `ShutterSound`, `ScreenCal`, and `FocusBracket` automatically dock to the **left** for effortless left-thumb reach (`FocusBracket` mirrors Rail, Bottom Dock, and top badge together). **Stowed LCD, 180° selfie, and EVF** remain on the right.
+- **Continuous Touch & Drag Overhaul**: Removed polling drops and added continuous `state == 5` tracking: vertical list drag (`LookPicker`, `AspectCrop`), horizontal slider/row drag (`LookPicker`, silent `ShutterSound`, `ScreenCal`), long-press repeat (cancels immediately when dragged off), true `drag-cancel`, and bezel-extended hitboxes.
+- **Dual-Dial Control (`LookPicker` v2.4.0 & `ScreenCal` v2.3.1)**: While open, both the **Top Control Dial** and **Rear Control Wheel** switch looks/presets and adjust parameters directly — events are cleanly swallowed so **Aperture/ISO never change**, and stock dial functions return immediately on close.
 
-> Quick lookup for every `.mod` file in `SD:/mods/` (and optional community mods) when upgrading from earlier releases (`v0.2.x` / `v0.3.x` / `v0.4.0` / `v0.5.x`):
+### 📋 Complete `.mod` Filename & Feature Reference (7 Core + 2 Optional Pack Mods + 1 Standalone Experiment)
+
+> Quick lookup for every `.mod` file in `SD:/mods/` (and optional community mods) when upgrading from earlier releases (`v0.2.x` / `v0.3.x` / `v0.4.0` / `v0.5.x` / `v1.0`):
 
 | Plugin Filename | Version / Menu Name (EN / ZH) | Core Feature Summary | Packaging / Introduced |
 | --- | --- | --- | --- |
 | `MenuTouchFull.mod` | `v3.5.4` · `Menu Touch Full` (`11.3 KiB`) | **Full Native Menu Touch** (main menu live model value sync, Tab 1 Page 4 & empty My Menu swipe, 1,500+ draggable popups, `Fn` 12-grid w/ right-col fix, left-side lists in shooting and Fn modes, & confirm dialogs) | Bundled (`v0.5.1+`) |
-| `LookPicker.mod` | **`v2.3.1`** · `Look Picker` (`61.5 KiB`) | **Real-time Creative Looks & film simulations** (updated 18-look calibration, `SD:/ZVC/LOOK_LOG.TSV` switch log, removed `/dev/mmca*` fallback, capped log, overlay mutex, unlimited `/ZVC/` swaps) | Bundled (**Upgraded in `v1.0`**) |
-| `AspectCrop.mod` | **`v1.1`** · `Aspect Crop` (`26.4 KiB`) | **Framing Masks & Lossless MCU Cropping** (eliminated cross-tick handles blocking unmount/shutdown, fixed cross-folder auto-crop & dirty-flag redraw; 9 ratios to `SD:/CROP/`) | Bundled (**Hardened in `v1.0`**) |
-| `ShutterSound.mod` | **`v2.2`** · `Shutter Sound` / `快门音效` (`13.9 KiB`) | **Custom Electronic Shutter Sounds** (fixed `GEN_Label` overflow / 42-slot vtable, removed global semaphore GOT hook deadlock; 3 voices + pitch-preserving volume + `SD:/SOUNDS/*.bin`) | Bundled (**Hardened in `v1.0`**) |
-| `ScreenCal.mod` | **`v2.3.0`** · `Screen Cal` / `屏幕校色` (`16.9 KiB`) | **Hardware LCD Color Calibration** (zero idle VPH MMIO, clock-gate & zero-reset protection, EVF/LCD snapshot validation + sRGB D65 / `[RGB]` 8-axis drag; zero effect on captured JPG/RAW) | Bundled (**Hardened in `v1.0`**) |
-| `RearLcd60fps.mod` | **`v2.2`** · `Rear LCD 60fps` / `背屏 60fps` (`944 B`) | **60 fps Rear LCD Live-View** (true 59.94 fps NTSC / 50.00 fps PAL standby across High/Standard & Battery/USB, instant toggle, zero `Backup.bin` writes) | Bundled (**New in `v1.0`**) |
+| `LookPicker.mod` | **`v2.4.0`** · `Look Picker` (`63.8 KiB` EN / `63.9 KiB` ZH) | **Real-time Creative Looks & film simulations** (18-look calibration, `LOOK_LOG.TSV`, unlimited `/ZVC/` swaps, **touch drag, flip-out left & dual dials**) | Bundled (**Upgraded in `v1.1.0`**) |
+| `AspectCrop.mod` | **`v1.2`** · `Aspect Crop` (`27.4 KiB` EN / `27.5 KiB` ZH) | **Framing Masks & Lossless MCU Cropping** (9 ratios to `SD:/CROP/`, **list drag, repeat, drag-cancel & LCD auto-left**) | Bundled (**Upgraded in `v1.1.0`**) |
+| `ShutterSound.mod` | **`v2.3`** · `Shutter Sound` / `快门音效` (`14.6 KiB`) | **Custom Electronic Shutter Sounds** (3 voices + pitch-preserving volume + `SD:/SOUNDS/*.bin`, **silent drag, drag-cancel & flip-out left**) | Bundled (**Upgraded in `v1.1.0`**) |
+| `ScreenCal.mod` | **`v2.3.1`** · `Screen Cal` / `屏幕校色` (`17.5 KiB`) | **Hardware LCD Color Calibration** (sRGB D65 / `[RGB]` 8-axis drag, **flip-out left, dual dials & close flush**; zero effect on captured JPG/RAW) | Bundled (**Upgraded in `v1.1.0`**) |
+| `RearLcd60fps.mod` | `v2.2` · `Rear LCD 60fps` / `背屏 60fps` (`944 B`) | **60 fps Rear LCD Live-View** (true 59.94 fps NTSC / 50.00 fps PAL standby, instant toggle, zero `Backup.bin` writes) | Bundled (`v1.0`) |
+| **`FocusBracket.mod`** | **`v2.5`** · `Focus Bracket` / `对焦包围` (`34.5 KiB` EN / `34.9 KiB` ZH) | **In-Camera Focus Bracketing** (`A->B` / `Here->Far` / `Step`, Floating Dock + Touch AF pass-through + **synchronized flip-out left**, MIT) | Bundled (**New in `v1.1.0`**) |
 | `OpenGate32.mod` | **MIT** · `OpenGate 3:2` (`6.9 KiB`) | **OpenGate 3:2** (`@jbera123`; 4K 24p NTSC 4000-line readout + 3:2 preview + SAR 27:32 + `tkhd` 3840×2560, pure RAM) | **Optional** (`optional-mods.zip`, w/ `README_OpenGate32.md`) |
 | `SoftSkinMenu.mod` | PR #5 · `Soft Skin Menu` (`288 B`) | Unlocks hidden stock Soft Skin Effect menu at Camera Settings 1 (14/14) for still JPEGs (set back to Off before removing) | **Optional** (`optional-mods.zip`, not bundled by default) |
 | [`NativeT.mod`](experimental/remote_transfer_fw200/README.md) | Community experiment (`16,864 B`) | Read SD files while controlling the camera over USB with a Remote Transfer capable app | **Standalone**, starts OFF |
@@ -117,15 +150,15 @@ Copy `release/v0.3-sd-boot/sd_card_files/ZVC/a7c_extra_11.bin` to `SD:/ZVC/`. Op
 - **Additional Sony Looks**: `VV`, `VV2`, `BW`, `SE`
 - **Additional Ricoh GR Looks**: `GR_HardMono` (hardware-locked pure neutral high-contrast monochrome with zero color tint), `GR_Monotone`, `GR_SoftMono`, `GR_Vivid`, `GR_Standard`
 
-*(Also includes `MenuTouchFull` v3.5.4 touch support for menus, Fn, side lists and dialogs with live model sync, plus `LookPicker` v2.3.1 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 6 core mods total only `130.6 KiB` EN / `130.9 KiB` ZH in `/mods/` with zero hook conflicts.)*
+*(Also includes `MenuTouchFull` v3.5.4 touch support for menus, Fn, side lists and dialogs with live model sync, plus `LookPicker` v2.4.0 Glass Rail UI, 6-axis pure-RAM live tuning, and `.cube` LUT packager — all 7 core mods total only `170.0 KiB` EN / `170.7 KiB` ZH in `/mods/` with zero hook conflicts.)*
 
 ---
 
 ## 🚀 Quick Start (AI-Assisted Deployment & Upgrade Matrix)
 
 ### Option 1: Let Your AI Agent Deploy / Upgrade Safely (Recommended)
-Download **`a7c-open-plugin-v1.0.1-sd-boot-en.zip`** (English) or **`a7c-open-plugin-v1.0.1-sd-boot.zip`** (Chinese) from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) and ask your AI coding assistant:
-> **"Please read `DEPLOY_FOR_AGENT_EN.md`, confirm which user category matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v1.0.1."**
+Download **`a7c-open-plugin-v1.1.0-sd-boot-en.zip`** (English) or **`a7c-open-plugin-v1.1.0-sd-boot.zip`** (Chinese) from [**Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) and ask your AI coding assistant:
+> **"Please read `DEPLOY_FOR_AGENT_EN.md`, confirm which user category matches my camera, and follow every step using `deploy_a7c_sd_boot.py` to safely prepare my SD card, verify my camera, and install/upgrade Sony α7C (FW 2.00) v1.1.0."**
 
 👉 English AI Deployment Guide: **[`DEPLOY_FOR_AGENT_EN.md`](DEPLOY_FOR_AGENT_EN.md)** ｜ 中文手册: **[`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)**
 👉 Upgrade Matrix & FAQ: **[`docs/UPGRADE_AND_FAQ.md`](docs/UPGRADE_AND_FAQ.md)**
@@ -134,8 +167,8 @@ Download **`a7c-open-plugin-v1.0.1-sd-boot-en.zip`** (English) or **`a7c-open-pl
 
 | Your Current Setup | How to Upgrade |
 | --- | --- |
-| **0. Existing `v1.0` SD-boot user** | Chinese edition: **no update needed**. English edition: **no USB needed!** Download `a7c-open-plugin-v1.0.1-all-mods-en.zip`, replace `SD:/mods/`, and pull battery `>= 30s`. |
-| **0b. Existing `v0.3.x` / `v0.4.0` / `v0.5.x` SD-boot user** | ✅ **NO uninstall / NO Zadig reinstall needed!** Download **`a7c-open-plugin-v1.0.1-sd-boot-en.zip`** (or Chinese `sd-boot.zip`):<br>① Run `--mode prepare-sd` with a card reader (updates all 6 core `.mod` files and `ZVC/a7c_extra_11.bin`, leaving other packs and `/SOUNDS/` in place);<br>② Connect USB and run `--mode install --confirm-install` in place once (upgrades the 6-file boot shell & `zvc_fl4.ko` to fix Issue #2);<br>③ Unplug USB and **pull battery `>= 30s`**. (Use `all-mods-en.zip` / `all-mods-zh.zip` for `.mod`-only refreshes.) |
+| **0. Existing `v1.0` / `v1.0.1` SD-boot user** | **No USB needed (both EN & ZH)!** Grab [`a7c-open-plugin-v1.1.0-update-only-en.zip`](https://github.com/waisiwei17/sony-a7c-open-plugin/releases/download/v1.1.0/a7c-open-plugin-v1.1.0-update-only-en.zip) (or ZH [`update-only-zh.zip`](https://github.com/waisiwei17/sony-a7c-open-plugin/releases/download/v1.1.0/a7c-open-plugin-v1.1.0-update-only-zh.zip), or full `all-mods-*.zip`), replace `SD:/mods/`, and pull battery `>= 30s`. |
+| **0b. Existing `v0.3.x` / `v0.4.0` / `v0.5.x` SD-boot user** | ✅ **NO uninstall / NO Zadig reinstall needed!** Download **`a7c-open-plugin-v1.1.0-sd-boot-en.zip`** (or Chinese `sd-boot.zip`):<br>① Run `--mode prepare-sd` with a card reader (updates all 7 core `.mod` files and `ZVC/a7c_extra_11.bin`, leaving other packs and `/SOUNDS/` in place);<br>② Connect USB and run `--mode install --confirm-install` in place once (upgrades the 6-file boot shell & `zvc_fl4.ko` to fix Issue #2);<br>③ Unplug USB and **pull battery `>= 30s`**. (Use `all-mods-en.zip` / `all-mods-zh.zip` for `.mod`-only refreshes.) |
 | **1. Brand-new user** (never installed any mod) | Verify **α7C Mark I FW `2.00`**, Bluetooth ON, Airplane Mode OFF, USB = Mass Storage → run `--mode prepare-sd` (or copy `sd_card_files/` to SD root) → bind two-stage Zadig `libusb-win32` (`054C:0D29` & `054C:0336`) → run `--mode install --confirm-install` → unplug USB & battery pull `>= 30s` |
 | **2. Existing `v0.1.x` / `v0.2.x` pure-RAM user** | No Zadig driver reinstall needed! Pull battery `>= 30s` to clear RAM → run `--mode prepare-sd` (preserves your existing `/ZVC/*.bin` packs) → run `--mode install --confirm-install` |
 | **3. User with another third-party persistent mod** | ⚠️ **You MUST uninstall the third-party persistent mod first and cold-boot via battery pull to verify stock 6-tab menus!** The installer automatically blocks installation (exit code `3`) if unknown preload/boot hooks are detected. |
@@ -143,7 +176,7 @@ Download **`a7c-open-plugin-v1.0.1-sd-boot-en.zip`** (English) or **`a7c-open-pl
 ### Option 2: Manual Installation (Windows Interactive Menu / macOS / Linux)
 Prefer installing step by step yourself without an AI Agent? Follow our full manual guide:
 - **Step-by-step Manual Guide (Chinese)**: **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)** (covers two-stage Zadig `libusb-win32` setup, Windows `install_windows.bat`, macOS/Linux CLI, battery-pull card switching, and error troubleshooting).
-- Extract `a7c-open-plugin-v1.0.1-sd-boot-en.zip` (or Chinese `sd-boot.zip`) and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall`.
+- Extract `a7c-open-plugin-v1.1.0-sd-boot-en.zip` (or Chinese `sd-boot.zip`) and double-click **`install_windows.bat`** on Windows for `[1] verify-local`, `[2] prepare-sd`, `[3] check-only`, `[4] install`, `[5] status`, and `[6] uninstall`.
 
 ### Option 3: Pack Your Own `.cube` 3D LUTs
 👉 LUT Packaging & Import Guide: **[`docs/LUT_IMPORT_GUIDE.md`](docs/LUT_IMPORT_GUIDE.md)** (uses zero-dependency [`release/v0.3-sd-boot/a7c_pack_lut_bundle.py`](release/v0.3-sd-boot/a7c_pack_lut_bundle.py))
@@ -153,7 +186,7 @@ Prefer installing step by step yourself without an AI Agent? Follow our full man
 
 ## 🧩 Optional Mods Pack (Not Bundled by Default)
 
-Both optional mods ship together inside **`a7c-open-plugin-v1.0.1-optional-mods.zip`** (excluded from default `sd-boot*.zip` and `all-mods-*.zip`). Read each README before copying to `SD:/mods/` and cold-booting via battery pull:
+Both optional mods ship together inside **`a7c-open-plugin-v1.1.0-optional-mods.zip`** (excluded from default `sd-boot*.zip` and `all-mods-*.zip`). Read each README before copying to `SD:/mods/` and cold-booting via battery pull:
 
 - **`OpenGate32.mod` (α7C FW `2.00` 4K 24p NTSC 3:2 Open Gate — contributed by `jerry / @jbera123`, Clean-Room MIT)**:
   - Includes both English and Chinese builds (pick one). Read the complete usage rules, **warm power-cycle recovery procedure**, and `FSL1` status table in **[`experimental/open_gate_fw200/README.md`](experimental/open_gate_fw200/README.md)**;
@@ -214,18 +247,18 @@ Both optional mods ship together inside **`a7c-open-plugin-v1.0.1-optional-mods.
 │   ├── remote_transfer_fw200/             # Optional USB Remote Transfer mod, source and offline tests
 │   └── soft_skin_menu_fw200/              # Optional community mod: Soft Skin Menu source, docs & .mod
 └── release/
-    ├── v0.3-sd-boot/                      # Recommended: v1.0.1 SD-Boot + 6 Core Plugins (ZH & EN)
+    ├── v0.3-sd-boot/                      # Recommended: v1.1.0 SD-Boot + 7 Core Plugins (ZH & EN)
     │   ├── deploy_a7c_sd_boot.py          # Open-source installer, conflict guard & uninstaller (--lang)
     │   ├── install_windows.bat            # Windows double-click interactive menu
     │   ├── MANUAL_INSTALL.md              # Bundled manual install guide copy
     │   ├── a7c_pack_lut_bundle.py         # Open-source .cube -> ZVLOOK01 .bin packer
     │   ├── a7c_sound_studio.html          # Offline Sound Studio (Chinese, shipped in sd-boot.zip)
     │   ├── a7c_sound_studio_en.html       # Offline Sound Studio (English, PR #13, shipped in sd-boot-en.zip)
-    │   ├── MANIFEST.sha256                # Locked SHA-256 manifest for all 19 payloads (ZH & EN)
+    │   ├── MANIFEST.sha256                # Locked SHA-256 manifest for all 21 payloads (ZH & EN)
     │   ├── vendor_usb/                    # MIT USB transport layer
     │   ├── payloads/boot_shell/           # Precompiled 6-file boot shell (73,392 B)
-    │   ├── sd_card_files/                 # Copy to SD root (6 ZH core .mod + ZVC/a7c_extra_11.bin)
-    │   └── sd_card_files_en/              # 6 EN core .mod (used for sd-boot-en / all-mods-en / --lang en)
+    │   ├── sd_card_files/                 # Copy to SD root (7 ZH core .mod + ZVC/a7c_extra_11.bin)
+    │   └── sd_card_files_en/              # 7 EN core .mod (used for sd-boot-en / all-mods-en / --lang en)
     └── beta-stage1-ram/                   # Legacy pure-RAM trial bundle (v0.2.2-beta)
 ```
 
@@ -233,7 +266,7 @@ Both optional mods ship together inside **`a7c-open-plugin-v1.0.1-optional-mods.
 
 ## 🙏 Acknowledgements & Legal Notice
 
-Built with deep gratitude to the Sony BIONZ X open-source camera research community — special thanks to **`jerry` ([@jbera123](https://github.com/jbera123))** for `zvc_fl4.ko` (Issue #2 fix) & `OpenGate32.mod`, **[@niubima948-ctrl](https://github.com/niubima948-ctrl)** for **[CardPick](https://github.com/niubima948-ctrl/CardPick)**, **[@reproducepark](https://github.com/reproducepark)** for `SoftSkinMenu.mod` (PR #5) & optional English UI / Sound Studio (PR #13), and **[@yyffqq261020-yu](https://github.com/yyffqq261020-yu)** for maintaining the **[FW `2.03` community port](https://github.com/yyffqq261020-yu/sony-a7c-fw203-adapter)**! (`ivica00/bionz-x-research`, `harrisonzhenghanyu-web/a7c-look-picker`, `dino2048/ZV-E10-Custom-LUT`, `dino2048/zv-e10-toolkit`, `ma1co/Sony-PMCA-RE`, `nolan2628/ZVE10-Plugin`, `PCIEARIA/A6400-Extra-Menu`, `AlphaPrism-dev/prism-mods`, `751K/sony-look-bridge`, and `abpy/FujifilmCameraProfiles` — full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+Built with deep gratitude to the Sony BIONZ X open-source camera research community — special thanks to **`@yj455211`** & **`zxc8023xiao-cell/a7c-look-focus-dualexp`** (`FocusBracket.mod` protocol verification & closed-loop approach), **`jerry` ([@jbera123](https://github.com/jbera123))** for `zvc_fl4.ko` (Issue #2 fix) & `OpenGate32.mod`, **[@niubima948-ctrl](https://github.com/niubima948-ctrl)** for **[CardPick](https://github.com/niubima948-ctrl/CardPick)**, **[@reproducepark](https://github.com/reproducepark)** for `SoftSkinMenu.mod` (PR #5) & English UI / Sound Studio (PR #13), and **[@yyffqq261020-yu](https://github.com/yyffqq261020-yu)** for maintaining the **[FW `2.03` community port](https://github.com/yyffqq261020-yu/sony-a7c-fw203-adapter)**! (`ivica00/bionz-x-research`, `harrisonzhenghanyu-web/a7c-look-picker`, `dino2048/ZV-E10-Custom-LUT`, `dino2048/zv-e10-toolkit`, `ma1co/Sony-PMCA-RE`, `nolan2628/ZVE10-Plugin`, `PCIEARIA/A6400-Extra-Menu`, `AlphaPrism-dev/prism-mods`, `751K/sony-look-bridge`, and `abpy/FujifilmCameraProfiles` — full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
 
 - **Strictly Noncommercial**: Released free for personal photography & research under [`LICENSE`](LICENSE) (PolyForm Noncommercial 1.0.0) and [`NOTICE`](NOTICE). Commercial resale, paid installation, hardware/software bundling, or stripping attribution is strictly prohibited.
 - **Disclaimer**: Sony / α7C / ILCE-7C are trademarks of Sony Corporation. This independent community project is not affiliated with Sony. Always verify FW `2.00` before installing.

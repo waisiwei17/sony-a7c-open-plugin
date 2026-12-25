@@ -1,4 +1,4 @@
-# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v1.0`
+# 手动安装与升级全流程指南 — Sony α7C (ILCE-7C FW 2.00) `v1.1.0`
 
 > 💡 **提示**：如果你手头有 AI 编程助手（如 Cursor / Antigravity / Claude Code / Codex 等），我们依然更推荐直接把 [`DEPLOY_FOR_AGENT.md`](DEPLOY_FOR_AGENT.md)（英文：[`DEPLOY_FOR_AGENT_EN.md`](DEPLOY_FOR_AGENT_EN.md)）交给 AI Agent，让它按步骤代跑命令并核对输出，最省心也不容易漏步。
 > 如果你更喜欢**自己手动操作**（无需借助任何 AI），完全按照本手册从上到下逐项执行即可。
@@ -16,7 +16,7 @@
 2. **先确认自己属于「四类用户」中的哪一类**
    - **① 全新用户**（从未装过任何相机插件）：照本手册从头走一遍即可。
    - **② 本项目旧版纯 RAM 用户（`v0.1.x` / `v0.2.x`）**：你电脑的 Zadig 驱动**已经装好了，无需重装**！只需先拔下相机电池等 **30 秒**清空旧内存，再按本手册做「步骤二（写卡）+ 步骤三（免重装驱动直接体检）+ 步骤四（安装）」。卡内原有 `/ZVC/*.bin` 自用滤镜会自动保留。
-   - **③ 本项目 `v0.3.x` / `v0.4.0` / `v0.5.x`（已装好旧版 SD 引导壳）用户**：**无需卸载旧版、无需重装 Zadig 驱动**！由于 `v1.0` 升级了内核 `zvc_fl4.ko`（根治 Issue #2 8 次切包失败）与底层引导底座并新增 `RearLcd60fps` 与全英文版 `.mod`，请直接按「步骤二（读卡器更新 6 个核心 `.mod`）+ 步骤三（免重装驱动直接点 `3` 体检）+ 步骤四（原地覆盖安装新版 6 件套底座）」升级后**拔电池 30 秒冷启动**即可！*(需要 `OpenGate32.mod` 或 `SoftSkinMenu.mod` 请另下载 `optional-mods.zip`。)*
+   - **③ 本项目 `v0.3.x` / `v0.4.0` / `v0.5.x` / `v1.0` / `v1.0.1` 用户**：**无需卸载旧版、无需重装 Zadig 驱动**！若已是 **`v1.0` / `v1.0.1`**，**免连 USB**，只需下载 `update-only-zh.zip`（或英文 `update-only-en.zip`，5 个本次更新 `.mod`；或全量 `all-mods-*.zip`）解压覆盖 `SD:/mods/` 并拔电池 30 秒冷启动即可；若是 `v0.3.x–v0.5.x` 老用户，请按「步骤二（读卡器更新 7 个核心 `.mod`）+ 步骤三（免重装驱动直接点 `3` 体检）+ 步骤四（原地覆盖安装新版 6 件套底座）」升级后**拔电池 30 秒冷启动**！*(需要 `OpenGate32.mod` 或 `SoftSkinMenu.mod` 请另下载 `optional-mods.zip`。)*
    - **④ ⚠️ 曾装过「其它第三方持久开机自启版」的用户**：**必须先按原第三方项目的卸载方法彻底清除其自启钩子，并拔电池 30 秒冷启验证相机菜单回到纯净原厂 6 页签**，然后再开始本手册！本安装器检测到未知钩子残留会自动报错阻止（退出码 `3`），绝不强行叠加导致冲突。
 3. **准备硬件与相机设置**
    - 一条能正常传输数据的 **USB-C / Micro-USB 数据线**（不要用纯充电线）；
@@ -34,7 +34,7 @@
 
 ## 一、下载并解压发行压缩包
 
-1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v1.0-sd-boot.zip`**（英文界面 `.mod` 选 **`a7c-open-plugin-v1.0-sd-boot-en.zip`**）。
+1. 前往 [**GitHub Releases**](https://github.com/waisiwei17/sony-a7c-open-plugin/releases) 下载最新版的 **`a7c-open-plugin-v1.1.0-sd-boot.zip`**（英文界面 `.mod` 选 **`a7c-open-plugin-v1.1.0-sd-boot-en.zip`**）。
 2. 将压缩包完整解压到一个**短路径、纯英文、无空格的文件夹**，例如：
    - Windows 示例：`C:\a7c-sd-boot\`
    - macOS / Linux 示例：`~/a7c-sd-boot/`
@@ -44,7 +44,7 @@
    - `requirements.txt`（仅需 3 个最小依赖：`pyusb`、`libusb-package`、`pycryptodomex`）
    - `a7c_sound_studio.html`（离线浏览器快门音效转换工坊）
    - `payloads/boot_shell/`（共 6 个机身引导文件）
-   - `sd_card_files/`（内含 `mods/` **6 个核心稳定 `.mod` 插件**：`MenuTouchFull`、`LookPicker`、`AspectCrop`、`ShutterSound`、`ScreenCal`、`RearLcd60fps`，以及 `ZVC/a7c_extra_11.bin` 扩展滤镜包）
+   - `sd_card_files/`（内含 `mods/` **7 个核心稳定 `.mod` 插件**：`MenuTouchFull`、`LookPicker`、`AspectCrop`、`ShutterSound`、`ScreenCal`、`RearLcd60fps`、`FocusBracket`，以及 `ZVC/a7c_extra_11.bin` 扩展滤镜包）
 
 ---
 
@@ -57,7 +57,7 @@
 1. 进入解压目录 `C:\a7c-sd-boot\`，双击运行 **`install_windows.bat`**。
 2. 首次运行时，脚本会自动在当前目录创建 `.venv` 虚拟环境，并联网安装 `requirements.txt` 里的 3 个最小 USB 依赖（如果主源较慢会自动切换清华镜像重试）。
 3. 安装完成后会出现交互数字菜单，输入 **`1`** 并按回车（离线 SHA-256 与依赖自检）：
-   - 看到 **`[a7c-sd-boot] Local manifest PASS: 6 boot files (73392 B) + 7 SD files (157820 B)`**（英文包为 `157524 B`）与 **`[PASS] Offline payload SHA-256 + Python USB transport check succeeded`** 即表示本地文件与依赖 100% 完整，按任意键返回菜单。
+   - 看到 **`[a7c-sd-boot] Local manifest PASS: 6 boot files (73392 B) + 8 SD files (198556 B)`**（英文包为 `197816 B`）与 **`[PASS] Offline payload SHA-256 + Python USB transport check succeeded`** 即表示本地文件与依赖 100% 完整，按任意键返回菜单。
 
 ---
 
@@ -68,8 +68,8 @@
 1. 把相机准备使用的 SD 卡插进**电脑读卡器**，打开“此电脑”看清它的盘符（假设是 `F:`）。
 2. 回到 `install_windows.bat` 菜单，输入 **`2`** 并按回车。
 3. 提示 `Enter SD card drive (e.g. F or F:\):` 时输入盘符（如 **`F`**、**`F:`** 或 **`F:\`**，支持各种格式）并按回车。
-   - 该操作**不会删除你卡里的照片、已有 `/ZVC/*.bin` 滤镜包或 `/SOUNDS/*.bin` 音效**，只负责把最新的 6 个核心稳定 `.mod`（`MenuTouchFull.mod`、`LookPicker.mod`、`AspectCrop.mod`、`ShutterSound.mod`、`ScreenCal.mod`、`RearLcd60fps.mod`）以及 `ZVC/a7c_extra_11.bin` 复制到 SD 卡根目录并完成校验。
-   - *(如你已在 `v1.0` 同代底座上仅刷新 SD 卡，本步完成后插回相机**拔电池冷启动 30 秒以上**即可直接跳去第 5 步；若是从 `v0.3.x`–`v0.5.1` 首次升至 `v1.0`，请务必继续执行第 3/4 步原地刷新底座以获得新 `zvc_fl4.ko`。)*
+   - 该操作**不会删除你卡里的照片、已有 `/ZVC/*.bin` 滤镜包或 `/SOUNDS/*.bin` 音效**，只负责把最新的 7 个核心稳定 `.mod`（`MenuTouchFull.mod`、`LookPicker.mod`、`AspectCrop.mod`、`ShutterSound.mod`、`ScreenCal.mod`、`RearLcd60fps.mod`、`FocusBracket.mod`）以及 `ZVC/a7c_extra_11.bin` 复制到 SD 卡根目录并完成校验。
+   - *(如你已在 `v1.0` / `v1.0.1` 同代底座上仅刷新 SD 卡，本步完成后插回相机**拔电池冷启动 30 秒以上**即可直接跳去第 5 步；若是从 `v0.3.x`–`v0.5.1` 首次升至 `v1.1.0`，请务必继续执行第 3/4 步原地刷新底座以获得新 `zvc_fl4.ko`。)*
    - *(备选：如果你习惯手动拖拽，也可以直接把 `sd_card_files` 里面的 `mods` 和 `ZVC` 两个文件夹手工复制合并到 SD 卡根目录。)*
 4. 看到 **`[PASS] SD card prepared ...`** 后，在 Windows 右下角“安全删除硬件”弹出读卡器，将 SD 卡**插回相机并盖好卡仓门**。
 
@@ -123,7 +123,9 @@
 2. **打开电池仓门，拔出电池静置 30 秒以上**（非常重要！用于清除暖启动休眠缓存）。
 3. 确认刚写好的 SD 卡已插好、电池装回并开机。
 4. 开机后**静等约 10～20 秒**（此时直接拍照完全不受影响），然后按下相机 **`MENU`**：
-   - 顶部标签栏最右侧出现第 7 页 **`Mods`**，里面可见 6 个默认核心模块：`Menu Touch Full`、`Look Picker`、`Aspect Crop`、`快门音效`/`Shutter Sound`、`屏幕校色`/`Screen Cal` 与 **`背屏 60fps`/`Rear LCD 60fps`**；
+   - 顶部标签栏最右侧出现第 7 页 **`Mods`**，里面可见 7 个默认核心模块：`Menu Touch Full`、`Look Picker`、`Aspect Crop`、`快门音效`/`Shutter Sound`、`屏幕校色`/`Screen Cal`、`背屏 60fps`/`Rear LCD 60fps` 与 **`对焦包围`/`Focus Bracket`**；
+   - 进入 **`对焦包围`**（`FocusBracket.mod` v2.5）：支持 `A→B 设点` / `当前→远` 闭环及开环 `步进`，左下角大触控坞方便单手点按，左上方主取景区 100% 透传原生 Touch AF；展开翻转屏后自动镜像到左侧方便左手拇指操作；
+   - 全部 5 个悬浮插件（`LookPicker`、`AspectCrop`、`ShutterSound`、`ScreenCal`、`FocusBracket`）均支持**翻转屏朝后展开自动左置**（贴背/自拍/EVF 保持右侧）；`LookPicker` 与 `ScreenCal` 打开期间**顶部拨轮与背部转轮**直接切滤镜/调微调且不误改光圈，退出立即恢复原厂！
    - 点击 **`背屏 60fps`** 开启/关闭退回取景画面即刻切换 59.94/50 fps 与 30 fps（仅略增待机功耗，不影响成片或 EVF）；
    - *(如你另外从 `optional-mods.zip` 拷入了 `OpenGate32.mod`，请务必先阅读 `README_OpenGate32.md`，仅在全画幅拍照实时取景 + 4K 24p NTSC 下操作，并在暖关机后开机先切全幅拍照档点一次显示 `OFF(130)` 还原！)*
    - 进入 **`屏幕校色`**（`ScreenCal` v2.3.0）默认启用 `01 sRGB 标准`，可在取景或回放画面下用 `上/下`/拨轮切预设（含 `02 sRGB 柔和`、`03 通透自然`、`04 户外强光` 等 5 档）、`[微调]`/`[RGB]`（`亮度`）8 轴触控拖动或 `左/右` 微调、`OK` 确认收起并保留效果，抬眼进 EVF 自动恢复原厂；

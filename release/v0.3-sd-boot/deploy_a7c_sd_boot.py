@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v1.0.1.
+"""Standalone Fail-Closed SD-Boot Deployer & Uninstaller — Sony ILCE-7C (FW 2.00) v1.1.0.
 
 ZERO external repository dependencies: only requires Python 3.10+, ./vendor_usb/, ./payloads/,
 ./sd_card_files/, and `pip install -r requirements.txt` (pyusb, libusb-package, pycryptodomex).
@@ -10,7 +10,7 @@ Safety invariants (fail-closed):
   2. Double /version.txt == 39119_05.2021111501 firmware lock before any USB shell action.
   3. Third-party persistent mod conflict guard (exit code 3): aborts before modifying anything if
      unknown lines exist in /etc/ld.so.preload or if /setting/zvc/zvc-boot.sh is present.
-  4. Exact SHA-256 + byte-length verification on all 13 local payloads (6 boot + 7 SD files, ZH or EN).
+  4. Exact SHA-256 + byte-length verification on all 14 local payloads (6 boot + 8 SD files, ZH or EN).
   5. Single persistent, single-threaded USB Service Mode session with FileControl readback verify.
   6. 100% reversible: SD card root empty file `A7C_OFF` bypasses plugins temporarily, or
      `--mode uninstall` cleanly removes /etc/ld.so.preload entry and /setting/a7c_boot/.
@@ -160,7 +160,7 @@ BOOT_SHELL_ARTIFACTS: tuple[BootArtifactSpec, ...] = (
     ),
 )
 
-# Locked default ZH SD card payloads (7 files, 157,820 B total; 6 core .mod = 134,080 B <= 600 KiB limit)
+# Locked default ZH SD card payloads (8 files, 198,556 B total; 7 core .mod = 174,816 B <= 600 KiB limit)
 SD_CARD_ARTIFACTS: tuple[SdFileSpec, ...] = (
     SdFileSpec(
         rel_src="sd_card_files/mods/MenuTouchFull.mod",
@@ -171,32 +171,38 @@ SD_CARD_ARTIFACTS: tuple[SdFileSpec, ...] = (
     SdFileSpec(
         rel_src="sd_card_files/mods/LookPicker.mod",
         sd_rel_dest="mods/LookPicker.mod",
-        expected_bytes=62988,
-        expected_sha256="1d38e3eba8482c1379d016d93f45f0dc34e4f5e5e14e632f784b5f32b4b69864",
+        expected_bytes=65436,
+        expected_sha256="b5b4f0937366a05806dc47c583c15227909a66882a858601d60dc1bfb62aa4fc",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/AspectCrop.mod",
         sd_rel_dest="mods/AspectCrop.mod",
-        expected_bytes=27032,
-        expected_sha256="d23d3fccc317f7200ec544270d0dfdd519e3cde41ca245fccaf0a69555f33312",
+        expected_bytes=28188,
+        expected_sha256="d9bd69c027245e86271eb5cddf86129ca6fe200f8ca5715c6b4659ba6d9da15d",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/ShutterSound.mod",
         sd_rel_dest="mods/ShutterSound.mod",
-        expected_bytes=14272,
-        expected_sha256="661948dc2453097f3273e966979c284913540cabf2a2dc520298e53a936ffc0a",
+        expected_bytes=14964,
+        expected_sha256="a7709e37949a24601f23915feae0f56afcdfbf9afbbde6a25deb0483db6c1ff0",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/ScreenCal.mod",
         sd_rel_dest="mods/ScreenCal.mod",
-        expected_bytes=17276,
-        expected_sha256="c933868c2ea39a805d7c4ded2470cb831f6c6e464e9fd056757f6b3a15525b5a",
+        expected_bytes=17936,
+        expected_sha256="f21bdaacb9e7ddd360f515c5c115f4f30d8b439583efaafb21d60f7e25d5ba35",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/RearLcd60fps.mod",
         sd_rel_dest="mods/RearLcd60fps.mod",
         expected_bytes=944,
         expected_sha256="b82f327d2fb9d47157b8051d23731695651d466d66c8abbf3e9cb9fe9babd07a",
+    ),
+    SdFileSpec(
+        rel_src="sd_card_files/mods/FocusBracket.mod",
+        sd_rel_dest="mods/FocusBracket.mod",
+        expected_bytes=35780,
+        expected_sha256="54cfbcd0454eed68bb252d1d2b5fa781d76592aee4adbe2c7d9aa4c60e025132",
     ),
     SdFileSpec(
         rel_src="sd_card_files/ZVC/a7c_extra_11.bin",
@@ -206,7 +212,7 @@ SD_CARD_ARTIFACTS: tuple[SdFileSpec, ...] = (
     ),
 )
 
-# Locked EN SD card payloads (7 files, 157,520 B total; 6 core .mod = 133,780 B <= 600 KiB limit)
+# Locked EN SD card payloads (8 files, 197,816 B total; 7 core .mod = 174,076 B <= 600 KiB limit)
 SD_CARD_ARTIFACTS_EN: tuple[SdFileSpec, ...] = (
     SdFileSpec(
         rel_src="sd_card_files/mods/MenuTouchFull.mod",
@@ -217,32 +223,38 @@ SD_CARD_ARTIFACTS_EN: tuple[SdFileSpec, ...] = (
     SdFileSpec(
         rel_src="sd_card_files/mods/LookPicker.mod",
         sd_rel_dest="mods/LookPicker.mod",
-        expected_bytes=62872,
-        expected_sha256="429967df9b1683c83e52630e95ca56cb01996385ef082d8a56d0969cc59a7e3c",
+        expected_bytes=65320,
+        expected_sha256="b0e43080b357abff8c0437c89d25e2532e75e875892b8cd3daec973710226ca1",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/AspectCrop.mod",
         sd_rel_dest="mods/AspectCrop.mod",
-        expected_bytes=26944,
-        expected_sha256="efc2332b075d7205ea39eef95504c151abdab14a59f2b3123d18c1ce243593ef",
+        expected_bytes=28100,
+        expected_sha256="32d92b4cb3c8a0686dbbd822cca0193d2a0b80277f2ebd4ac1c0bf3d0500c8a3",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/ShutterSound.mod",
         sd_rel_dest="mods/ShutterSound.mod",
-        expected_bytes=14212,
-        expected_sha256="0e03199b3ea8e417f9a56a4371229462a70dc93d0ccf23198989ced71b8b8a13",
+        expected_bytes=14904,
+        expected_sha256="50d81af4d481f42529aa147c4914e2235ec31ddaa537a756803dc76e1d244d4a",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/ScreenCal.mod",
         sd_rel_dest="mods/ScreenCal.mod",
-        expected_bytes=17240,
-        expected_sha256="bfbb66858c0beb090694864e104a3f08af6ed1cd4e48830ff0805ec17f1e943e",
+        expected_bytes=17900,
+        expected_sha256="47d90eb3b4fb7a5e4fcff403714f6f2e2db4ce5ac2468a62717cb748770c0e7e",
     ),
     SdFileSpec(
         rel_src="sd_card_files/mods/RearLcd60fps.mod",
         sd_rel_dest="mods/RearLcd60fps.mod",
         expected_bytes=944,
         expected_sha256="84ad785624e4fe9ee1bd439749f483770248422f6b733694e082bc689b697398",
+    ),
+    SdFileSpec(
+        rel_src="sd_card_files/mods/FocusBracket.mod",
+        sd_rel_dest="mods/FocusBracket.mod",
+        expected_bytes=35340,
+        expected_sha256="add5a08c2b7b2d02c3047fb0fa13b321d298d1759a116248255cf039773dc258",
     ),
     SdFileSpec(
         rel_src="sd_card_files/ZVC/a7c_extra_11.bin",
@@ -252,7 +264,7 @@ SD_CARD_ARTIFACTS_EN: tuple[SdFileSpec, ...] = (
     ),
 )
 
-_EN_LOOK_PICKER_SHA256 = "429967df9b1683c83e52630e95ca56cb01996385ef082d8a56d0969cc59a7e3c"
+_EN_LOOK_PICKER_SHA256 = "b0e43080b357abff8c0437c89d25e2532e75e875892b8cd3daec973710226ca1"
 
 
 def validate_boot_dest(path: str) -> str:
@@ -936,7 +948,7 @@ def run_session(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v1.0)"
+        description="Sony ILCE-7C (FW 2.00) SD-Boot Standalone Deployer & Uninstaller (v1.1.0)"
     )
     ap.add_argument(
         "--mode",
