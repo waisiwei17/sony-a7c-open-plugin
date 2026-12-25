@@ -284,14 +284,8 @@
 欢迎在使用或升级过程中提交故障现象、机身行为或色彩建议（提交 Bug 时建议附上机身固件版本、部署阶段与相机日志或现象描述）：
 
 - **GitHub Issues（推荐）**：[提交问题或功能建议](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
-- **作者微信号**：`wxid_otx86wdj4kxe22`（添加请备注 `a7c`）
-- **微信讨论组（1 群快满，推荐新成员优先加 2 群）**：
+- **微信讨论组（1 群已满，请扫码加入 2 群）**：
 
-<table>
-  <tr>
-    <td align="center"><strong>1 群：<code>a7c-open-plugin</code>（快满）</strong><br /><img src="docs/assets/wechat_group_qr.jpg" width="220" alt="微信讨论组 1 群 a7c-open-plugin" /></td>
-    <td align="center"><strong>2 群：<code>a7c-open-plugin (2)</code>（推荐新入群）</strong><br /><img src="docs/assets/wechat_group_2_qr.jpg" width="220" alt="微信讨论组 2 群 a7c-open-plugin (2)" /></td>
-  </tr>
-</table>
+<p align="center"><strong><code>a7c-open-plugin (2)</code></strong><br /><img src="docs/assets/wechat_group_2_qr.jpg" width="240" alt="微信讨论组 a7c-open-plugin (2)" /></p>
 
-> 提示：微信群二维码通常 7 天更新一次（当前有效期至 **12/28**）；若扫码提示过期或群已满，请先添加微信号 `wxid_otx86wdj4kxe22`（备注 `a7c`）或在 GitHub Issues 留言获取最新入群方式。
+> 提示：微信群二维码通常 7 天更新一次（当前有效期至 **01/01**）；若扫码提示过期或群已满，请在 GitHub Issues 留言获取最新入群二维码。

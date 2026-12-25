@@ -265,13 +265,11 @@ jobs:
           ## 💬 反馈问题、Bug 与讨论组
 
           - **GitHub Issues（推荐）**：[提交问题或功能建议](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
-          - **作者微信号**：`wxid_otx86wdj4kxe22`（添加请备注 `a7c`）
-          - **微信讨论组（1 群快满，推荐新成员优先加 2 群）**：
+          - **微信讨论组（1 群已满，请扫码加入 2 群）**：
 
-          <table><tr>
-          <td align="center"><strong>1 群：`a7c-open-plugin`（快满）</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_qr.jpg" width="220" alt="微信讨论组 1 群 a7c-open-plugin" /></td>
-          <td align="center"><strong>2 群：`a7c-open-plugin (2)`（推荐新入群）</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_2_qr.jpg" width="220" alt="微信讨论组 2 群 a7c-open-plugin (2)" /></td>
-          </tr></table>
+          <p align="center"><strong>`a7c-open-plugin (2)`</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_2_qr.jpg" width="220" alt="微信讨论组 a7c-open-plugin (2)" /></p>
+
+          > 提示：当前二维码有效期至 **01/01**；若过期或群已满，请在 GitHub Issues 留言获取最新入群二维码。
 
           ---
 
@@ -378,13 +376,11 @@ jobs:
           Released free under **PolyForm Noncommercial License 1.0.0** (`LICENSE` & `NOTICE`): strictly noncommercial, attribution required. `FocusBracket.mod`, `OpenGate32.mod`, `RearLcd60fps.mod`, and `zvc_fl4.ko` are **MIT License**. Full credits in `THIRD_PARTY_NOTICES.md`.
 
           - **GitHub Issues**: [Open an Issue](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
-          - **Author WeChat**: `wxid_otx86wdj4kxe22` (note `a7c`)
-          - **WeChat Discussion Groups (Group 1 nearly full — Group 2 recommended for new members)**:
+          - **WeChat Discussion Group (Group 1 is full — please join Group 2)**:
 
-          <table><tr>
-          <td align="center"><strong>Group 1: `a7c-open-plugin` (nearly full)</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_qr.jpg" width="220" alt="WeChat Group 1 a7c-open-plugin" /></td>
-          <td align="center"><strong>Group 2: `a7c-open-plugin (2)` (recommended)</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_2_qr.jpg" width="220" alt="WeChat Group 2 a7c-open-plugin (2)" /></td>
-          </tr></table>
+          <p align="center"><strong>`a7c-open-plugin (2)`</strong><br><img src="https://raw.githubusercontent.com/waisiwei17/sony-a7c-open-plugin/main/docs/assets/wechat_group_2_qr.jpg" width="220" alt="WeChat Group a7c-open-plugin (2)" /></p>
+
+          > Note: Current QR code valid until **01/01**. If expired or full, please leave a message in GitHub Issues for an updated invite.
           """)
           Path("dist/RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
           PY

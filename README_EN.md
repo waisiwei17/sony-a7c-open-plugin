@@ -278,14 +278,8 @@ Built with deep gratitude to the Sony BIONZ X open-source camera research commun
 Feedback, bug reports, and color tuning discussions are welcome (please include your camera firmware version, deployment stage, and observed symptoms when reporting issues):
 
 - **GitHub Issues (Recommended)**: [Open an Issue](https://github.com/waisiwei17/sony-a7c-open-plugin/issues)
-- **Author WeChat**: `wxid_otx86wdj4kxe22` (please include `a7c` in your friend request note)
-- **WeChat Discussion Groups (Group 1 nearly full — Group 2 recommended for new members)**:
+- **WeChat Discussion Group (Group 1 is full — please join Group 2)**:
 
-<table>
-  <tr>
-    <td align="center"><strong>Group 1: <code>a7c-open-plugin</code> (nearly full)</strong><br /><img src="docs/assets/wechat_group_qr.jpg" width="220" alt="WeChat Group 1 a7c-open-plugin" /></td>
-    <td align="center"><strong>Group 2: <code>a7c-open-plugin (2)</code> (recommended)</strong><br /><img src="docs/assets/wechat_group_2_qr.jpg" width="220" alt="WeChat Group 2 a7c-open-plugin (2)" /></td>
-  </tr>
-</table>
+<p align="center"><strong><code>a7c-open-plugin (2)</code></strong><br /><img src="docs/assets/wechat_group_2_qr.jpg" width="240" alt="WeChat Group a7c-open-plugin (2)" /></p>
 
-> Note: WeChat group QR codes expire after 7 days (currently valid until **12/28**). If a QR code has expired or a group is full, please add `wxid_otx86wdj4kxe22` (note `a7c`) or leave a message in GitHub Issues for an updated invite.
+> Note: WeChat group QR codes expire after 7 days (currently valid until **01/01**). If the QR code has expired or the group is full, please leave a message in GitHub Issues for an updated invite.
