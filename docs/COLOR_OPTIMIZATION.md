@@ -16,21 +16,21 @@
 
 ---
 
-## 二、真机实拍对比（同一台 α7C FW `2.00` 直出）
+## 二、真机实拍效果图（18+11 全套，按品牌分组）
 
-以下对比图均为同一台 α7C 在标准实景/色卡条件下直出获取，**图片已剥离 EXIF 元数据**（左侧为无调色原图参考，**上排蓝色角标为旧版默认输出，下排橙色角标为 `v0.3.0` α7C 专属优化输出**）：
+以下 4 组效果图均为同一台 α7C FW `2.00` 在锁定曝光条件下原机直出获取（`1/200s · F1.8 · ISO 400`，**图片已剥离全部 EXIF / ICC / XMP 元数据**；**最左侧为未调色原图 `Stock` 基准，橙色角标为默认内置 18 档，蓝色角标为随包扩展 11 档 `a7c_extra_11.bin`**）：
 
-### 1. 槽位 01–08 索尼创意外观（`ST / PT / NT / FL / FL2 / FL3 / IN / SH`）
-- 改善旧版偏粉/偏品红与高光暗部反差失衡问题，对齐创意外观色彩科学，还原 `FL2 / FL3` 青绿暗调与胶片肤色，`SH` 柔和提亮暗部不过曝。
-![01-08 索尼创意外观对比](assets/color_compare_01_08_sony.jpg)
+### 1. 索尼创意外观 · 内置 01–08（`ST / PT / NT / FL / FL2 / FL3 / IN / SH`）
+![索尼创意外观内置 01-08 效果图](assets/color_compare_01_08_sony.jpg)
 
-### 2. 槽位 09–16 富士胶片模拟（`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`）
-- 显著提升通透度与色彩分离度：`ClassicNeg` 恢复青绿与暖橙冷暖对撞，`NostalgicNeg` 呈现温润琥珀影调，`Astia` 肤色清透自然，`Velvia` 蓝红浓郁而不溢出。
-![09-16 富士胶片模拟对比](assets/color_compare_09_16_fuji.jpg)
+### 2. 索尼扩展滤镜 · E01–E06（`FL2_Warm / FL3_Warm / VV / VV2 / BW / SE`）
+![索尼扩展滤镜 E01-E06 效果图](assets/color_compare_sony_extra.jpg)
 
-### 3. 槽位 17–18 理光胶片风格（`GR_Positive / GR_Negative`）
-- 彻底摆脱旧版发灰感，`GR_Positive` 具备标志性的紧凑高反差正片质感，`GR_Negative` 呈现柔和低饱和青灰胶片影调。
-![17-18 理光胶片对比](assets/color_compare_17_18_ricoh.jpg)
+### 3. 富士胶片模拟 · 内置 09–16（`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`）
+![富士胶片模拟内置 09-16 效果图](assets/color_compare_09_16_fuji.jpg)
+
+### 4. 理光 GR 风格 · 内置 17–18 + 扩展 E07–E11（`GR_Positive / GR_Negative / GR_Vivid / GR_Standard / GR_HardMono / GR_Monotone / GR_SoftMono`）
+![理光 GR 风格内置与扩展效果图](assets/color_compare_17_18_ricoh.jpg)
 
 ---
 

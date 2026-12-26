@@ -104,20 +104,21 @@
 
 <a id="color-showcase"></a>
 
-## 🎨 α7C 专属色彩优化与实拍对比
+## 🎨 18+11 全套滤镜真机实拍效果图（按品牌分组）
 
-针对原版上游默认滤镜在 α7C 一代实拍偏灰、欠饱和及色相偏移的问题，我们针对 α7C 硬件管线全面重调了内置 18 档预设（调校思路与自助指南见 [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md)）。
+以下 4 组效果图均为同一台 **Sony α7C 一代（FW `2.00`）锁定曝光原机直出**（`1/200s · F1.8 · ISO 400`，已剥离全部 EXIF/ICC/XMP 元数据；**最左侧为未调色原图 `Stock` 基准，橙色角标为默认内置 18 档，蓝色角标为随包扩展 11 档 `a7c_extra_11.bin`**；点击图片可查看 `2400px` 高清大图，调校思路见 [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md)）：
 
-以下对比图均为同一台 **Sony α7C（FW `2.00`）真机直出**（已剥离全部 EXIF；左为无调色原片，**上排蓝色角标为旧版输出，下排橙色角标为本版 α7C 专属优化输出**）：
+**索尼创意外观 · 内置 01–08（`ST / PT / NT / FL / FL2 / FL3 / IN / SH`）**
+![索尼创意外观内置 01-08 效果图](docs/assets/color_compare_01_08_sony.jpg)
 
-**01–08 · 索尼创意外观（`ST / PT / NT / FL / FL2 / FL3 / IN / SH`）** — 改善偏粉/发闷，还原通透肤色与 `FL2 / FL3` 青绿暗调质感
-![01-08 索尼创意外观对比](docs/assets/color_compare_01_08_sony.jpg)
+**索尼扩展滤镜 · E01–E06（`FL2_Warm / FL3_Warm / VV / VV2 / BW / SE`）**
+![索尼扩展滤镜 E01-E06 效果图](docs/assets/color_compare_sony_extra.jpg)
 
-**09–16 · 富士胶片模拟（`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`）** — 解决旧版欠饱和与色相漂移，恢复冷暖分离与琥珀影调
-![09-16 富士胶片模拟对比](docs/assets/color_compare_09_16_fuji.jpg)
+**富士胶片模拟 · 内置 09–16（`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`）**
+![富士胶片模拟内置 09-16 效果图](docs/assets/color_compare_09_16_fuji.jpg)
 
-**17–18 · 理光胶片风格（`GR_Positive / GR_Negative`）** — 还原高反差浓郁正片感与柔和青灰胶片色调
-![17-18 理光胶片对比](docs/assets/color_compare_17_18_ricoh.jpg)
+**理光 GR 风格 · 内置 17–18 + 扩展 E07–E11（`GR_Positive / GR_Negative / GR_Vivid / GR_Standard / GR_HardMono / GR_Monotone / GR_SoftMono`）**
+![理光 GR 风格内置与扩展效果图](docs/assets/color_compare_17_18_ricoh.jpg)
 
 <details>
 <summary><strong>🎁 随包附带 11 档扩展滤镜包（<code>a7c_extra_11.bin</code>）与双版本 <code>FL2 / FL3</code> 说明</strong></summary>
@@ -220,7 +221,7 @@
 │   ├── LUT_IMPORT_GUIDE.md      # .cube 转 .bin 打包与导入指南
 │   ├── MANUAL_INSTALL.md        # 手动安装图解（Win / macOS / Linux）
 │   ├── UPGRADE_AND_FAQ.md       # 升级矩阵与常见问答
-│   └── assets/                  # Hero SVG 与 3 张零 EXIF 实拍对比图
+│   └── assets/                  # Hero SVG 与 4 张零 EXIF 实拍效果图
 ├── experimental/
 │   ├── open_gate_fw200/         # OpenGate32.mod（中/英 + 双语说明）
 │   ├── remote_transfer_fw200/   # NativeT.mod（独立实验插件）

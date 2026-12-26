@@ -104,20 +104,21 @@
 
 <a id="color-showcase"></a>
 
-## 🎨 α7C Color Optimization & Real-Camera Comparisons
+## 🎨 Full 18+11 Look Showcase by Brand (Real-Camera SOOC)
 
-Upstream default LUT packs were tuned on ZV-E10, causing undersaturation and hue drift on α7C Mark I. All 18 built-in looks are re-tuned specifically for α7C FW `2.00` (see [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md) for tuning notes and `.cube` crafting tips).
+All 4 boards below were shot on the same **Sony α7C Mark I (FW `2.00`) at locked exposure** (`1/200s · F1.8 · ISO 400`, zero EXIF/ICC/XMP metadata; **far left = ungraded `Stock` reference, orange badge = built-in 18-look pack, blue badge = bundled 11-look extension `a7c_extra_11.bin`**). Click any board to view full `2400px` resolution (tuning notes in [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md)):
 
-Shot on the same **Sony α7C (FW `2.00`)** straight out of camera with EXIF stripped (left = ungraded reference, **top blue badge = legacy output, bottom orange badge = α7C-calibrated output**):
+**Sony Creative Looks · Built-in 01–08 (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)**
+![Sony Creative Looks Built-in 01-08](docs/assets/color_compare_01_08_sony.jpg)
 
-**Slots 01–08 · Sony Creative Looks (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)** — Fixes magenta cast & muted contrast; crisp `FL2 / FL3` cyan-green shadows
-![01-08 Sony Creative Look Comparison](docs/assets/color_compare_01_08_sony.jpg)
+**Sony Extension Pack · E01–E06 (`FL2_Warm / FL3_Warm / VV / VV2 / BW / SE`)**
+![Sony Extension Pack E01-E06](docs/assets/color_compare_sony_extra.jpg)
 
-**Slots 09–16 · Fujifilm Simulations (`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`)** — Restores saturation, warm/cool separation & amber tones
-![09-16 Fujifilm Simulation Comparison](docs/assets/color_compare_09_16_fuji.jpg)
+**Fujifilm Simulations · Built-in 09–16 (`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`)**
+![Fujifilm Simulations Built-in 09-16](docs/assets/color_compare_09_16_fuji.jpg)
 
-**Slots 17–18 · Ricoh GR Profiles (`GR_Positive / GR_Negative`)** — Punchy `GR_Positive` contrast & muted cyan-gray `GR_Negative` tones
-![17-18 Ricoh GR Comparison](docs/assets/color_compare_17_18_ricoh.jpg)
+**Ricoh GR Profiles · Built-in 17–18 + Extension E07–E11 (`GR_Positive / GR_Negative / GR_Vivid / GR_Standard / GR_HardMono / GR_Monotone / GR_SoftMono`)**
+![Ricoh GR Profiles Built-in and Extension](docs/assets/color_compare_17_18_ricoh.jpg)
 
 <details>
 <summary><strong>🎁 Bundled 11-Look Extension Pack (<code>a7c_extra_11.bin</code>) & Daylight vs Warm <code>FL2 / FL3</code></strong></summary>
@@ -220,7 +221,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 │   ├── LUT_IMPORT_GUIDE.md      # .cube -> .bin packing & /ZVC/ guide
 │   ├── MANUAL_INSTALL.md        # Manual install (Win / macOS / Linux)
 │   ├── UPGRADE_AND_FAQ.md       # Upgrade matrix & FAQ
-│   └── assets/                  # Hero SVGs & EXIF-free comparison JPGs
+│   └── assets/                  # Hero SVGs & 4 EXIF-free look boards
 ├── experimental/
 │   ├── open_gate_fw200/         # OpenGate32.mod (EN/ZH + bilingual docs)
 │   ├── remote_transfer_fw200/   # NativeT.mod (standalone experiment)
