@@ -21,16 +21,16 @@
 以下 4 组效果图均为同一台 α7C FW `2.00` 在锁定曝光条件下原机直出获取（`1/200s · F1.8 · ISO 400`，**图片已剥离全部 EXIF / ICC / XMP 元数据**；**最左侧为未调色原图 `Stock` 基准，橙色角标为默认内置 18 档，蓝色角标为随包扩展 11 档 `a7c_extra_11.bin`**）：
 
 ### 1. 索尼创意外观 · 内置 01–08（`ST / PT / NT / FL / FL2 / FL3 / IN / SH`）
-![索尼创意外观内置 01-08 效果图](assets/color_compare_01_08_sony.jpg)
+![索尼创意外观内置 01-08 效果图](assets/look_board_sony_builtin.jpg)
 
 ### 2. 索尼扩展滤镜 · E01–E06（`FL2_Warm / FL3_Warm / VV / VV2 / BW / SE`）
-![索尼扩展滤镜 E01-E06 效果图](assets/color_compare_sony_extra.jpg)
+![索尼扩展滤镜 E01-E06 效果图](assets/look_board_sony_extra.jpg)
 
 ### 3. 富士胶片模拟 · 内置 09–16（`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`）
-![富士胶片模拟内置 09-16 效果图](assets/color_compare_09_16_fuji.jpg)
+![富士胶片模拟内置 09-16 效果图](assets/look_board_fuji_builtin.jpg)
 
 ### 4. 理光 GR 风格 · 内置 17–18 + 扩展 E07–E11（`GR_Positive / GR_Negative / GR_Vivid / GR_Standard / GR_HardMono / GR_Monotone / GR_SoftMono`）
-![理光 GR 风格内置与扩展效果图](assets/color_compare_17_18_ricoh.jpg)
+![理光 GR 风格内置与扩展效果图](assets/look_board_ricoh_gr.jpg)
 
 ---
 

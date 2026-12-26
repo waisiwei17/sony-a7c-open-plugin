@@ -109,16 +109,16 @@
 All 4 boards below were shot on the same **Sony α7C Mark I (FW `2.00`) at locked exposure** (`1/200s · F1.8 · ISO 400`, zero EXIF/ICC/XMP metadata; **far left = ungraded `Stock` reference, orange badge = built-in 18-look pack, blue badge = bundled 11-look extension `a7c_extra_11.bin`**). Click any board to view full `2400px` resolution (tuning notes in [`docs/COLOR_OPTIMIZATION.md`](docs/COLOR_OPTIMIZATION.md)):
 
 **Sony Creative Looks · Built-in 01–08 (`ST / PT / NT / FL / FL2 / FL3 / IN / SH`)**
-![Sony Creative Looks Built-in 01-08](docs/assets/color_compare_01_08_sony.jpg)
+![Sony Creative Looks Built-in 01-08](docs/assets/look_board_sony_builtin.jpg)
 
 **Sony Extension Pack · E01–E06 (`FL2_Warm / FL3_Warm / VV / VV2 / BW / SE`)**
-![Sony Extension Pack E01-E06](docs/assets/color_compare_sony_extra.jpg)
+![Sony Extension Pack E01-E06](docs/assets/look_board_sony_extra.jpg)
 
 **Fujifilm Simulations · Built-in 09–16 (`ClassicChrome / ClassicNeg / NostalgicNeg / Astia / Velvia / ProNegHi / ProNegStd / Provia`)**
-![Fujifilm Simulations Built-in 09-16](docs/assets/color_compare_09_16_fuji.jpg)
+![Fujifilm Simulations Built-in 09-16](docs/assets/look_board_fuji_builtin.jpg)
 
 **Ricoh GR Profiles · Built-in 17–18 + Extension E07–E11 (`GR_Positive / GR_Negative / GR_Vivid / GR_Standard / GR_HardMono / GR_Monotone / GR_SoftMono`)**
-![Ricoh GR Profiles Built-in and Extension](docs/assets/color_compare_17_18_ricoh.jpg)
+![Ricoh GR Profiles Built-in and Extension](docs/assets/look_board_ricoh_gr.jpg)
 
 <details>
 <summary><strong>🎁 Bundled 11-Look Extension Pack (<code>a7c_extra_11.bin</code>) & Daylight vs Warm <code>FL2 / FL3</code></strong></summary>
