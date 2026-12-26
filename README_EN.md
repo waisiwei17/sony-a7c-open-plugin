@@ -75,7 +75,7 @@ This is an open-source, SD-card auto-loading plugin suite built exclusively for 
 - **Continuous Touch & Drag Overhaul**: Removed polling drops and added continuous `state == 5` tracking: vertical list drag (`LookPicker`, `AspectCrop`), horizontal slider/row drag (`LookPicker`, silent `ShutterSound`, `ScreenCal`), long-press repeat (cancels immediately when dragged off), true `drag-cancel`, and bezel-extended hitboxes.
 - **Dual-Dial Control (`LookPicker` v2.4.0 & `ScreenCal` v2.3.1)**: While open, both the **Top Control Dial** and **Rear Control Wheel** switch looks/presets and adjust parameters directly — events are cleanly swallowed so **Aperture/ISO never change**, and stock dial functions return immediately on close.
 
-### 📋 Complete `.mod` Filename & Feature Reference (7 Core + 2 Optional Pack Mods + 1 Standalone Experiment)
+### 📋 Complete `.mod` Filename & Feature Reference (7 Core + 2 Optional Pack Mods + 2 Standalone Experiments)
 
 > Quick lookup for every `.mod` file in `SD:/mods/` (and optional community mods) when upgrading from earlier releases (`v0.2.x` / `v0.3.x` / `v0.4.0` / `v0.5.x` / `v1.0`):
 
@@ -91,6 +91,7 @@ This is an open-source, SD-card auto-loading plugin suite built exclusively for 
 | `OpenGate32.mod` | **MIT** · `OpenGate 3:2` (`6.9 KiB`) | **OpenGate 3:2** (`@jbera123`; 4K 24p NTSC 4000-line readout + 3:2 preview + SAR 27:32 + `tkhd` 3840×2560, pure RAM) | **Optional** (`optional-mods.zip`, w/ `README_OpenGate32.md`) |
 | `SoftSkinMenu.mod` | PR #5 · `Soft Skin Menu` (`288 B`) | Unlocks hidden stock Soft Skin Effect menu at Camera Settings 1 (14/14) for still JPEGs (set back to Off before removing) | **Optional** (`optional-mods.zip`, not bundled by default) |
 | [`NativeT.mod`](experimental/remote_transfer_fw200/README.md) | Community experiment (`16,864 B`) | Read SD files while controlling the camera over USB with a Remote Transfer capable app | **Standalone**, starts OFF |
+| [`GalleryTouch.mod`](experimental/gallery_touch_fw200/README.md) | Community experiment (`13,540 B`) | Swipe through photos, change the playback display (DISP), select thumbnails and pinch to zoom | **Standalone**, starts OFF |
 
 ### 0. `v1.0` Full-Stack Stability Overhaul & Stage 3 Plugins
 - **New `RearLcd60fps.mod` (`背屏 60fps`, v2.2) — True 60 fps Standby Rear LCD Live-View**:
@@ -196,7 +197,11 @@ Both optional mods ship together inside **`a7c-open-plugin-v1.1.0-optional-mods.
   - **Mechanism & scope**: Exposes Sony's existing hidden **Soft Skin Effect** item at Camera Settings 1 → Shooting Assist (14/14) in RAM; **affects captured still JPEGs only (no effect observed in live view or movie preview)**.
   - **⚠️ Two important notes**: (1) After enabling `Soft Skin Menu` in `Mods`, **press `MENU` to exit and press `MENU` again to reopen** so page 14/14 initializes row 4 cleanly; (2) Soft Skin settings are stored by Sony in camera settings (disabling/deleting the mod only hides the menu row and does **not** reset Soft Skin to Off), so **always set Soft Skin Effect back to `Off` in the menu before removing this mod**.
 
-## Standalone experiment (outside the release ZIPs)
+## Standalone experiments (outside the release ZIPs)
+
+- **[Gallery Touch](experimental/gallery_touch_fw200/README.md)** supports only the original α7C (ILCE-7C) running firmware `2.00`. Swipe left for the next photo or right for the previous one. Swipe up to change the information on screen (DISP) or down to open the image index.
+  - In the 9- or 25-image index, tap a thumbnail to select it. Tap the selected thumbnail to open it. On an enlarged photo, spread two fingers to zoom in or pinch to zoom out.
+  - If you already use SD boot, turn off the camera and copy only [`GalleryTouch.mod`](experimental/gallery_touch_fw200/GalleryTouch.mod) to `SD:/mods/`. After a cold start, set **Setup → Touch Operation → On**, then **Mods → Gallery Touch → Mod Status → ON**. **Pinch speed** defaults to **Smooth**.
 
 - **[Remote T (USB)](experimental/remote_transfer_fw200/README.md)** for the original α7C FW `2.00` lets a compatible Sony Camera Remote SDK app read card files and control the camera in one USB session. The app must request `CrSdkControlMode_RemoteTransfer`.
   - Back up the card first. Copy only [`NativeT.mod`](experimental/remote_transfer_fw200/NativeT.mod) to `SD:/mods/`. It starts **OFF** and saves changes to its own file. Disconnect USB before toggling. Wait for card activity to finish before powering down.
@@ -243,6 +248,7 @@ Both optional mods ship together inside **`a7c-open-plugin-v1.1.0-optional-mods.
 │   ├── UPGRADE_AND_FAQ.md                 # v1.0 upgrade guide, 4-user matrix, battery-pull swap & FAQ
 │   └── assets/                            # EXIF-stripped real-camera comparison images
 ├── experimental/
+│   ├── gallery_touch_fw200/               # Gallery Touch playback mod, source and offline tests
 │   ├── open_gate_fw200/                   # Optional advanced mod: OpenGate32.mod (ZH/EN + bilingual README)
 │   ├── remote_transfer_fw200/             # Optional USB Remote Transfer mod, source and offline tests
 │   └── soft_skin_menu_fw200/              # Optional community mod: Soft Skin Menu source, docs & .mod

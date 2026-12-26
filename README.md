@@ -76,7 +76,7 @@
 - **全浮层连续触控升级**：移除轮询丢点，全面落地连续 `state == 5` 按住追踪：列表竖向拖动（`LookPicker`、`AspectCrop`）、滑条/行内左右连续拖动调参（`LookPicker`、`ShutterSound` 静默切换、`ScreenCal`）、`[-]`/`[+]` 与翻页长按连发（滑离停连发）、防误触真 `drag-cancel` 与边缘扩宽热区。
 - **双波轮方案 1（`LookPicker` v2.4.0 & `ScreenCal` v2.3.1）**：打开侧栏期间，**顶部拨轮与背部转轮**直接用于切换滤镜/预设及调整微调参数，自动吞掉波轮事件（**不误改光圈/ISO**），退出侧栏后立即恢复相机原厂波轮功能。
 
-### 📋 全量 `.mod` 插件文件名与功能对照表（7 默认核心 + 2 可选包插件 + 1 独立实验插件）
+### 📋 全量 `.mod` 插件文件名与功能对照表（7 默认核心 + 2 可选包插件 + 2 独立实验插件）
 
 > 不确定 SD 卡 `mods/` 里每个 `.mod` 文件对应什么功能，或从旧版（`v0.2.x` / `v0.3.x` / `v0.4.0` / `v0.5.x` / `v1.0`）升级不知如何取舍时，请直接对照下表：
 
@@ -92,6 +92,7 @@
 | `OpenGate32.mod` | **MIT** · `OpenGate 3:2` (`6.9 KiB`) | **OpenGate 3:2**（`@jbera123` 贡献；4K 24p NTSC 4000 行全高读出 + 3:2 预览 + SAR 27:32 + `tkhd` 3840×2560，纯 RAM） | **可选进阶**（`optional-mods.zip`，附 `README_OpenGate32.md`） |
 | `SoftSkinMenu.mod` | 社区 PR #5 · `Soft Skin Menu` (`288 B`) | 解锁相机设置 1 第 `14/14` 页原厂「柔肤效果」菜单（仅对静态拍照 JPEG 生效，移除前须先设回「关」） | **可选实验**（`optional-mods.zip`，不默认打入） |
 | [`NativeT.mod`](experimental/remote_transfer_fw200/README.md) | 社区实验版（`16,864 B`） | 通过 USB 在同一会话中遥控相机并读取 SD 卡文件，需配套软件支持 Remote Transfer | **单独下载**，初始为关 |
+| [`GalleryTouch.mod`](experimental/gallery_touch_fw200/README.md) | 社区实验版（`13,540 B`） | 滑动浏览照片、切换显示信息（DISP）、点选缩略图和双指缩放 | **单独下载**，初始为关 |
 
 ### 0. `v1.0` 稳定性大扫除与阶段 3 插件核心能力
 - **新增 `RearLcd60fps.mod`（`背屏 60fps`，v2.2）—— 真 60 fps 丝滑背屏取景**：
@@ -204,6 +205,10 @@
 
 ## 独立实验插件（不含在发行压缩包中）
 
+- **[Gallery Touch](experimental/gallery_touch_fw200/README.md)** 仅适用于固件版本为 `2.00` 的初代 α7C（ILCE-7C）。回放单张照片时，向左滑动查看下一张，向右滑动查看上一张。向上滑动切换显示信息（DISP），向下滑动打开影像索引。
+  - 在影像索引（9 张或 25 张）中，轻触缩略图即可选中，轻触已选中的缩略图即可打开照片。在放大显示时，张开双指可继续放大，捏合双指可缩小。
+  - 如已安装 SD 卡自启版，关机后只需将 [`GalleryTouch.mod`](experimental/gallery_touch_fw200/GalleryTouch.mod) 复制到 `SD:/mods/`。冷启动后，先在相机菜单中选择 **设置 → 触摸操作 → 开**，再选择 **Mods → Gallery Touch → Mod Status → ON**。双指缩放速度（**Pinch speed**）默认为 **Smooth**。
+
 - **[Remote T (USB)](experimental/remote_transfer_fw200/README.md)** 适用于 α7C 一代 FW `2.00`。支持在同一 USB 会话中遥控相机并读取 SD 卡文件。电脑端应用需通过 Sony Camera Remote SDK 指定 `CrSdkControlMode_RemoteTransfer`。
   - 请先备份存储卡。仅将 [`NativeT.mod`](experimental/remote_transfer_fw200/NativeT.mod) 复制到 `SD:/mods/`。首次加载默认为**关**，切换时会将选择写回该文件。切换前请断开 USB。请等存储卡指示灯熄灭后再关机。
   - 每次冷启动后，请先打开并关闭一次 **MENU**，再接入 USB。试用前请阅读[安装、限制与移除说明](experimental/remote_transfer_fw200/README.md#setup-and-removal)。
@@ -249,6 +254,7 @@
 │   ├── UPGRADE_AND_FAQ.md                 # v1.0 升级一键指南、四类用户矩阵与 FAQ
 │   └── assets/                            # 3 张实拍新老对比图（已剥离全部 EXIF/ICC）
 ├── experimental/
+│   ├── gallery_touch_fw200/               # Gallery Touch 回放手势插件、源码及离线测试
 │   ├── open_gate_fw200/                   # 🧩 可选进阶插件：OpenGate32.mod（中/英版 + 双语使用注意事项）
 │   ├── remote_transfer_fw200/             # 可选 USB 遥控与传输插件、源码及离线测试
 │   └── soft_skin_menu_fw200/              # 🧩 可选社区实验插件：柔肤菜单源码、说明与 .mod
