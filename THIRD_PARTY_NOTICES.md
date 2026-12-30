@@ -15,6 +15,9 @@
 | [`dino2048/zv-e10-toolkit`](https://github.com/dino2048/zv-e10-toolkit) | `c7dc46e6` | **MIT** | 感谢其 Windows 下 Sony USB Service Mode 长度分帧修复（`zve10_senser.py`）与单线程安全会话规范。`vendor_usb/zve10_senser.py` 完整保留其 MIT 许可。 |
 | [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | `a82f5baa` | **MIT** | 感谢开源索尼相机 USB 逆向基石项目 `Sony-PMCA-RE`。`vendor_usb/pmca/` 仅封装其纯 Python MIT USB 传输层并完整保留原许可。 |
 | [`nolan2628/ZVE10-Plugin`](https://github.com/nolan2628/ZVE10-Plugin) | `b5ebe44b` | **GPL-3.0** | 感谢其在 Cortex-A5 `softfp` / `GLIBC` ABI 校验规范方面的工程经验参考。 |
+| [`nolan2628/ZVE10-Plugin` 回放对焦框](https://github.com/nolan2628/ZVE10-Plugin/tree/7214ac9c56267d2d6a95f0b501ff3da73f89c5e0) | [`7214ac9c`](https://github.com/nolan2628/ZVE10-Plugin/blob/7214ac9c56267d2d6a95f0b501ff3da73f89c5e0/include/zvp_pb_focus.h#L9-L29) | [GPL-3.0](https://github.com/nolan2628/ZVE10-Plugin/blob/7214ac9c56267d2d6a95f0b501ff3da73f89c5e0/LICENSE) | 感谢 `@nolan2628` 及贡献者。Playback AF 参考了单张回放对焦框、缺少尺寸信息时的 44×32 默认框及竖向显示时的宽高互换规则。 |
+| [Phil Harvey / ExifTool](https://github.com/exiftool/exiftool) | [`1d978183`](https://github.com/exiftool/exiftool/blob/1d9781837a899e285f3ee4a44929e0bfda5d1abf/lib/Image/ExifTool/Sony.pm) | [与 Perl 本身相同](https://github.com/exiftool/exiftool/blob/1d9781837a899e285f3ee4a44929e0bfda5d1abf/lib/Image/ExifTool/Sony.pm#L11972-L11977) | Playback AF 对照 `Sony.pm` 中的 `FocusLocation`（0x2027）和 `FocusFrameSize`（0x2037）字段定义。未打包 ExifTool 或样片。 |
+| [`AlphaPrism-dev/prism-loader`](https://github.com/AlphaPrism-dev/prism-loader/tree/9db8837e238831e6dcabfca34293832d643fb744) | `9db8837e` | [MIT](https://github.com/AlphaPrism-dev/prism-loader/blob/9db8837e238831e6dcabfca34293832d643fb744/LICENSE) | Copyright (c) 2026 ivica00。Playback AF 构建时使用外部 SDK 的 `mod_v2.ld` 和 `pack_mod_v2.py`，不随插件分发 SDK。 |
 | [`PCIEARIA/A6400-Extra-Menu`](https://github.com/PCIEARIA/A6400-Extra-Menu) | `542bac01` | **PolyForm Noncommercial 1.0.0** | 感谢其在 BIONZ X 原生菜单与纯 RAM 注入领域的早期探索与经验总结。`Required Notice: Copyright 2026 A6400 Extra-Menu contributors.` |
 | [`jbera123/sony-a7c-jerry`](https://github.com/jbera123/sony-a7c-jerry) | `3f8b2d5a` | **PolyForm Noncommercial 1.0.0** | 感谢其基于本项目适配 α7C 的早期探索与纯 RAM 快门音效行替换思路参考。 |
 | [`AlphaPrism-dev/prism-mods`](https://github.com/AlphaPrism-dev/prism-mods) | `14965ae2` | **MIT** | 感谢其在 BIONZ X Open Gate 传感器模式研究方面的参考思路。 |
@@ -39,6 +42,7 @@
    - **`GalleryTouch.mod`（回放全触控与真·双指捏合缩放，PR #20）**：由 **[@reproducepark](https://github.com/reproducepark)** 贡献（按本仓库 **PolyForm Noncommercial 1.0.0** 授权；`v1.2.0` 起已纳入默认核心插件预装，初始 OFF，完整源码保留于 `experimental/gallery_touch_fw200/`）。
    - **`CardPick`（导片）**：[`niubima948-ctrl/CardPick`](https://github.com/niubima948-ctrl/CardPick) — 由 **[@niubima948-ctrl](https://github.com/niubima948-ctrl)** 开发（**PolyForm Noncommercial 1.0.0**，严格非商用，外部独立 Android 配套工具，不随本包分发）。
    - **`SoftSkinMenu.mod`（柔肤菜单解锁，PR #5）与 `NativeT.mod`（USB Remote Transfer，PR #12）**：由 **[@reproducepark](https://github.com/reproducepark)** 贡献（按本仓库 **PolyForm Noncommercial 1.0.0** 发布，独立存放于 `experimental/`，请先阅读各自说明页后再于页底下载）。
+   - **`PlaybackAF.mod`（回放对焦位置，PR #24）** 由 **[@reproducepark](https://github.com/reproducepark)** 贡献。回放视图常量和 Fn 菜单、视频档下的照片回放判断改自 [Gallery Touch（PR #20）](https://github.com/reproducepark/sony-a7c-open-plugin/tree/fd9ccbf242cd556138d16186c7a4825ee84169a7/experimental/gallery_touch_fw200)，图像坐标换算、文件路径检查和测试数据生成器改自其 Shooting Tools 原型。上表列出功能参考、标签定义与构建工具的来源。
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy

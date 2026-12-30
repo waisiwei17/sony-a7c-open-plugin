@@ -197,6 +197,7 @@
 | --- | --- | --- | --- |
 | **`OpenGate32.mod`** | `jerry / @jbera123` (MIT) | 4K 24p NTSC 4000 行全高 3:2 开放式取景 + SAR 27:32 + `tkhd` 3840×2560 | [**先读注意事项 → 页底下载**](experimental/open_gate_fw200/README.md) |
 | **`SoftSkinMenu.mod`** | `@reproducepark` (PR #5) | 解锁相机设置 1 第 `14/14` 页「柔肤效果」隐藏菜单（仅影响静态 JPG，移除前须先设回「关」） | [**先读注意事项 → 页底下载**](experimental/soft_skin_menu_fw200/README.md) |
+| **`PlaybackAF.mod`** | `@reproducepark` (PR #24) | 在 LCD 单张回放 JPG 或 ARW 时标出相机记录的对焦位置，标记随画面旋转（仅限 ILCE-7C 固件 2.00） | [**先读注意事项 → 页底下载**](experimental/playback_af_fw200/README.md) |
 | **`NativeT.mod`** | `@reproducepark` (PR #12) | 同 USB 会话遥控相机并读取 SD 卡文件（需配套 `CrSdkControlMode_RemoteTransfer` 应用） | [**先读注意事项 → 页底下载**](experimental/remote_transfer_fw200/README.md) |
 
 ---
@@ -234,6 +235,7 @@
 ├── experimental/
 │   ├── gallery_touch_fw200/     # GalleryTouch.mod（v1.1.1，PR #20 / #25 + MR 1/2/3 & 非零 EV，v1.2.0 默认预装）
 │   ├── open_gate_fw200/         # OpenGate32.mod（注意事项页 + 页底下载）
+│   ├── playback_af_fw200/       # PlaybackAF.mod（回放对焦位置，PR #24）
 │   ├── remote_transfer_fw200/   # NativeT.mod（注意事项页 + 页底下载）
 │   └── soft_skin_menu_fw200/    # SoftSkinMenu.mod（注意事项页 + 页底下载）
 └── release/

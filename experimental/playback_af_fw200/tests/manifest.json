@@ -1,0 +1,76 @@
+{
+  "auto_on": false,
+  "bss": 163840,
+  "code_bytes": 6528,
+  "entry": 1,
+  "file_bytes": 7004,
+  "hooks": 0,
+  "options": [
+    [
+      "Frame color",
+      0,
+      [
+        "Green",
+        "Yellow"
+      ]
+    ],
+    [
+      "Rotation",
+      0,
+      [
+        "Follow Camera",
+        "Unrotated",
+        "Use EXIF"
+      ]
+    ]
+  ],
+  "relocations": [
+    {
+      "lib": "libInfraFsys.so",
+      "offset": "0x218",
+      "value": "0x12db0000"
+    },
+    {
+      "lib": "viewUnified2.so",
+      "offset": "0x21c",
+      "value": "0x116d0000"
+    },
+    {
+      "lib": "libObj.so",
+      "offset": "0x220",
+      "value": "0x167b0000"
+    }
+  ],
+  "sha256": "f69f6fe9e40131ab6e81161fc150f52a16191b083eca80cff3320f3267784bf5",
+  "symbols": {
+    "__smod_bss": 6528,
+    "pa_begin": 805,
+    "pa_changes": 3343,
+    "pa_clear": 4843,
+    "pa_copy": 983,
+    "pa_discover": 1065,
+    "pa_draw": 1253,
+    "pa_end": 837,
+    "pa_focus": 4473,
+    "pa_fs": 536,
+    "pa_life": 1,
+    "pa_obj": 544,
+    "pa_photo": 1809,
+    "pa_pin_cpu0": 777,
+    "pa_read": 2369,
+    "pa_selected": 2233,
+    "pa_shape": 2975,
+    "pa_spans": 3253,
+    "pa_surface": 2629,
+    "pa_tick": 4881,
+    "pa_valid": 2933,
+    "pa_view": 540,
+    "pa_worker": 641,
+    "st_copy": 5509,
+    "st_frame": 5829,
+    "st_len": 5581,
+    "st_photo_path": 5601,
+    "st_quot": 5529,
+    "st_zero": 5493
+  }
+}

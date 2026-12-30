@@ -196,6 +196,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 | --- | --- | --- | --- |
 | **`OpenGate32.mod`** | `jerry / @jbera123` (MIT) | 4K 24p NTSC 4000-line 3:2 Open Gate + SAR 27:32 + `tkhd` 3840×2560 | [**Read Notice Guide → Download at Bottom**](experimental/open_gate_fw200/README.md) |
 | **`SoftSkinMenu.mod`** | `@reproducepark` (PR #5) | Unlocks hidden Soft Skin Effect at Camera Settings 1 (14/14); set back to `Off` before removing | [**Read Notice Guide → Download at Bottom**](experimental/soft_skin_menu_fw200/README.md) |
+| **`PlaybackAF.mod`** | `@reproducepark` (PR #24) | Marks the recorded focus position on the LCD and follows display rotation during single-photo JPG or ARW playback (ILCE-7C FW 2.00) | [**Read Notice Guide → Download at Bottom**](experimental/playback_af_fw200/README.md) |
 | **`NativeT.mod`** | `@reproducepark` (PR #12) | Control camera & read SD files in one USB session (`CrSdkControlMode_RemoteTransfer`) | [**Read Notice Guide → Download at Bottom**](experimental/remote_transfer_fw200/README.md) |
 
 ---
@@ -233,6 +234,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 ├── experimental/
 │   ├── gallery_touch_fw200/     # GalleryTouch.mod (v1.1.1, PR #20 / #25 + MR 1/2/3 & EV dial, default core in v1.2.0)
 │   ├── open_gate_fw200/         # OpenGate32.mod (notice guide + bottom download)
+│   ├── playback_af_fw200/       # PlaybackAF.mod (recorded focus position, PR #24)
 │   ├── remote_transfer_fw200/   # NativeT.mod (notice guide + bottom download)
 │   └── soft_skin_menu_fw200/    # SoftSkinMenu.mod (notice guide + bottom download)
 └── release/
