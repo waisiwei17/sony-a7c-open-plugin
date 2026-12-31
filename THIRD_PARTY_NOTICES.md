@@ -21,6 +21,8 @@
 | [`751K/sony-look-bridge`](https://github.com/751K/sony-look-bridge) | 社区参考 | **MIT**（代码与工具方法；附带第三方相机配置数据不涵盖 MIT） | 感谢其在索尼创意外观参数对比与管线对齐方法方面的开源研究参考。 |
 | [`abpy/FujifilmCameraProfiles`](https://github.com/abpy/FujifilmCameraProfiles) | 社区参考 | **CC BY-NC-SA 4.0** | 感谢社区整理的富士胶片模拟风格参考资料（遵循非商业、署名与同协议共享原则）。 |
 | [`zxc8023xiao-cell/a7c-look-focus-dualexp`](https://github.com/zxc8023xiao-cell/a7c-look-focus-dualexp) | 社区参考 | **MIT** | 感谢其分享的 `FocusDist` 屈光度闭环对焦包围思路、写卡丢脉冲重试与稳定窗实证经验（`FocusBracket.mod` 致谢参考）。 |
+| [`zheznanohana/nekodrop`](https://github.com/zheznanohana/nekodrop) | 社区源码（`public.rs`） | **GPL-2.0-only** | `experimental/mishare_fw200/MiShare.mod` 的小米互传（Lyra「所有人」公开模式）协议状态机移植自该项目（源自 anDrop 1.4.0 流程），该子目录模块保持 **GPL-2.0-only** 授权（完整许可与 `NOTICE` 见子目录）。 |
+| [`skywind3000/kcp`](https://github.com/skywind3000/kcp) | `ikcp.c` / `ikcp.h` | **MIT** | `experimental/mishare_fw200/` 使用的 KCP 可靠传输协议实现（MIT 原文已附于子目录 `KCP-MIT.txt`）。 |
 
 ---
 

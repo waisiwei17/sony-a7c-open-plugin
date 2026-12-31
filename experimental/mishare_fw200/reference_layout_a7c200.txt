@@ -1,0 +1,4 @@
+05d00000-07190000 r-xp 00000000 00:00 0 /usr/lib/libObj.so
+155e6000-16385000 r-xp 00000000 00:00 0 /usr/lib/viewUnified2.so
+04af7000-04bc8000 r-xp 00000000 00:00 0 /usr/lib/libInfraFsys.so
+0d783000-0d792000 r-xp 00000000 00:00 0 /usr/lib/libdig_level.so
