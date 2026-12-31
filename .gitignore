@@ -27,6 +27,10 @@ __pycache__/
 !experimental/remote_transfer_fw200/native_t.ld
 !experimental/gallery_touch_fw200/*.h
 !experimental/gallery_touch_fw200/dispatch.S
+!experimental/mishare_fw200/*.h
+!experimental/mishare_fw200/*.c
+!experimental/mishare_fw200/*.S
+!experimental/mishare_fw200/*.ld
 *.dcp
 *.ARW
 *.arw

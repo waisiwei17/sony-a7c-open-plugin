@@ -1,0 +1,47 @@
+================================================================================
+A7C MiShare (MiShare.mod) — Component License & Attribution Notice
+================================================================================
+
+Scope: all files inside `experimental/mishare_fw200/` (source code, build scripts,
+and the prebuilt `MiShare.mod` binary).
+
+1. License of this module (separate from the repository root PolyForm NC license)
+--------------------------------------------------------------------------------
+- Original integration and NFC WSC code for this module is released under
+  **GPL-2.0-only**. Full GPLv2 text is included in `./LICENSE` in this folder.
+- The MiShare / Lyra "Everyone" public-mode protocol state machine in
+  `a7c_mishare.c` is derived from **NekoDrop** (`zheznanohana/nekodrop`,
+  `public.rs`, itself implemented from anDrop 1.4.0's Lyra public-mode flow),
+  which is licensed **GPL-2.0-only**:
+  https://github.com/zheznanohana/nekodrop
+- Because of this GPL-2.0-only derivation, `MiShare.mod` is distributed under
+  **GPL-2.0-only**, NOT under the root repository's PolyForm Noncommercial 1.0.0.
+  This follows Section 3 ("第三方与上游许可边界") of the root `NOTICE` and the
+  precedent of MIT-licensed submodules already present in this repository.
+
+2. Upstream & third-party components included in this folder
+--------------------------------------------------------------------------------
+- **NekoDrop** (GPL-2.0-only) — Lyra "Everyone" public-mode protocol flow.
+  Source: https://github.com/zheznanohana/nekodrop
+- **LookPicker / zvc_sd.h and FW 2.00 UI offsets** (MIT) — `zvc_sd.h` is from
+  A7C LookPicker v5.2 (MIT); UI label/panel/widget API usage and FW 2.00 widget
+  offsets in `a7c_mishare.c` were derived from its MIT implementation.
+  Full MIT notice: `./LookPicker-NOTICE.txt`.
+- **KCP (`ikcp.c` / `ikcp.h`)** (MIT) — by `skywind3000`. MIT text: `./KCP-MIT.txt`.
+- **SMOD v1/v2 packer (`pack_smod.py`)** (MIT) — self-contained packer derived from
+  `ivica00/bionz-x-research` (`tools/research/pack_mod.py` and `pack_mod_v2.py`),
+  Copyright (c) 2026 ivica00 (MIT License, commit `5fcef14f0c441312f91a66c4a91d5572081e1b00`).
+- **PBFocus200 address offsets** — FW 2.00 offsets and the playback-state /
+  `Fsys_Open` hook approach were informed by `chanhf/sony-a7c-playback-focus-2.03`
+  and its FW 2.00 port (no source files from that work are vendored here).
+- **NFC WSC implementation (`nfc_part.h`)** — independent code. NDEF MIME and WSC
+  attribute TLV formats follow the WFA WSC specification and AOSP public
+  `NfcWifiProtectedSetup` protocol semantics (facts only; no proprietary Sony or
+  Xiaomi binary or decompiled code is included).
+
+3. Upstream loader & project credit
+--------------------------------------------------------------------------------
+Designed to load via the SD-card `mods/` loader of **sony-a7c-open-plugin**
+(https://github.com/waisiwei17/sony-a7c-open-plugin), building on the SMOD v2
+architecture (`ivica00/bionz-x-research`, MIT). Runtime hooks live in RAM inside
+`/usr/bin/im.elf` and touch no system partition files.

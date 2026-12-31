@@ -197,6 +197,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 | **`OpenGate32.mod`** | `jerry / @jbera123` (MIT) | 4K 24p NTSC 4000-line 3:2 Open Gate + SAR 27:32 + `tkhd` 3840×2560 | [**Read Notice Guide → Download at Bottom**](experimental/open_gate_fw200/README.md) |
 | **`SoftSkinMenu.mod`** | `@reproducepark` (PR #5) | Unlocks hidden Soft Skin Effect at Camera Settings 1 (14/14); set back to `Off` before removing | [**Read Notice Guide → Download at Bottom**](experimental/soft_skin_menu_fw200/README.md) |
 | **`NativeT.mod`** | `@reproducepark` (PR #12) | Control camera & read SD files in one USB session (`CrSdkControlMode_RemoteTransfer`) | [**Read Notice Guide → Download at Bottom**](experimental/remote_transfer_fw200/README.md) |
+| **`MiShare.mod`** | `@loochard` (**GPL-2.0-only**) | Original JPEG transfer to Xiaomi phones (same-Wi-Fi mDNS + NFC WSC tap-to-hotspot without Sony app, no Mi account) | [**Read Notice Guide → Download at Bottom**](experimental/mishare_fw200/README.md) |
 
 ---
 
@@ -232,6 +233,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 │   └── assets/                  # Hero SVGs & 4 EXIF-free look boards
 ├── experimental/
 │   ├── gallery_touch_fw200/     # GalleryTouch.mod (v1.1.1, PR #20 / #25 + MR 1/2/3 & EV dial, default core in v1.2.0)
+│   ├── mishare_fw200/           # MiShare.mod (Xiaomi MiShare transfer + NFC WSC hotspot, GPL-2.0-only)
 │   ├── open_gate_fw200/         # OpenGate32.mod (notice guide + bottom download)
 │   ├── remote_transfer_fw200/   # NativeT.mod (notice guide + bottom download)
 │   └── soft_skin_menu_fw200/    # SoftSkinMenu.mod (notice guide + bottom download)
@@ -262,7 +264,7 @@ Built with gratitude to the Sony BIONZ X open-source community and contributors:
 
 Thanks also to every upstream foundation repo listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (`ivica00/bionz-x-research`, `harrisonzhenghanyu-web/a7c-look-picker`, `dino2048/ZV-E10-Custom-LUT`, `dino2048/zv-e10-toolkit`, `ma1co/Sony-PMCA-RE`, `nolan2628/ZVE10-Plugin`, `PCIEARIA/A6400-Extra-Menu`, `AlphaPrism-dev/prism-mods`, `751K/sony-look-bridge`, `abpy/FujifilmCameraProfiles`, etc.).
 
-> **Legal Notice**: Free for personal photography and research under [`LICENSE`](LICENSE) (PolyForm Noncommercial 1.0.0) and [`NOTICE`](NOTICE). Commercial resale, paid installation, bundling, or stripping attribution is strictly prohibited. `RecTally.mod`, `HistLevel.mod`, `AspectCrop.mod`, `FocusBracket.mod`, `OpenGate32.mod`, `RearLcd60fps.mod`, and `zvc_fl4.ko` are **MIT License**. Sony / α7C / ILCE-7C are trademarks of Sony Corporation; this independent community project is not affiliated with Sony.
+> **Legal Notice**: Free for personal photography and research under [`LICENSE`](LICENSE) (PolyForm Noncommercial 1.0.0) and [`NOTICE`](NOTICE). Commercial resale, paid installation, bundling, or stripping attribution is strictly prohibited. `RecTally.mod`, `HistLevel.mod`, `AspectCrop.mod`, `FocusBracket.mod`, `OpenGate32.mod`, `RearLcd60fps.mod`, and `zvc_fl4.ko` are **MIT License**. `experimental/mishare_fw200/` (`MiShare.mod`) is **GPL-2.0-only** under its own `LICENSE` and `NOTICE`. Sony / α7C / ILCE-7C are trademarks of Sony Corporation; this independent community project is not affiliated with Sony.
 
 ---
 
