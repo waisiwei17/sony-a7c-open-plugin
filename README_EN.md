@@ -197,6 +197,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 | **`OpenGate32.mod`** | `jerry / @jbera123` (MIT) | 4K 24p NTSC 4000-line 3:2 Open Gate + SAR 27:32 + `tkhd` 3840×2560 | [**Read Notice Guide → Download at Bottom**](experimental/open_gate_fw200/README.md) |
 | **`SoftSkinMenu.mod`** | `@reproducepark` (PR #5) | Unlocks hidden Soft Skin Effect at Camera Settings 1 (14/14); set back to `Off` before removing | [**Read Notice Guide → Download at Bottom**](experimental/soft_skin_menu_fw200/README.md) |
 | **`NativeT.mod`** | `@reproducepark` (PR #12) | Control camera & read SD files in one USB session (`CrSdkControlMode_RemoteTransfer`) | [**Read Notice Guide → Download at Bottom**](experimental/remote_transfer_fw200/README.md) |
+| **`LivePhoto.mod`** | `@loochard` (standalone repo) | One-press Live Photo: the red movie button records 2–5 s → auto-stop → `THMBNL` cover + XMP + MP4 packed as `LIVPHOTO/LVxxxxx.JPG` | [**Read Notice Guide → Download in Standalone Repo**](experimental/livephoto_fw200/README.md) |
 
 ---
 
@@ -232,6 +233,7 @@ Extract **`sd-boot-en.zip`** (or `sd-boot.zip`) and send this prompt to your AI 
 │   └── assets/                  # Hero SVGs & 4 EXIF-free look boards
 ├── experimental/
 │   ├── gallery_touch_fw200/     # GalleryTouch.mod (v1.1.1, PR #20 / #25 + MR 1/2/3 & EV dial, default core in v1.2.0)
+│   ├── livephoto_fw200/         # LivePhoto.mod (one-press Live Photo; notice guide + download in standalone repo)
 │   ├── open_gate_fw200/         # OpenGate32.mod (notice guide + bottom download)
 │   ├── remote_transfer_fw200/   # NativeT.mod (notice guide + bottom download)
 │   └── soft_skin_menu_fw200/    # SoftSkinMenu.mod (notice guide + bottom download)
