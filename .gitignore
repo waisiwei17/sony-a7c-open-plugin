@@ -5,6 +5,9 @@
 beta_logs/
 /release/beta-stage1-ram/beta_logs/
 
+# LivePhoto local build outputs
+/experimental/livephoto_fw200/build/
+
 # Python virtual environments & caches
 .venv/
 venv/
@@ -27,6 +30,7 @@ __pycache__/
 !experimental/remote_transfer_fw200/native_t.ld
 !experimental/gallery_touch_fw200/*.h
 !experimental/gallery_touch_fw200/dispatch.S
+!experimental/livephoto_fw200/mod_v2.ld
 *.dcp
 *.ARW
 *.arw

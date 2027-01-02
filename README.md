@@ -198,6 +198,7 @@
 | **`OpenGate32.mod`** | `jerry / @jbera123` (MIT) | 4K 24p NTSC 4000 行全高 3:2 开放式取景 + SAR 27:32 + `tkhd` 3840×2560 | [**先读注意事项 → 页底下载**](experimental/open_gate_fw200/README.md) |
 | **`SoftSkinMenu.mod`** | `@reproducepark` (PR #5) | 解锁相机设置 1 第 `14/14` 页「柔肤效果」隐藏菜单（仅影响静态 JPG，移除前须先设回「关」） | [**先读注意事项 → 页底下载**](experimental/soft_skin_menu_fw200/README.md) |
 | **`NativeT.mod`** | `@reproducepark` (PR #12) | 同 USB 会话遥控相机并读取 SD 卡文件（需配套 `CrSdkControlMode_RemoteTransfer` 应用） | [**先读注意事项 → 页底下载**](experimental/remote_transfer_fw200/README.md) |
+| **`LivePhoto.mod`** | `@loochard`（独立仓库） | 红键一键动态照片：按录制键自动录 2–5 秒 → 自动停录 → `THMBNL` 封面 + XMP + MP4 封装为 `LIVPHOTO/LVxxxxx.JPG` | [**先读注意事项 → 独立仓库下载**](experimental/livephoto_fw200/README.md) |
 
 ---
 
@@ -233,6 +234,7 @@
 │   └── assets/                  # Hero SVG 与 4 张零 EXIF 实拍效果图
 ├── experimental/
 │   ├── gallery_touch_fw200/     # GalleryTouch.mod（v1.1.1，PR #20 / #25 + MR 1/2/3 & 非零 EV，v1.2.0 默认预装）
+│   ├── livephoto_fw200/         # LivePhoto.mod（红键一键动态照片，注意事项页 + 独立仓库下载）
 │   ├── open_gate_fw200/         # OpenGate32.mod（注意事项页 + 页底下载）
 │   ├── remote_transfer_fw200/   # NativeT.mod（注意事项页 + 页底下载）
 │   └── soft_skin_menu_fw200/    # SoftSkinMenu.mod（注意事项页 + 页底下载）
