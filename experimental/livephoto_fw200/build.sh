@@ -26,9 +26,12 @@ python3 "$HERE/pack_smod.py" \
     --name "LivePhoto" \
     --on lp_on --off lp_off --bss 8192 \
     --reloc-layout "$HERE/reference_layout_fw200.txt" \
-    --submenu-item "时长:0:2秒|3秒|4秒|5秒" \
+    --hook 0x5f89df2:80b500af137f052b07d00f2b:lp_thm_size_hook \
+    --submenu-item "时长:0:2秒|3秒|5秒|6秒|8秒|10秒" \
+    --submenu-item "封面:0:1080p|4K|原厂720p" \
     --submenu-bss-off 41 \
     --submenu-cfg lp_cfg \
     --out "$OUT"
+python3 "$HERE/tools/verify_livephoto.py" "$OUT"
 sha256sum "$OUT"
 ls -la "$OUT"

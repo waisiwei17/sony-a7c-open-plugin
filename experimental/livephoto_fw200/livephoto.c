@@ -22,10 +22,14 @@
 #define LP_FSYS_FNV204    0xade51b89u
 #define LP_WORKER_STACK   (256u * 1024u)
 #define LP_FIND_BYTES     2112u
-#define LP_THUMB_CAP      (2u * 1024u * 1024u)
+#define LP_THUMB_CAP      (8u * 1024u * 1024u)
 #define LP_CHUNK          65536u
 #define LP_MAX_MP4        0xffffffffu /* Fsys path is 32-bit sizes */
-#define LP_AUTO_STOP_BASE_MS 2000u    /* submenu 时长 index 0: clip auto-stop delay (index 1..3 -> 3/4/5 s) */
+/* Auto-stop delays (ms) from cand_t0 (moment the new MP4 first appears on SD).
+ * Ground-truth fit from 7 real camera clips (mvhd duration vs autostop elapsed from cand_t0):
+ *   real_duration_s = 0.9589 * elapsed_s + 2.1386   (Sony quantizes output to GOP steps ~0.48s).
+ * So menu target T seconds -> ideal elapsed (T - 2.1386)/0.9589 s after cand_t0, minus ~50 ms
+ * mean polling overshoot (80 ms loop period). Index 0 targets ~2.1 s by stopping on first detection. */
 #define LP_OUT_DIR        "/LIVEPHOTO" /* fixed output folder at the SD card root, created on demand */
 
 /* FW 2.00 libInfraFsys.so entry offsets (Thumb bit already set) */
@@ -45,7 +49,7 @@
 
 struct lp_state {
     uint32_t magic;
-    uint32_t active;
+    volatile uint32_t active;
     volatile int32_t wake;
     volatile int32_t worker_alive;
     uint32_t worker_tid;
@@ -54,7 +58,7 @@ struct lp_state {
     uint32_t fsys_base;
     uint32_t fsys_ready;
     uint32_t pthread_base;
-    char sd_letter; uint8_t sub_dur; char pad0[2]; /* sub_dur: SMNU 时长 index, offset 41 = --submenu-bss-off */
+    char sd_letter; uint8_t sub_dur; uint8_t sub_cov; char pad0[1]; /* SMNU cfg bytes: sub_dur @41 (item0), sub_cov @42 (item1) */
     char sd_root[32];
     uint32_t clips_done;
     uint32_t clips_fail;
@@ -109,14 +113,16 @@ struct lp_state {
 };
 _Static_assert(sizeof(struct lp_state) <= LP_BSS_BYTES, "lp_state fits --bss");
 _Static_assert(offsetof(struct lp_state, sub_dur) == 41u, "sub_dur offset must match --submenu-bss-off 41");
+_Static_assert(offsetof(struct lp_state, sub_cov) == 42u, "sub_cov must sit at bss+42 (2nd submenu item)");
 
 extern uint8_t __smod_bss[] __attribute__((visibility("hidden")));
 #define LP_BSS ((struct lp_state *)__smod_bss)
 
-/* Submenu 时长 index 0..3 -> 2000/3000/4000/5000 ms of recording before the auto-stop key. */
+/* Submenu 时长 index 0..5: labels 2秒|3秒|5秒|6秒|8秒|10秒 -> calibrated delays from cand_t0 (ms). */
 static uint32_t lp_dur_ms(uint32_t idx) {
-    if (idx > 3u) idx = 0u;
-    return LP_AUTO_STOP_BASE_MS + idx * 1000u;
+    static const uint32_t delays_ms[6] = { 0u, 640u, 2740u, 3790u, 5890u, 7990u };
+    if (idx > 5u) idx = 0u;
+    return delays_ms[idx];
 }
 
 typedef struct { char b[320]; int n; } lp_lbuf_t;
@@ -1496,9 +1502,8 @@ static void lp_worker_loop(void *arg) {
                 }
             }
 
-            /* auto-stop: once the clip has been recording for stop_ms (2..5 s from the
-             * submenu), press the red MOVIE button for the user (toggle = stop). Skip if
-             * already finalized. */
+            /* auto-stop: after calibrated stop_ms from cand_t0 (menu labels 2/3/5/6/8/10 s,
+             * compensated for pre-cand_t0 camera buffering), press red MOVIE toggle. */
             if (!fin && (s->cand_stop == 0u) && s->cand_t0 != 0u && now != 0u &&
                 (uint32_t)(now - s->cand_t0) >= stop_ms) {
                 int kr = lp_movie_toggle();
@@ -1526,7 +1531,7 @@ static void lp_worker_loop(void *arg) {
             s->cand_stable = 0u;
             s->cand_stop = 0u;
         }
-        lp_wait_ms(&s->wake, 0, 250);
+        lp_wait_ms(&s->wake, 0, 80);
         if (__atomic_load_n(&s->wake, __ATOMIC_ACQUIRE) != 0) {
             __atomic_store_n(&s->wake, 0, __ATOMIC_RELEASE);
         }
@@ -1548,25 +1553,51 @@ int lp_cfg(int reason) {
     if (reason != 2) return 0;
     if (__atomic_load_n(&s->magic, __ATOMIC_ACQUIRE) != LP_MAGIC) return 0;
     uint32_t dur_i = (uint32_t)(*(volatile uint8_t *)&s->sub_dur);
-    if (dur_i > 3u) dur_i = 0u;
+    if (dur_i > 5u) dur_i = 0u;
     __atomic_store_n(&s->stop_ms, lp_dur_ms(dur_i), __ATOMIC_RELEASE);
     return 0;
+}
+
+/* Thumbnail cover size hook: replaces libObj.so VA 0x289DF2 (ref layout 0x05F89DF2).
+ * Original leaf writes 1280x720 for mode in {5,6,7,8,0xf} else 160x120.
+ * Pure replacement (never calls/jumps back to original -> no PC-relative replay hazard).
+ * Only overrides the 1280x720 branch while LivePhoto is ON (s->active == 1):
+ *   sub_cov @ bss+42: 0 -> 1920x1080, 1 -> 3840x2160, 2 (or invalid) -> stock 1280x720.
+ * Pure arithmetic leaf: 0 calls, 0 divisions, 0 NEON, safe on encoder thread. */
+__attribute__((visibility("default"), used))
+void lp_thm_size_hook(uint16_t *out_w, uint16_t *out_h, const void *mode_info) {
+    if (!out_w || !out_h || !mode_info) return;
+    uint32_t mode = *(const volatile uint8_t *)((uintptr_t)mode_info + 0x1cu);
+    if ((mode >= 5u && mode <= 8u) || mode == 0x0fu) {
+        struct lp_state *s = LP_BSS;
+        uint32_t cov = (uint32_t)(*(volatile uint8_t *)&s->sub_cov);
+        if (__atomic_load_n(&s->active, __ATOMIC_ACQUIRE)) {
+            if (cov == 0u) { *out_w = 1920u; *out_h = 1080u; return; }
+            if (cov == 1u) { *out_w = 3840u; *out_h = 2160u; return; }
+        }
+        *out_w = 1280u; *out_h = 720u;
+    } else {
+        *out_w = 160u; *out_h = 120u;
+    }
 }
 
 void lp_on(int on) {
     (void)on;
     struct lp_state *s = LP_BSS;
-    /* The core writes the submenu selection (__smod_bss + 41) right before calling on();
-     * keep it across the one-time state wipe. */
+    /* The core writes the submenu selection (__smod_bss + 41, + 42) right before calling on();
+     * keep both across the one-time state wipe. */
     uint32_t dur_i = (uint32_t)(*(volatile uint8_t *)&s->sub_dur);
-    if (dur_i > 3u) dur_i = 0u;
+    if (dur_i > 5u) dur_i = 0u;
+    uint32_t cov_i = (uint32_t)(*(volatile uint8_t *)&s->sub_cov);
+    if (cov_i > 2u) cov_i = 0u;
     if (__atomic_load_n(&s->magic, __ATOMIC_ACQUIRE) != LP_MAGIC) {
         lp_zero_bytes(s, (uint32_t)sizeof(*s));
         __atomic_store_n(&s->magic, LP_MAGIC, __ATOMIC_RELEASE);
     }
     s->sub_dur = (uint8_t)dur_i;
+    s->sub_cov = (uint8_t)cov_i;
     __atomic_store_n(&s->stop_ms, lp_dur_ms(dur_i), __ATOMIC_RELEASE);
-    s->dur_logged = 0u;
+    s->dur_logged = 0xffffffffu;
     lp_log_kv("lp_enter", "", 0u, 0u, 0u);
     int ir = lp_fsys_init(s);
     lp_log_kv("lp_s0", s->sd_root, (uint32_t)(-ir), s->fsys_base, 0u);
